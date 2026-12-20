@@ -1,0 +1,30 @@
+{
+  "title": "Your Account – Mashup Maker",
+  "description": "Sign in to see your plan, your remaining cloud separations for the month, and your billing details.",
+  "h1": "Your Account",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-see",
+      "title": "What your account shows",
+      "body": "Sign in to see your current plan, the cloud separations left in this month's allowance, and your billing details. You can cancel your subscription here; the refund rules are on the refund policy page. If you have no plan, the free mixer needs no account at all."
+    },
+    {
+      "id": "stays-in-browser",
+      "title": "What stays in your browser",
+      "body": "Your mixes and the settings you dialled in, such as per-track volume and the crossfade, live in your browser only. There is nothing to manage about them in your account."
+    },
+    {
+      "id": "upgrading",
+      "title": "Plans and upgrades",
+      "body": "Accounts exist for paid plans, which add cloud separation of a vocal track on top of the free device tool. Compare the plans on the pricing page before you buy; you can change or cancel at any time."
+    }
+  ]
+}

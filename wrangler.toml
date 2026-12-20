@@ -1,0 +1,81 @@
+name = "shipsite-site-prj-e19f92d1-0e3-mashup-maker"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-e19f92d1-0e3-mashup-maker.davidjw-deng-f9a.workers.dev"
+SHIPSITE_ENVIRONMENT = "production"
+PROJECT_ID = "prj_e19f92d1-0e3"
+# The pricing contract's release_authority.public_sales is false: nothing is sold
+# until the owner lifts the pause. Checkout refuses while this is not "1".
+SALES_ENABLED = "0"
+
+[env.preview]
+name = "shipsite-site-prj-e19f92d1-0e3-mashup-maker-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-e19f92d1-0e3-mashup-maker.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+PROJECT_ID = "prj_e19f92d1-0e3"
+SALES_ENABLED = "0"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "mashup-maker-preview"
+database_id = "663236be-840f-4a58-8408-db841ae59fd6"
+
+[env.production]
+name = "shipsite-site-prj-e19f92d1-0e3-mashup-maker"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-e19f92d1-0e3-mashup-maker.davidjw-deng-f9a.workers.dev"
+SHIPSITE_ENVIRONMENT = "production"
+PROJECT_ID = "prj_e19f92d1-0e3"
+SALES_ENABLED = "0"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "mashup-maker-production"
+database_id = "e7efc0d7-db8e-4105-a11c-36f4f6cc5d69"

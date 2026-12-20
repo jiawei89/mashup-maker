@@ -1,0 +1,45 @@
+{
+  "title": "Terms of Use – Mashup Maker",
+  "description": "The rules for using Mashup Maker: mix two songs in your browser, the rights you need to your music, and what the paid plans include.",
+  "h1": "Terms of Use",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Start mixing",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "Mashup Maker is a browser tool that helps you mix two songs into one track: it detects the tempo and key of each file, offers tempo sync, and lets you export the aligned result as an MP3. The free tool runs on your own device."
+    },
+    {
+      "id": "your-rights",
+      "title": "The rights you need",
+      "body": "You may only upload music you have the right to use. A mashup of commercial songs usually needs permission from the rights holders, and we cannot grant or check that for you. You keep responsibility for what you upload and publish."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans and allowances",
+      "body": "Paid plans add cloud processing that separates a vocal track from its instrumental, sold with a monthly or yearly allowance. The current plans, prices and allowance counts are listed on the [pricing page](/pricing/), which forms part of these terms. Unused allowances follow the plan description there."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds and cancellation",
+      "body": "You can cancel a subscription at any time and our refund promise is stated on the [refund policy](/refund/) page, which forms part of these terms."
+    },
+    {
+      "id": "liability",
+      "title": "Availability and liability",
+      "body": "The service is provided as is. We aim to keep it working, but we do not promise it will be uninterrupted or error-free, and we are not liable for losses arising from your use of it or from your mixes."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Mashup Maker is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any music label, streaming platform, or other mashup tool named on this site."
+    }
+  ]
+}

@@ -1,0 +1,875 @@
+{
+  "title": "Mashup Maker – Mix Two Songs Online, Free MP3 Download",
+  "description": "Make a mashup from two of your own songs right in your browser. Auto BPM and key detection, one-tap tempo sync, free MP3 download. No sign-up, no upload.",
+  "brandName": "Mashup Maker",
+  "domain": "mashup-maker.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Mashup Maker – Mix Two Songs Online, Free MP3 Download",
+    "description": "Mix two songs into one mashup in your browser. Mashup Maker detects BPM and key, aligns the beats and exports a free MP3 – no account, nothing uploaded.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Mashup Maker",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:66946565fbcfdf928a90f1663dec918277b84b194db5e797d718836f1fcabc2f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Mashup Maker",
+    "description": "Mashup Maker plans: the full two-song browser mixer is free. Pro adds cloud vocal separation from $2 for your first month; Studio adds batch and priority.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "5c37484b57c0d18cbdbe2fcceb989ebef7dd3e7aaf1592c7afb6dd87bb61d35e",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:bf57d0577ee9b53dfca0c17f4a06319ec0ee6f63e54a88acc94dd060c7be242e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Mashup Maker",
+    "description": "What Mashup Maker processes when you mix two songs in your browser, and what a paid cloud separation sends to the server.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "6d225379dd2612c3af1de5954786d01fe78e38a9dde2ab331a040358c6ff4086",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:28120695e1c9b29b9902f73974bf1d7ba8c90804059114bc8cb3b468e6f24fe2",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Mashup Maker",
+    "description": "The rules for using Mashup Maker: mix two songs in your browser, the rights you need to your music, and what the paid plans include.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "82df0f118c40dffbc56d0b287d6bbee25814cb4f50eba36076a21cfcedf4c05e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:296fc5d53d3d77888e7b398e86f0b0805387048c915ef76cf71f2f41fc9e0e31",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Mashup Maker",
+    "description": "Write to the owner of Mashup Maker about a result that looks wrong, a missing feature, a billing question, or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5abdfff7dbd08cf8a9a200a07ea2c54cdee55730fa3f32bc96ec9796254172b9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:727a433df8b34e177613dd4cd40fdef827f0c870e74d036e04f39bb591478263",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy – Mashup Maker",
+    "description": "Which cookies Mashup Maker sets: the ones the site needs to work, anonymous traffic measurement, and none for advertising.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy – Mashup Maker",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "82d487c97c0b320c03115599200d6c193e83a8a8421ead20f84d7667a0664ead",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:efc5d21e12306189e104b504c121a72476c9f0863d5cc9d8395a5e37586286b5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy – Mashup Maker",
+    "description": "Refund promise for Mashup Maker: 14 days on subscription payments, and on an unused separation pack.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy – Mashup Maker",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5b43cb07251d4c417dbd96b129cd2f3ea636d2bd562f020a8b47c572d3c1ae0d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f2465f7954f758813ffb28c0d38c8566f28872a3ef204a166915063589590001",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  }
+],
+  "nav": [
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#eef1ec",
+  "surface": "#f7f9f4",
+  "text": "#182420",
+  "accent": "#0e6b5c",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "tool-first single deck: every page is one calm column built",
+  "navigationModel": "header carries the four visitor jobs (mix, pricing, account,",
+  "heroComposition": "one compact title line, then the tool filling the screen; th",
+  "radiusFamily": "one family: 16px deck panels, 10px controls, nested corners",
+  "buttonGeometry": "solid flat teal fill, 48px tall, 10px radius, no gradient or",
+  "surfaceTreatment": "panels are one tone step from the light ground (fills, never",
+  "backgroundTexture": "none — the flat cool ground; the twin-waveform motif supplie",
+  "dataDisplay": "detected values as bold inline figure-plus-unit pairs (120 B",
+  "iconLanguage": "simple filled glyphs drawn in the palette, one weight: note,",
+  "sectionSequence": [
+    "how-it-works",
+    "what-makes-it-work",
+    "listen-and-adjust",
+    "your-mix",
+    "good-to-know-aside",
+    "start"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "waveform lanes slide onto the shared grid with a 240ms ease",
+    "progress bar fills while step chips tick off",
+    "play toggle swaps label and fill in 150ms"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#eef1ec",
+    "surface": "#f7f9f4",
+    "text": "#182420",
+    "accent": "#0e6b5c",
+    "secondary": "#a87614",
+    "gradient": {
+      "angle": 150,
+      "from": "#d3e1db",
+      "to": "#abc9c1"
+    },
+    "font": "'Hanken Grotesk', 'Segoe UI', sans-serif",
+    "headingFont": "'Unbounded', 'Verdana', sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "one compact title line at display size, nothing else above t",
+    "cards": "flat fill one tone step from the ground, no outline, no icon",
+    "primaryButton": "solid teal fill, 48px tall, 10px radius, white label, hover",
+    "secondaryButton": "surface fill with a 2px teal edge and teal label, same heigh",
+    "uploadArea": "2px dashed edge zone on the surface fill with a Choose file",
+    "textInput": "white fill, 1.5px visible edge at 3:1 against the ground, 44",
+    "select": "same family as the text input with the design's own chevron",
+    "slider": "visible-edge track, teal fill to a round thumb, current valu",
+    "tool": "the deck body is the site's own two-column grid with the Swa",
+    "controls": "primary button: solid #0E6B5C, white label, 48px tall, 10px"
+  },
+  "aestheticDirection": "daylight dancefloor — bright cool ground, deep teal deck, co",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.1
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your second song finally finds its beat.",
+    "lede": "Drop in two of your own songs and hear them beat-matched in your browser — the MP3 is free."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact title line only, nothing above the tool",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "alignment deck: one bounded light frame, two song lanes side",
+        "capability": "mashup-tool",
+        "motion": "waveform lanes slide onto the shared beat grid with a short"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "what-makes-it-work"
+              },
+              {
+                "type": "media",
+                "variant": "one figure set to the column width with a short caption",
+                "source": "listen-and-adjust"
+              },
+              {
+                "type": "prose",
+                "source": "listen-and-adjust"
+              },
+              {
+                "type": "prose",
+                "source": "your-mix"
+              }
+            ]
+          },
+          {
+            "type": "aside",
+            "span": 4,
+            "sticky": true,
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "quiet note column",
+                "source": "good-to-know"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one teal button saying the tool's own verb, linking to the t",
+        "source": "start"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one headline line plus the billing toggle",
+          "source": "plans"
+        },
+        {
+          "type": "cards",
+          "variant": "three plan cards side by side — Free, Pro (recommended band",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "comparison table grouped under small headings, recommended c",
+          "source": "compare",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "refunds"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "write-to-us"
+        },
+        {
+          "type": "prose",
+          "variant": "quiet what-to-expect note",
+          "source": "not-helped"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-you-see"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "plan, remaining cloud separations and billing as labelled fa",
+          "source": "what-you-see",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "stays-in-browser"
+        },
+        {
+          "type": "prose",
+          "source": "upgrading"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "free-lane",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cloud-lane"
+        },
+        {
+          "type": "prose",
+          "source": "data-we-collect"
+        },
+        {
+          "type": "prose",
+          "source": "analytics-cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "service",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "your-rights"
+        },
+        {
+          "type": "prose",
+          "source": "paid-plans"
+        },
+        {
+          "type": "prose",
+          "source": "refunds"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "prose",
+          "source": "independence"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "essential",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "analytics"
+        },
+        {
+          "type": "prose",
+          "source": "advertising"
+        },
+        {
+          "type": "prose",
+          "source": "control"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "subscriptions",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "packs"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-ask"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "mashup-tool",
+    "title": "Mashup Maker",
+    "jtbd": "Beat-matches two audio files the visitor uploads (auto BPM and key detection, one-tap tempo alignment, adjustable per-track volume) and exports the aligned mix as a downloadable MP3, entirely in the visitor's browser with no server upload.",
+    "inputs": [
+      {
+        "id": "f1",
+        "kind": "file",
+        "label": "First song — sings",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
+        }
+      },
+      {
+        "id": "f2",
+        "kind": "file",
+        "label": "Second song — plays the backing",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 3-5 min MP3 or WAV, 4-10 MB"
+        }
+      },
+      {
+        "id": "g1",
+        "kind": "number",
+        "label": "First song volume"
+      },
+      {
+        "id": "g2",
+        "kind": "number",
+        "label": "Second song volume"
+      }
+    ],
+    "output": {
+      "label": "Aligned mashup",
+      "description": "One result card: overlaid waveforms of both songs on one beat grid, detected BPM and key per song and the tempo gap, a mashup/first/second listen toggle, Play/Pause, and Export MP3 (free, in-browser)."
+    },
+    "acceptance": [
+      {
+        "id": "two-songs-align-and-export",
+        "given": {
+          "g1": "0.8",
+          "g2": "0.8"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "f1",
+            "fixture": "music-wav"
+          },
+          {
+            "do": "upload",
+            "target": "f2",
+            "fixture": "music-wav-far"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool]",
+            "attr": "data-state",
+            "value": "ready",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "120 BPM"
+          },
+          {
+            "do": "download",
+            "target": "Export MP3",
+            "type": "mp3",
+            "minSeconds": 1
+          }
+        ],
+        "steps": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "id": "f1-test-music",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "f1": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          },
+          "f2": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        },
+        "expectedState": "success",
+        "platformNote": "Added by Shipsite: no successful case uploaded a file to f1, f2, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Both files are decoded, analysed, aligned and encoded by Web Audio code in the visitor's tab; no byte leaves the browser, and the analysis runs locally."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Beat-matches two audio files the visitor uploads (auto BPM and key detection, one-tap tempo alignment, adjustable per-track volume) and exports the aligned mix as a downloadable MP3, entirely in the visitor's browser with no server upload."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "fc08d419e1ad6461d4a03abc21a395dcdf243e67f914ee0dcd20a14f09a9b348",
+  "assetPlan": [
+  {
+    "path": "/images/entities/cloud-vocal-separations.svg",
+    "subject": "Cloud vocal separations",
+    "purpose": "",
+    "alt": "Cloud vocal separations",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Cloud vocal separations",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/wav-export.svg",
+    "subject": "WAV export",
+    "purpose": "",
+    "alt": "WAV export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "WAV export",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/batch-processing.svg",
+    "subject": "Batch processing",
+    "purpose": "",
+    "alt": "Batch processing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Batch processing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/priority-in-separation-queue.svg",
+    "subject": "Priority in separation queue",
+    "purpose": "",
+    "alt": "Priority in separation queue",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Priority in separation queue",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saved-mixes-in-your-account.svg",
+    "subject": "Saved mixes in your account",
+    "purpose": "",
+    "alt": "Saved mixes in your account",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Saved mixes in your account",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#EEF1EC;--surface:#F7F9F4;--text:#182420;--accent:#0E6B5C;--on-accent:#FFFFFF;--secondary:#A87614;--edge:#8FA39B;--radius-panel:16px;--radius-control:10px;--track-1:#0E6B5C;--track-2:#A87614;} body{background:var(--background);color:var(--text);font-family:'Hanken Grotesk','Segoe UI',sans-serif;line-height:1.55;font-size:17px;} h1,h2,h3{font-family:'Unbounded','Verdana',sans-serif;font-weight:700;letter-spacing:-0.01em;} .ss-header{background:var(--background);} .ss-header-row{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;} .ss-header-row a{color:var(--text);text-decoration:none;font-weight:600;white-space:nowrap;} .ss-header-row a:hover{color:var(--accent);} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.ss-drop:focus-within{outline:3px solid var(--secondary);outline-offset:2px;} .ss-tool{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius-panel);padding:24px;} .ss-tool-body{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch;} .ss-tool-body>*{min-width:0;} .ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-control);height:48px;min-width:max-content;padding:0 32px;font-weight:700;font-family:inherit;font-size:17px;cursor:pointer;} .ss-primary:hover{background:#0A544A;} .ss-primary:active{background:#083F38;} .ss-primary[aria-disabled='true']{opacity:.55;cursor:default;} .ss-secondary{background:var(--surface);border:2px solid var(--accent);color:var(--accent);border-radius:var(--radius-control);height:48px;padding:0 24px;font-weight:700;font-family:inherit;cursor:pointer;} .ss-secondary:hover,.ss-secondary:active{background:#0A544A;color:#fff;} .ss-drop{border:2px dashed var(--edge);border-radius:var(--radius-control);background:var(--surface);padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:150px;justify-content:center;cursor:pointer;} .ss-drop:hover,.ss-drop.dragover{border-color:var(--accent);border-style:solid;} .ss-drop:active{background:#E4EAE2;} .choose{background:var(--surface);border:2px solid var(--accent);color:var(--accent);border-radius:var(--radius-control);height:44px;min-width:max-content;padding:0 20px;font-weight:700;font-family:inherit;font-size:16px;cursor:pointer;white-space:nowrap;} .choose:hover{background:#0A544A;color:#fff;} .choose:active{background:#083F38;} input[type=text],input[type=search],input[type=email],input[type=number],select{appearance:none;background:#fff;border:1.5px solid var(--edge);border-radius:8px;height:44px;padding:0 14px;font-family:inherit;font-size:16px;color:var(--text);} .select-wrap{position:relative;display:inline-flex;} .select-wrap::after{content:'';position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-70%) rotate(45deg);pointer-events:none;} select{padding-right:36px;} select:hover{border-color:var(--accent);} input[type=range]{appearance:none;width:100%;height:32px;background:transparent;} input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#dfe6df;} input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--track-1);margin-top:-7px;} .swap{background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;padding:8px;min-height:44px;} .swap:hover{color:#083F38;text-decoration-thickness:2px;} .seg{display:flex;border:2px solid var(--accent);border-radius:var(--radius-control);overflow:hidden;} .seg button{background:var(--surface);border:none;color:var(--accent);font-weight:700;font-family:inherit;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap;} .seg button:hover{background:#E4EAE2;} .seg button[aria-pressed='true']{background:var(--accent);color:#fff;} .playbtn{background:var(--secondary);color:#fff;border:none;border-radius:var(--radius-control);height:44px;min-width:max-content;padding:0 22px;font-weight:700;font-family:inherit;cursor:pointer;} .playbtn:hover{background:#8F620F;} .playbtn[aria-label='Play']{background:var(--surface);border:2px solid var(--secondary);color:var(--secondary);} .export{background:none;border:2px solid var(--accent);color:var(--accent);border-radius:var(--radius-control);height:44px;min-width:max-content;padding:0 20px;font-weight:700;font-family:inherit;cursor:pointer;} .export:hover{background:#0A544A;color:#fff;} .wave-lock{transition:transform 240ms cubic-bezier(0.4,0,0.2,1),opacity 240ms cubic-bezier(0.4,0,0.2,1);} @media (prefers-reduced-motion: reduce){.wave-lock{transition:none;transform:none;}} @media (max-width:900px){.ss-tool-body{grid-template-columns:1fr;} .swap{justify-self:center;} input[type=range]{width:100%;} .ss-header-row{gap:10px;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "mashup-tool"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Mashup Maker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Mashup Maker is an independent site run by its owner and is not affiliated with RaveDJ, Song Mashup Maker, Lacuna or any music platform. Mix only songs you have the rights to use."
+}

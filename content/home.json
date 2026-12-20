@@ -1,0 +1,196 @@
+{
+  "title": "Mashup Maker – Mix Two Songs Online, Free MP3 Download",
+  "description": "Mix two songs into one mashup in your browser. Mashup Maker detects BPM and key, aligns the beats and exports a free MP3 – no account, nothing uploaded.",
+  "h1": "Mashup Maker",
+  "heroText": "Pick two songs from your own collection and this free mashup maker finds each track's speed (BPM) and musical key, lines the beats up and hands you a finished MP3. The whole mix is made on your device: your files are never uploaded, and you do not need an account.",
+  "ctas": [
+    {
+      "label": "Mix two songs now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to make a mashup",
+      "body": "Four short steps, all on this page. The tool does the measuring; you decide the sound.",
+      "steps": [
+        {
+          "title": "Add your two songs",
+          "body": "Choose two audio files from your device. Each track's waveform appears as it loads, and nothing leaves your computer to load it."
+        },
+        {
+          "title": "Read the numbers",
+          "body": "The tool detects each song's BPM, its beats per minute, and its key. Those two numbers are what decide whether two songs can sit together."
+        },
+        {
+          "title": "Line up the beats",
+          "body": "One tap slows the faster track to match the slower one. Play the result and nudge the per-track volume until both songs are audible the way you want."
+        },
+        {
+          "title": "Export the MP3",
+          "body": "Save the aligned mix as an MP3 file on your device. No watermark, no waiting list, no account needed to download."
+        }
+      ]
+    },
+    {
+      "id": "what-makes-it-work",
+      "title": "Why two songs fit – or clash",
+      "body": "A mashup is two songs layered so each keeps its own role: one carries the vocal, the other carries the groove. The tool gives you the two numbers that predict the fit.",
+      "items": [
+        {
+          "title": "Match the tempo",
+          "body": "Two songs within a few BPM of each other align cleanly. Bigger gaps still work: the slower track speeds up a little, and drums rarely reveal a small stretch."
+        },
+        {
+          "title": "Harmonic mixing",
+          "body": "Songs in the same key, or in keys that are close on the circle of fifths, blend without sour notes. This is harmonic mixing, and it is why the key detection matters."
+        },
+        {
+          "title": "Vocal over instrumental track",
+          "body": "The classic recipe is a sung part from one song over an instrumental track from another. In the free mixer you build that balance by ear, moving each track's volume."
+        }
+      ]
+    },
+    {
+      "id": "listen-and-adjust",
+      "title": "Listen before you commit",
+      "body": "Nothing is final until you export, so the mix stays live while you shape it.",
+      "items": [
+        {
+          "title": "Move each fader",
+          "body": "Adjustable per-track volume lets you duck the chorus of one song under the hook of the other, the way a DJ would."
+        },
+        {
+          "title": "Check the seams",
+          "body": "Play from the middle of the mix, not just the start. The place where two songs hand over is where alignment is easiest to judge."
+        }
+      ]
+    },
+    {
+      "id": "your-mix",
+      "title": "Keep your mix",
+      "body": "The finished mashup is yours to keep and share.",
+      "items": [
+        {
+          "title": "MP3 export",
+          "body": "One click writes the aligned mix to an MP3 file in your downloads. It works the same on the hundredth mix as on the first, and the file is made on your device."
+        },
+        {
+          "title": "Want vocals split first?",
+          "body": "The paid plans add cloud vocal separation from a stronger model run in our cloud: pull the vocal out of one song or the instrumental track out of the other, then mix here. See the plans for what they include."
+        }
+      ]
+    },
+    {
+      "id": "good-to-know",
+      "title": "Good to know",
+      "body": "A few honest limits, so you know what this page does before you start.",
+      "items": [
+        {
+          "title": "Bring your own files",
+          "body": "The tool mixes audio files you already have. It does not fetch songs from streaming platforms, because that would bypass their access controls."
+        },
+        {
+          "title": "Made for desktop browsers",
+          "body": "The mixing runs in a recent desktop browser such as Chrome, Edge or Firefox, using [the audio engine built into your browser](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). Phones are not the target."
+        },
+        {
+          "title": "Free means free",
+          "body": "The browser mixer, the detections and the MP3 export are free, with no sign-in. Only the cloud separations on the paid plans cost money."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Ready when you are",
+      "body": "Choose two songs and hear them click."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Mashup Maker free?",
+      "answer": "Yes. Mixing two songs, tempo and key detection and the MP3 export all run in your browser and cost nothing, with no account. The only paid feature is cloud vocal separation, sold on the plans on the pricing page."
+    },
+    {
+      "question": "Are my music files uploaded anywhere?",
+      "answer": "Not in the free mixer. The alignment and export happen on your own device, and your files never leave it. If you buy a cloud separation, that one input file is sent to our server for processing and the rest stays local."
+    },
+    {
+      "question": "What does BPM mean?",
+      "answer": "Beats per minute: how fast a song's underlying pulse runs. When two songs share a BPM, or are set to it, their beats land together and the mashup sounds deliberate instead of accidental."
+    },
+    {
+      "question": "Why do my two songs sound off-key together?",
+      "answer": "They are probably in clashing keys. Check the key the tool reports for each track and pick pairings in the same or neighbouring keys; that is the basic rule of harmonic mixing."
+    },
+    {
+      "question": "Can I use a song from YouTube or Spotify?",
+      "answer": "No. The tool works on audio files you already have on your device. Pulling audio from streaming platforms would break their terms of use, so this tool will not do it."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. Everything on this page runs in a recent desktop browser. There is no app, plug-in or download besides the MP3 you export."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Mashup Maker",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any desktop web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD"
+          }
+        ],
+        "description": "Browser tool that beat-matches two songs and exports the aligned mashup as an MP3."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Mashup Maker free?"
+          },
+          {
+            "@type": "Question",
+            "name": "Are my music files uploaded anywhere?"
+          },
+          {
+            "@type": "Question",
+            "name": "What does BPM mean?"
+          },
+          {
+            "@type": "Question",
+            "name": "Why do my two songs sound off-key together?"
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use a song from YouTube or Spotify?"
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?"
+          }
+        ]
+      }
+    ]
+  }
+}

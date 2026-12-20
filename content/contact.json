@@ -1,0 +1,43 @@
+{
+  "title": "Contact Mashup Maker",
+  "description": "Write to the owner of Mashup Maker about a result that looks wrong, a missing feature, a billing question, or a privacy request.",
+  "h1": "Contact Mashup Maker",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Open the mixer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-to-us",
+      "title": "What to write about",
+      "body": "Use the message form on this page. It reaches the owner directly, and every message gets a reply. Write in English or Chinese.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the two songs you used, the BPM and key the tool reported, and the result you expected. For example: beat matching slid one track but not the other, or the crossfade ends abruptly."
+        },
+        {
+          "title": "A feature request or a bug",
+          "body": "Tell us what you tried to do and what happened instead. A short description of the songs and your browser helps us reproduce it."
+        },
+        {
+          "title": "Billing and plans",
+          "body": "Questions about a payment, your plan, or a refund. Include the email address you paid with. Refund terms are on the refund policy page."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Ask us to delete your account or data. Include the email address on the account."
+        }
+      ]
+    },
+    {
+      "id": "not-helped",
+      "title": "What we cannot help with",
+      "body": "We cannot clear copyright for commercial songs, remove DRM from files you do not own, or recover an export your browser deleted. For those you need the rights holder or your own backups."
+    }
+  ]
+}
