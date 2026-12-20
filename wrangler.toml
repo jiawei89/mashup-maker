@@ -19,8 +19,12 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-e19f92d1-0e3-mashup-maker.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-e19f92d1-0e3-mashup-maker.davidjw-deng-f9a.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+PROJECT_ID = "prj_e19f92d1-0e3"
+# The pricing contract's release_authority.public_sales is false: nothing is sold
+# until the owner lifts the pause. Checkout refuses while this is not "1".
+SALES_ENABLED = "0"
 
 [env.preview]
 name = "shipsite-site-prj-e19f92d1-0e3-mashup-maker-preview"
@@ -41,6 +45,13 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-e19f92d1-0e3-mashup-maker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+PROJECT_ID = "prj_e19f92d1-0e3"
+SALES_ENABLED = "0"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "mashup-maker-preview"
+database_id = "663236be-840f-4a58-8408-db841ae59fd6"
 
 [env.production]
 name = "shipsite-site-prj-e19f92d1-0e3-mashup-maker"
@@ -59,5 +70,12 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-e19f92d1-0e3-mashup-maker.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-e19f92d1-0e3-mashup-maker.davidjw-deng-f9a.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+PROJECT_ID = "prj_e19f92d1-0e3"
+SALES_ENABLED = "0"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "mashup-maker-production"
+database_id = "e7efc0d7-db8e-4105-a11c-36f4f6cc5d69"

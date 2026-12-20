@@ -21,6 +21,11 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+// The site's own backend (backend/api.mjs): contact form, first-party events,
+// and the sign-in / cloud-separation / billing lanes, dormant until the owner's
+// keys are bound. /api/* never reaches the asset layer.
+import { handleApi } from "./backend/api.mjs";
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -202,7 +207,12 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    // /api/* is the site's own backend (backend/api.mjs): it never reaches the
+    // asset layer and is never trailing-slash redirected.
+    const pathname = new URL(request.url).pathname;
+    const response = pathname === "/api" || pathname.startsWith("/api/")
+      ? await handleApi(request, env, ctx)
+      : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

@@ -16,6 +16,7 @@
     "cf-preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "@opennextjs/cloudflare": "1.20.16",
     "fflate": "0.8.3",
     "next": "16.4.5",
