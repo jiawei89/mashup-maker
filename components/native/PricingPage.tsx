@@ -172,7 +172,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                         <td>{row.cells[1]}</td>
                         <td>{row.cells[2]}</td>
                         <td>{row.cells[3]}</td>
-                        <td>{i === 0 ? "10 once" : "–"}</td>
+                        <td>{i === 0 ? "10 total" : "–"}</td>
                       </tr>
                     ))}
                   </tbody>
