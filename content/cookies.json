@@ -1,0 +1,35 @@
+{
+  "title": "Cookie Policy – Mashup Maker",
+  "description": "Which cookies Mashup Maker sets: the ones the site needs to work, anonymous traffic measurement, and none for advertising.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "essential",
+      "title": "Essential cookies",
+      "body": "These keep the site working: they remember your sign-in when you have an account and keep your plan session during checkout. Without them, sign-in and buying do not work."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics cookies",
+      "body": "We measure anonymous page traffic to see which pages are used and which break. The data is aggregated and is not linked to your mixes or your account."
+    },
+    {
+      "id": "advertising",
+      "title": "No advertising cookies",
+      "body": "We set no advertising or cross-site tracking cookies, and we do not share data with ad networks."
+    },
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "You can clear or block cookies in your browser settings. Blocking essential cookies breaks sign-in and checkout on this site. Data handling is described in the privacy policy."
+    }
+  ]
+}

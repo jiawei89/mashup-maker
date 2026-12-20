@@ -1,0 +1,30 @@
+{
+  "title": "Refund Policy – Mashup Maker",
+  "description": "Refund promise for Mashup Maker: 14 days on subscription payments, and on an unused separation pack.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Contact us about a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "If a paid plan is not right for you, write within 14 days of a payment and we refund that payment in full. Cancelling stops future charges and keeps your allowance until the end of the period you paid for."
+    },
+    {
+      "id": "packs",
+      "title": "Separation packs",
+      "body": "A one-time pack is refundable within 14 days of purchase if you have not used any of its separations. Once separations are used, the pack is not refundable."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Use the [contact page](/contact/) and include the email address you paid with and the date of the payment. We process refunds to the original payment method within a few business days."
+    }
+  ]
+}
