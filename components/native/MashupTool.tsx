@@ -306,6 +306,8 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
         />
       </div>
 
+      <p className="ss-hint">{t.fileFormats}</p>
+
       <div className="ss-mixline">
         <div className="ss-vol">
           <label htmlFor="vol-a">{t.volumeFirstLabel}</label>
@@ -353,14 +355,16 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
 
       {phase === "idle" || phase === "ready" || phase === "playing" ? (
         phase === "idle" ? (
-          <button
-            type="button"
-            className={`ss-primary${ready ? "" : " ss-primary--waiting"}`}
-            aria-disabled={!ready ? true : undefined}
-            onClick={start}
-          >
-            {ready ? t.alignPlay : a ? t.addSecond : t.addBoth}
-          </button>
+          <div className="ss-action">
+            <button
+              type="button"
+              className={`ss-primary${ready ? "" : " ss-primary--waiting"}`}
+              aria-disabled={!ready ? true : undefined}
+              onClick={start}
+            >
+              {ready ? t.alignPlay : a ? t.addSecond : t.addBoth}
+            </button>
+          </div>
         ) : null
       ) : null}
 
@@ -558,7 +562,6 @@ function LaneColumn({
         />
         <span className="ss-drop-name">{lane ? lane.file.name : t.noFile}</span>
         <span className="choose">{t.chooseFile}</span>
-        <span className="fmt">{t.fileFormats}</span>
       </div>
       {lane?.busy ? (
         <p className="ss-lane-meta">…</p>

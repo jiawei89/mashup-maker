@@ -26,7 +26,7 @@ export function DocSections({ sections }: { sections: LooseSection[] }) {
   return (
     <>
       {sections.map((s) => (
-        <section className="ss-section ss-reading ss-doc-section" key={s.id}>
+        <section className="ss-section ss-reading ss-doc-section" key={s.id} id={s.id}>
           <h2>{s.title}</h2>
           {s.lead ? <p className="ss-lede">{renderCopy(s.lead)}</p> : null}
           {s.body ? <BodyText body={s.body} /> : null}
