@@ -26,7 +26,7 @@ export function DocSections({ sections }: { sections: LooseSection[] }) {
   return (
     <>
       {sections.map((s) => (
-        <section className="ss-section ss-doc-section" key={s.id}>
+        <section className="ss-section ss-reading ss-doc-section" key={s.id}>
           <h2>{s.title}</h2>
           {s.lead ? <p className="ss-lede">{renderCopy(s.lead)}</p> : null}
           {s.body ? <BodyText body={s.body} /> : null}
@@ -59,22 +59,22 @@ export default function LegalDoc({ content, config }: NativeRouteProps) {
   return (
     <>
       <SkipLink />
-      <SiteHeader links={config.nav ?? []} brandName={config.brandName} />
+      <SiteHeader config={config} />
       <main id="main">
-        <div className="ss-page">
+        <div className="ss-page ss-reading">
           <h1>{h1}</h1>
           {intro ? <p className="ss-doc-intro">{intro}</p> : null}
         </div>
         <DocSections sections={sections} />
         {cta ? (
-          <div className="ss-page">
+          <div className="ss-page ss-reading">
             <a className="ss-primary ss-closing-cta" href={cta.href}>
               {cta.label}
             </a>
           </div>
         ) : null}
       </main>
-      <SiteFooter groups={config.footerGroups ?? []} note={config.footerNote} />
+      <SiteFooter config={config} />
     </>
   );
 }

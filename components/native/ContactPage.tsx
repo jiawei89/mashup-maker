@@ -58,7 +58,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SkipLink />
-      <SiteHeader links={config.nav ?? []} brandName={config.brandName} />
+      <SiteHeader config={config} />
       <main id="main">
         <div className="ss-page">
           <h1>{h1}</h1>
@@ -109,7 +109,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           </article>
         </section>
         {notHelped ? (
-          <section className="ss-section" id="not-helped">
+          <section className="ss-section ss-reading" id="not-helped">
             <h2>{notHelped.title}</h2>
             {notHelped.body ? <p>{renderCopy(notHelped.body)}</p> : null}
           </section>
@@ -122,7 +122,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
       </main>
-      <SiteFooter groups={config.footerGroups ?? []} note={config.footerNote} />
+      <SiteFooter config={config} />
     </>
   );
 }

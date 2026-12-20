@@ -1,17 +1,23 @@
 "use client";
 
 // The site's chrome: skip link, header and footer. Every page renders them.
-// The words the chrome writes come from lib/ui-strings; the links, groups and
-// the note arrive as plain props from the server page, so no client component
-// imports lib/site-config.
+// The header is the config's own strip: config.nav renders as the visible
+// links (aria-current marks the page you are on), the brand paints
+// config.brandLogo, and on a phone one menu button opens the panel that
+// carries the nav plus every page the footer groups list. The footer renders
+// config.footerGroups and config.footerNote. Words the chrome writes come
+// from lib/ui-strings; the links arrive as the page's config prop, so no
+// client component imports lib/site-config (its type alone is erased at
+// build time).
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AccountArea } from "../AccountArea";
+
+import type { SiteConfig } from "../../lib/site-config";
+
 import { uiStringsFor } from "../../lib/ui-strings";
 
-export type ChromeLink = { label: string; href: string };
-export type ChromeGroup = { title: string; links: ChromeLink[] };
+type NavItem = { label: string; href: string };
 
 /** The off-screen link keyboard visitors land on first. */
 export function SkipLink() {
@@ -55,31 +61,44 @@ const samePage = (href: string, pathname: string | null) => {
   return pathname === base || pathname.startsWith(base + "/");
 };
 
-export function SiteHeader({ links, brandName }: { links: ChromeLink[]; brandName?: string }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor("en");
-  const pathname = usePathname();
+  const routed = usePathname();
+  const pathname = currentPath ?? routed;
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
-  const all: ChromeLink[] = [
-    ...links.filter((l) => l.href !== "/"),
-    { label: t.navContact, href: "/contact/" },
+  const nav: NavItem[] = config.nav ?? [];
+  // The phone menu: the nav plus every page the footer groups list, deduped.
+  const menuLinks: NavItem[] = [
+    ...nav,
+    ...(config.footerGroups ?? [])
+      .flatMap((g) => g.links)
+      .filter((l) => !nav.some((n) => n.href === l.href)),
   ];
+  const brandName = config.brandName ?? "Mashup Maker";
   return (
     <header className="ss-header">
       <div className="ss-header-row">
-        <a className="ss-brand" href="/" aria-label={brandName ?? "Mashup Maker"}>
-          <BrandMark />
-          <span>{brandName ?? "Mashup Maker"}</span>
+        <a className="ss-brand" href="/" aria-label={brandName}>
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={30} height={30} />
+          ) : (
+            <BrandMark />
+          )}
+          <span>{brandName}</span>
         </a>
-        <nav className="ss-header-nav" aria-label="Main">
-          {all.map((l) => (
-            <a key={l.href} href={l.href} aria-current={samePage(l.href, pathname) ? "page" : undefined}>
+        <nav className="ss-header-nav" aria-label={t.navMain}>
+          {nav.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              aria-current={samePage(l.href, pathname) ? "page" : undefined}
+            >
               {l.label}
             </a>
           ))}
         </nav>
         <div className="ss-header-actions">
-          <AccountArea />
           <button
             type="button"
             className="ss-menu"
@@ -94,25 +113,28 @@ export function SiteHeader({ links, brandName }: { links: ChromeLink[]; brandNam
       {open ? (
         <div id="ss-mobile-menu" className="ss-menu-panel">
           <nav aria-label={t.menu}>
-            {all.map((l) => (
-              <a key={l.href} href={l.href} aria-current={samePage(l.href, pathname) ? "page" : undefined}>
+            {menuLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                aria-current={samePage(l.href, pathname) ? "page" : undefined}
+              >
                 {l.label}
               </a>
             ))}
           </nav>
-          <AccountArea layout="list" />
         </div>
       ) : null}
     </header>
   );
 }
 
-export function SiteFooter({ groups, note }: { groups: ChromeGroup[]; note?: string | null }) {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <footer className="ss-footer">
       <div className="ss-footer-inner">
         <div className="ss-footer-groups">
-          {groups.map((g) => (
+          {(config.footerGroups ?? []).map((g) => (
             <div key={g.title}>
               <h3>{g.title}</h3>
               <ul>
@@ -125,7 +147,7 @@ export function SiteFooter({ groups, note }: { groups: ChromeGroup[]; note?: str
             </div>
           ))}
         </div>
-        {note ? <div className="ss-footer-small">{note}</div> : null}
+        {config.footerNote ? <div className="ss-footer-small">{config.footerNote}</div> : null}
       </div>
     </footer>
   );

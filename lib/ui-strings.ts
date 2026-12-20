@@ -18,6 +18,7 @@ const primary = {
   // chrome
   skipToContent: "Skip to content",
   menu: "Menu",
+  navMain: "Main",
   navAccount: "Account",
   navContact: "Contact",
   closingCta: "Mix two songs now",

@@ -55,7 +55,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SkipLink />
-      <SiteHeader links={config.nav ?? []} brandName={config.brandName} />
+      <SiteHeader config={config} />
       <main id="main">
         <div className="ss-page ss-pricing-head">
           <h1>{h1}</h1>
@@ -183,14 +183,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {refunds ? (
-          <section className="ss-section" id="refunds">
+          <section className="ss-section ss-reading" id="refunds">
             <h2>{refunds.title}</h2>
             {refunds.body ? <BodyText body={refunds.body} /> : null}
           </section>
         ) : null}
 
         {faq.length ? (
-          <section className="ss-section">
+          <section className="ss-section ss-reading">
             <h2>{t.faqHeading}</h2>
             <div className="ss-faqlist ss-faqlist-plain">
               {faq.map((f) => (
@@ -203,7 +203,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
       </main>
-      <SiteFooter groups={config.footerGroups ?? []} note={config.footerNote} />
+      <SiteFooter config={config} />
     </>
   );
 }

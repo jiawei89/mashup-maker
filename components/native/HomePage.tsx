@@ -30,7 +30,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SkipLink />
-      <SiteHeader links={config.nav ?? []} brandName={config.brandName} />
+      <SiteHeader config={config} />
       <main id="main">
         <section className="ss-hero">
           <div className="ss-hero-head">
@@ -47,7 +47,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </section>
 
         {sections.map((s, i) => (
-          <section className="ss-section" key={s.id} id={s.id}>
+          <section className="ss-section ss-reading" key={s.id} id={s.id}>
             <h2>{s.title}</h2>
             {s.lead ? <p className="ss-lede">{renderCopy(s.lead)}</p> : null}
             {s.body ? <p>{renderCopy(s.body)}</p> : null}
@@ -78,7 +78,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ))}
 
         {faq.length ? (
-          <section className="ss-section">
+          <section className="ss-section ss-reading">
             <h2>{t.faqHeading}</h2>
             <div className="ss-faqlist">
               {faq.map((f) => (
@@ -91,7 +91,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
       </main>
-      <SiteFooter groups={config.footerGroups ?? []} note={config.footerNote} />
+      <SiteFooter config={config} />
     </>
   );
 }
