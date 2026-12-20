@@ -60,6 +60,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 ))}
               </ol>
             ) : null}
+            {s.steps?.length ? (
+              <p>
+                Each of these steps is explained in detail in the beginner guide,{" "}
+                <a href="/how-to-make-a-mashup/">how to make a mashup</a>.
+              </p>
+            ) : null}
             {s.items?.length ? (
               <ul className="ss-points">
                 {s.items.map((item, j) => (

@@ -210,9 +210,24 @@
       "copyContractRef": "copy:f2465f7954f758813ffb28c0d38c8566f28872a3ef204a166915063589590001",
       "verdict": "not_applicable",
       "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/how-to-make-a-mashup/",
+      "contentKey": "how-to-make-a-mashup",
+      "role": "guide",
+      "title": "How to Make a Mashup: Step-by-Step Beginner Guide",
+      "description": "Learn how to make a mashup step by step: pick tracks that fit, match BPM and key, align beats, blend vocals and export your first mix, all in your browser.",
+      "index": true,
+      "navLabel": "How to make a mashup",
+      "lastModified": "2026-12-20",
+      "canonical": "/how-to-make-a-mashup/"
     }
   ],
   "nav": [
+    {
+      "label": "How to make a mashup",
+      "href": "/how-to-make-a-mashup/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
@@ -846,6 +861,10 @@
         {
           "label": "Mashup Maker",
           "href": "/"
+        },
+        {
+          "label": "How to make a mashup",
+          "href": "/how-to-make-a-mashup/"
         },
         {
           "label": "Pricing",
