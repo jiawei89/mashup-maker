@@ -214,10 +214,6 @@
 ],
   "nav": [
   {
-    "label": "Mashup Maker",
-    "href": "/"
-  },
-  {
     "label": "Pricing",
     "href": "/pricing/"
   }

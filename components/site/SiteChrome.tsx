@@ -17,8 +17,6 @@ import type { SiteConfig } from "../../lib/site-config";
 
 import { uiStringsFor } from "../../lib/ui-strings";
 
-type NavItem = { label: string; href: string };
-
 /** The off-screen link keyboard visitors land on first. */
 export function SkipLink() {
   const t = uiStringsFor("en");
@@ -67,9 +65,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const pathname = currentPath ?? routed;
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
-  const nav: NavItem[] = config.nav ?? [];
+  const nav: { label: string; href: string }[] = config.nav ?? [];
   // The phone menu: the nav plus every page the footer groups list, deduped.
-  const menuLinks: NavItem[] = [
+  const menuLinks: { label: string; href: string }[] = [
     ...nav,
     ...(config.footerGroups ?? [])
       .flatMap((g) => g.links)
