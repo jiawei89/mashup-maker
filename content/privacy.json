@@ -33,7 +33,25 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. What happens to a file is your choice, made with the switch beside the upload control:",
+      "items": [
+        {
+          "title": "Switch on (the default)",
+          "body": "The file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked."
+        },
+        {
+          "title": "Switch off",
+          "body": "The file is deleted as soon as the job finishes."
+        },
+        {
+          "title": "Processed on your device",
+          "body": "Processing that runs on your device uploads no file."
+        },
+        {
+          "title": "Recorded about each job",
+          "body": "Only an anonymous summary (such as its length, format and whether it succeeded) — never a file's content or name."
+        }
+      ]
     }
   ],
   "schema": {

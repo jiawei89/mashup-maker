@@ -22,6 +22,7 @@ const primary = {
   navAccount: "Account",
   navContact: "Contact",
   closingCta: "Mix two songs now",
+  closingLine: "That's the whole picture — the mixer is at the top of this page, ready when you are.",
   faqHeading: "Questions about mixing two songs",
   waveAlt: "The two songs' waveforms overlaid on one beat grid",
   qualityStandard: "Standard (192 kbps)",
