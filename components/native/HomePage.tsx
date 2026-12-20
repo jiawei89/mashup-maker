@@ -69,11 +69,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 ))}
               </ul>
             ) : null}
-            {i === last ? (
-              <a className="ss-primary ss-closing-cta" href="#tool">
-                {t.closingCta}
-              </a>
-            ) : null}
           </section>
         ))}
 
@@ -90,6 +85,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
+
+        <section className="ss-section ss-reading ss-closing">
+          <p className="ss-lede">{t.closingLine}</p>
+          <a className="ss-primary ss-closing-cta" href="#tool">
+            ⇄ {t.closingCta}
+          </a>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>
