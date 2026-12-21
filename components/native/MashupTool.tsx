@@ -28,6 +28,11 @@ type Lane = { file: File; objectUrl: string; analysis?: TrackAnalysis; busy?: bo
 type Result = { mixUrl: string; alignment: Alignment; durationSec: number };
 
 const AUDIO_ACCEPT = "audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.opus,.aif,.aiff";
+// The guide's checked example pair — Kevin MacLeod, CC BY 3.0, credited in the UI.
+const EXAMPLE_A_URL = "/examples/somewhere-sunny.mp3";
+const EXAMPLE_A_NAME = "Somewhere Sunny.mp3";
+const EXAMPLE_B_URL = "/examples/basic-implosion.mp3";
+const EXAMPLE_B_NAME = "Basic Implosion.mp3";
 const AUDIO_EXT = /\.(mp3|wav|m4a|aac|flac|ogg|oga|opus|aif|aiff|webm)$/i;
 const W = 640;
 const H = 150;
@@ -117,6 +122,34 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
     },
     [discardResult, setLane, t.errDecode, t.errUnsupported],
   );
+
+  const [exBusy, setExBusy] = useState(false);
+
+  // One tap loads the guide's checked pair into both lanes (stays on-device:
+  // the files are fetched from this site and decoded in the visitor's tab).
+  const loadExamplePair = useCallback(async () => {
+    if (exBusy) return;
+    setExBusy(true);
+    setError(null);
+    setReason(null);
+    try {
+      const grab = (url: string) =>
+        fetch(url).then((r) => {
+          if (!r.ok) throw new Error(`example ${url}`);
+          return r.blob();
+        });
+      const [blobA, blobB] = await Promise.all([grab(EXAMPLE_A_URL), grab(EXAMPLE_B_URL)]);
+      await Promise.all([
+        analyze("a", new File([blobA], EXAMPLE_A_NAME, { type: "audio/mpeg" })),
+        analyze("b", new File([blobB], EXAMPLE_B_NAME, { type: "audio/mpeg" })),
+      ]);
+    } catch {
+      setError(t.errGeneric);
+      setReason("example_load_failed");
+    } finally {
+      setExBusy(false);
+    }
+  }, [analyze, exBusy, t.errGeneric]);
 
   const swapLanes = () => {
     const first = a;
@@ -307,6 +340,26 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
       </div>
 
       <p className="ss-hint">{t.fileFormats}</p>
+
+      {phase === "idle" && (!a || !b) ? (
+        <div className="ss-example">
+          <button
+            type="button"
+            className="ss-secondary"
+            data-shipsite-example
+            aria-busy={exBusy || undefined}
+            onClick={() => void loadExamplePair()}
+          >
+            {exBusy ? t.exampleLoading : t.exampleBtn}
+          </button>
+          <p className="ss-hint" data-shipsite-example-credit>
+            {t.exampleCredit}{" "}
+            <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noopener">
+              CC BY 3.0
+            </a>
+          </p>
+        </div>
+      ) : null}
 
       <div className="ss-mixline">
         <div className="ss-vol">

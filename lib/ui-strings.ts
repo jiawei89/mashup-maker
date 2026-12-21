@@ -34,6 +34,11 @@ const primary = {
   chooseFile: "Choose file",
   noFile: "No file chosen",
   fileFormats: "MP3, WAV, M4A or FLAC",
+
+  // the guide's checked example pair (CC BY 3.0; the licence link follows in JSX)
+  exampleBtn: "Load the example pair",
+  exampleLoading: "Loading the example pair…",
+  exampleCredit: "“Somewhere Sunny” + “Basic Implosion” — Kevin MacLeod (incompetech.com), licensed",
   swap: "Swap songs",
   volume: "Volume",
   volumeFirstLabel: "First song volume",

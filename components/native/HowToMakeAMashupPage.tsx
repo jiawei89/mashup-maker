@@ -1,17 +1,27 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { Cards } from "../Layout";
+import MashupTool from "./MashupTool";
 import { renderCopy } from "./copy";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
-// How to make a mashup: the beginner guide. A reading page in the same
-// family as /pricing/ — one .ss-page head, then .ss-section ss-reading
-// sections. The long step sections break into Cards galleries (the kit's
-// equal-width cards) and the site's drawn two-track figure, so no screen
-// is a wall of prose.
+// How to make a mashup: the beginner guide, and the page that answers
+// "what is a mashup". A reading page in the same family as /pricing/ — one
+// .ss-page head, then .ss-section ss-reading sections. The long step
+// sections break into Cards galleries (the kit's equal-width cards), the
+// site's drawn two-track figure and the kit's .ss-scroll tables, so no
+// screen is a wall of prose — and the guide's own checked example pair is
+// loaded straight into the embedded tool at "Try the example pair".
 
 type LooseItem = { title?: string; body?: string };
-type LooseSection = { id: string; title: string; body?: string; items?: LooseItem[] };
+type LooseTable = { headers: string[]; rows: string[][] };
+type LooseSection = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: LooseItem[];
+  table?: LooseTable;
+};
 type FaqItem = { question: string; answer: string };
 type Cta = { label?: string; href?: string };
 
@@ -55,6 +65,19 @@ function LockFigure({ ariaLabel, caption }: { ariaLabel: string; caption: string
   );
 }
 
+function FaqList({ items, renderCopyFn }: { items: FaqItem[]; renderCopyFn: (s: string) => React.ReactNode }) {
+  return (
+    <div className="ss-faqlist">
+      {items.map((f) => (
+        <details key={f.question}>
+          <summary>{f.question}</summary>
+          <p>{renderCopyFn(f.answer)}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 export default function HowToMakeAMashupPage({ content, config }: NativeRouteProps) {
   const c = content as {
     h1?: string;
@@ -62,10 +85,12 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
     ctas?: Cta[];
     sections?: LooseSection[];
     faq?: FaqItem[];
+    genreFaq?: FaqItem[];
   };
   const t = uiStringsFor(config.language || "en");
   const sections = c.sections ?? [];
   const faq = c.faq ?? [];
+  const genreFaq = c.genreFaq ?? [];
   const h1 = c.h1 ?? content.title;
   const cta = c.ctas?.[0];
 
@@ -102,6 +127,24 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
                 caption="When the tempos match, every beat of the vocal lands on a beat of the groove — the grid runs through both tracks."
               />
             ) : null}
+            {s.table ? (
+              <div className="ss-scroll">
+                <table className="ss-table">
+                  <thead>
+                    <tr>{s.table.headers.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((row, ri) => (
+                      <tr key={ri}>
+                        {row.map((cell, ci) =>
+                          ci === 0 ? <th key={ci} scope="row">{renderCopy(cell)}</th> : <td key={ci}>{renderCopy(cell)}</td>,
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {s.items?.length ? (
               <Cards>
                 {s.items.map((item, j) => (
@@ -112,22 +155,15 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
                 ))}
               </Cards>
             ) : null}
+            {s.id === "try-example-pair" ? (
+              <div id="tool">
+                <MashupTool strings={t} pricingHref="/pricing/" />
+              </div>
+            ) : null}
+            {s.id === "mashup-questions" && genreFaq.length ? <FaqList items={genreFaq} renderCopyFn={renderCopy} /> : null}
+            {s.id === "making-questions" && faq.length ? <FaqList items={faq} renderCopyFn={renderCopy} /> : null}
           </section>
         ))}
-
-        {faq.length ? (
-          <section className="ss-section ss-reading">
-            <h2>{t.faqHeading}</h2>
-            <div className="ss-faqlist">
-              {faq.map((f) => (
-                <details key={f.question}>
-                  <summary>{f.question}</summary>
-                  <p>{renderCopy(f.answer)}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        ) : null}
 
         <section className="ss-section ss-reading ss-closing">
           <p className="ss-lede">No software to install: choose your two songs and hear them click.</p>
