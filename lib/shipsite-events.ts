@@ -13,7 +13,7 @@
 // helper posts there itself). In "aggregate" mode a browser sending Do Not Track or Global Privacy Control is not
 // counted, as the site's privacy page says. An automated browser's events are marked probe: 1 (automated()).
 import { eventAliases } from "./shipsite-funnel";
-import measurementMode from "./shipsite-measure-mode";
+import measurementMode, { firstPartyOnly } from "./shipsite-measure-mode";
 
 type Props = Record<string, string | number | boolean>;
 type Recorded = { name: string; path: string; at: string; props?: Props; kit?: boolean };
@@ -215,6 +215,9 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
   else delete body.probe;
   delete body.test_run_id;
   delete body.testRunId;
+  if (firstPartyOnly) {
+    for (const field of Object.keys(body)) if (/^(referrer|referer|source|utm_.*)$/i.test(field)) delete body[field];
+  }
   const key = `${body.sample_code ?? ""}|${body.probe || 0}|${name}|${path}|${String(body.attempt_id ?? "")}|${body.offer_id ?? ""}|${body.variant ?? ""}|${body.moment ?? ""}`;
   const now = Date.now();
   if (!options.kit && mayReport()) sentBySite(name, path, now);
@@ -223,9 +226,10 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
   recent.set(key, now);
   (w.__shipsiteEvents ||= []).push({ name, path, at: new Date(now).toISOString(), props: body, ...(options.kit ? { kit: true } : {}) } satisfies Recorded);
   if (!mayReport()) return;
+  if (firstPartyOnly && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && body.probe) return;
   // The production loaders own vendor page views. Sending another GA4
   // page_view here doubles automatic views. Forward only custom actions.
-  if (name !== "page_view" && !name.startsWith("sample_share_") && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && !body.probe) {
+  if (!firstPartyOnly && name !== "page_view" && !name.startsWith("sample_share_") && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && !body.probe) {
     try { w.gtag?.("event", name, body); } catch { /* a vendor's failure is never the page's */ }
     try { w.plausible?.(name, { props: body }); } catch { /* idem */ }
     try { w.clarity?.("event", name); w.clarity?.("set", "funnel_step", name); } catch { /* idem */ }
