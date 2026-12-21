@@ -169,11 +169,18 @@ export function publicHostRedirect(request, env) {
   if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
       !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
   const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
-  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+  // The production Worker's own workers.dev address is a canonical-URL lie
+  // (sitemap, robots.txt and og:url all name the owner's domain), so it answers
+  // a 301 — not 308, so browsers may re-bookmark — to the same path and query
+  // on the site's domain. The preview never redirects, and neither does the
+  // site's own www twin, which keeps its 308 below.
+  const workersDev = /(?:^|\.)workers\.dev$/.test(url.hostname);
+  if (!workersDev && url.hostname !== twin) return null;
+  if (!/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
       /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
       /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
   url.hostname = site.hostname;
-  return url.href;
+  return { href: url.href, status: workersDev ? 301 : 308 };
 }
 
 // Keep only public content-addressed styles at the edge. Never substitute a
@@ -206,7 +213,7 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
-    if (canonical) return Response.redirect(canonical, 308);
+    if (canonical) return Response.redirect(canonical.href, canonical.status);
     // /api/* is the site's own backend (backend/api.mjs): it never reaches the
     // asset layer and is never trailing-slash redirected.
     const pathname = new URL(request.url).pathname;
