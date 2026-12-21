@@ -53,8 +53,8 @@ export default function AnalyticsTags() {
     if (ga4) {
       once("ga4", () => {
         const layer = (w.dataLayer = w.dataLayer || []) as unknown[];
-        const gtag = function (...args: unknown[]) {
-          (w.dataLayer as unknown[]).push(args);
+        const gtag: (...args: unknown[]) => void = function () {
+          layer.push(arguments);
         };
         w.gtag = gtag;
         gtag("js", new Date());
