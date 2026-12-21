@@ -230,6 +230,12 @@ details > summary::-webkit-details-marker { display: none; }
 .ss-upgrade h3 { font-size: var(--step-1); margin: 0; }
 .ss-upgrade ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
 .ss-upgrade .ss-upgrade-terms { font-size: 0.85rem; color: var(--text-muted); }
+.ss-sample { border-top: 1.5px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.ss-sample-title { font-weight: 700; margin: 0; }
+.ss-sample-versions { display: flex; flex-direction: column; gap: 6px; }
+.ss-sample-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ss-sample-label { font-size: 0.9rem; }
+.ss-sample-btn { min-width: 96px; }
 
 /* ── Header/footer link spacing + phone ──────────────────────────────────── */
 @media (max-width: 760px) {

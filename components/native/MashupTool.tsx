@@ -18,6 +18,7 @@ import {
   type TrackAnalysis,
 } from "../../lib/mashup/engine";
 import { encodeMp3 } from "../../lib/mashup/mp3";
+import SampleAudioDemo from "./SampleAudioDemo";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 type Slot = "a" | "b";
@@ -552,6 +553,12 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
           <aside className="ss-upgrade">
             <p className="ss-upgrade-title">{t.upgradeTitle}</p>
             <p className="ss-upgrade-body">{t.upgradeBody}</p>
+            <SampleAudioDemo t={t} />
+            <ul>
+              <li>{t.planSep}</li>
+              <li>{t.planWav}</li>
+              <li>{t.planSaved}</li>
+            </ul>
             <a className="ss-upgrade-link" href={pricingHref}>
               {t.upgradeLink}
             </a>

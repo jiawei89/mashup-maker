@@ -87,6 +87,20 @@ const primary = {
   upgradeBody: "Cloud vocal separation arrives with the paid plans — Pro from $2 for your first month.",
   upgradeLink: "See the plans",
 
+  // the upgrade card's "hear the difference" sample (a synthetic example)
+  sampleTitle: "Hear the difference",
+  samplePro: "Pro — WAV export",
+  sampleFree: "Free — MP3",
+  samplePreparing: "Making the example…",
+  sampleNote:
+    "A synthetic example made in this tab — not your songs. It shows what a Pro WAV export keeps that the free MP3's compression smooths away (a simplified simulation).",
+  sampleFailed: "This browser could not make the example.",
+
+  // Pro's entitlements, the pricing contract's words
+  planSep: "30 cloud vocal separations a month",
+  planWav: "WAV 44.1kHz export",
+  planSaved: "Saved mixes",
+
   // contact form
   formEmail: "Your email",
   formMessage: "Your message",
