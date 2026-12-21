@@ -74,6 +74,7 @@ NEXT_PUBLIC_SITE_URL = "https://mashup-maker.online"
 SHIPSITE_ENVIRONMENT = "production"
 PROJECT_ID = "prj_e19f92d1-0e3"
 SALES_ENABLED = "0"
+CSP_SCRIPT_SRC = "enforce"
 
 [[env.production.d1_databases]]
 binding = "DB"

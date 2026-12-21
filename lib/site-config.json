@@ -904,7 +904,7 @@
     }
   ],
   "contactEmail": "hello@mashup-maker.online",
-"footerNote": "Mashup Maker is an independent site run by its owner and is not affiliated with RaveDJ, Song Mashup Maker, Lacuna or any music platform. Mix only songs you have the rights to use.",
+  "footerNote": "Mashup Maker is an independent site run by its owner and is not affiliated with RaveDJ, Song Mashup Maker, Lacuna or any music platform. Mix only songs you have the rights to use.",
   "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
@@ -914,7 +914,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-TDZ705YLBH"
+    "ga4": "G-TDZ705YLBH",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "mashup-maker.online"
+    }
   },
   "googleSiteVerification": "9Q1ELzhPHMzhbDbFJiHqigjooATg8QhZFQ-yc3I5BMs"
 }
