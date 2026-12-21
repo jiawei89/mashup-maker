@@ -25,6 +25,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const faq = (content as { faq?: FaqItem[] }).faq ?? [];
   const h1 = (content as { h1?: string }).h1 ?? content.title;
   const lede = (content as { heroText?: string }).heroText ?? "";
+  const lastUpdated = (content as { lastUpdated?: string }).lastUpdated ?? "";
   const last = sections.length - 1;
 
   return (
@@ -97,6 +98,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <a className="ss-primary ss-closing-cta" href="#tool">
             ⇄ {t.closingCta}
           </a>
+          {lastUpdated ? (
+            <p className="ss-small">Last updated: {lastUpdated}</p>
+          ) : null}
         </section>
       </main>
       <SiteFooter config={config} />

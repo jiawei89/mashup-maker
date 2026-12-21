@@ -3,6 +3,7 @@
   "description": "Mix two songs into one mashup in your browser. Mashup Maker detects BPM and key, aligns the beats and exports a free MP3 – no account, nothing uploaded.",
   "h1": "Mashup Maker",
   "heroText": "Pick two songs from your own collection and this free mashup maker finds each track's speed (BPM) and musical key, lines the beats up and hands you a finished MP3. The whole mix is made on your device: your files are never uploaded, and you do not need an account.",
+  "lastUpdated": "21 December 2026",
   "ctas": [
     {
       "label": "Mix two songs now",
@@ -16,6 +17,25 @@
     }
   ],
   "sections": [
+    {
+      "id": "verify-it",
+      "title": "What this mashup maker does — check it right here",
+      "body": "Mashup Maker reads the two songs you give it, measures each track's speed in BPM and its musical key, lines the beats up and hands you a finished MP3 — on your device, with no upload and no account. You do not have to take that measuring on faith: the deck above ships with a built-in example pair, and these are the mashup maker's own measurements of those two files, exactly as its lanes report them. Load the example pair and watch the same numbers appear under each song.",
+      "items": [
+        {
+          "title": "Somewhere Sunny.mp3 — measured",
+          "body": "109 BPM, A minor, 0:59."
+        },
+        {
+          "title": "Basic Implosion.mp3 — measured",
+          "body": "152 BPM, A minor, 2:30."
+        },
+        {
+          "title": "How to verify on the spot",
+          "body": "Click “Load the example pair” in the tool above; each lane prints its track's BPM, musical key and length beside the waveform, and the mashup maker runs the same measuring on any two songs you drop in."
+        }
+      ]
+    },
     {
       "id": "how-it-works",
       "title": "How to make a mashup",
@@ -147,6 +167,7 @@
         "name": "Mashup Maker",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any desktop web browser",
+        "dateModified": "2026-12-21",
         "offers": [
           {
             "@type": "Offer",
