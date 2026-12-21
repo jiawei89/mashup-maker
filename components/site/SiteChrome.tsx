@@ -145,7 +145,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             </div>
           ))}
         </div>
-        {config.footerNote ? <div className="ss-footer-small">{config.footerNote}</div> : null}
+        {config.footerNote || config.contactEmail ? (
+          <div className="ss-footer-small">
+            {config.footerNote ? <span>{config.footerNote}</span> : null}
+            {config.contactEmail ? <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a> : null}
+          </div>
+        ) : null}
       </div>
     </footer>
   );
