@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -10,9 +10,11 @@ import type { NativeRouteProps } from "./registry";
 
 // Pricing: one scannable page — the free mixer leads, Pro is the recommended
 // pick, the billing toggle switches the subscription cards between monthly and
-// yearly, the Separation Pack sits below as its own one-time card. Selling is
-// paused this launch, so no card carries a checkout control; the page's one
-// action is the approved "Start mixing free" link to the tool.
+// yearly, the Separation Pack sits below as its own one-time card. Every tier
+// on sale carries its own checkout link (/api/pay/checkout?plan=<tier id>),
+// and both billing variants stay in the HTML — the toggle only hides one set.
+// After hydration /api/pay/status gates the links: while selling is not ready
+// they are marked aria-disabled + data-sales-off.
 
 type LooseItem = { title?: string; body?: string };
 type LooseSection = {
@@ -32,6 +34,23 @@ type FaqItem = { question: string; answer: string };
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  // Selling gate: null until /api/pay/status answers, false while selling is
+  // not ready, true once checkout is allowed.
+  const [salesReady, setSalesReady] = useState<boolean | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/pay/status", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((s) => {
+        if (live) setSalesReady(Boolean(s?.ready));
+      })
+      .catch(() => {
+        if (live) setSalesReady(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const sections = ((content as { sections?: LooseSection[] }).sections ?? []) as LooseSection[];
   const plans = sections.find((s) => s.id === "plans");
@@ -92,43 +111,78 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <h3>
                 {pro?.title} <span className="ss-plan-badge">{t.planRecommended}</span>
               </h3>
-              {yearly ? (
-                <>
-                  <div className="ss-plan-price">
-                    <span className="num">$7.50</span>
-                    <span className="per">a month · billed $90 yearly</span>
-                  </div>
-                  <p>{renderCopy(proYear?.body ?? "")}</p>
-                </>
-              ) : (
-                <>
-                  <div className="ss-plan-price">
-                    <span className="num">$2</span>
-                    <span className="per">first month</span>
-                  </div>
-                  <p>{renderCopy(pro?.body ?? "")}</p>
-                </>
-              )}
+              {/* Both billing variants stay in the HTML; the toggle only hides one. */}
+              <div hidden={yearly}>
+                <div className="ss-plan-price">
+                  <span className="num">$2</span>
+                  <span className="per">first month</span>
+                </div>
+                <p>{renderCopy(pro?.body ?? "")}</p>
+                <a
+                  className="ss-plan-cta"
+                  href="/api/pay/checkout?plan=pro"
+                  data-shipsite-checkout="true"
+                  data-product="pro"
+                  aria-disabled={salesReady === false ? true : undefined}
+                  data-sales-off={salesReady === false ? true : undefined}
+                >
+                  Start Pro — $2 first month
+                </a>
+              </div>
+              <div hidden={!yearly}>
+                <div className="ss-plan-price">
+                  <span className="num">$7.50</span>
+                  <span className="per">a month · billed $90 yearly</span>
+                </div>
+                <p>{renderCopy(proYear?.body ?? "")}</p>
+                <a
+                  className="ss-plan-cta"
+                  href="/api/pay/checkout?plan=pro-annual"
+                  data-shipsite-checkout="true"
+                  data-product="pro-annual"
+                  aria-disabled={salesReady === false ? true : undefined}
+                  data-sales-off={salesReady === false ? true : undefined}
+                >
+                  Start Pro — $90 a year
+                </a>
+              </div>
             </article>
             <article className="ss-plan">
               <h3>{studio?.title}</h3>
-              {yearly ? (
-                <>
-                  <div className="ss-plan-price">
-                    <span className="num">$20</span>
-                    <span className="per">a month · billed $240 yearly</span>
-                  </div>
-                  <p>{renderCopy(studioYear?.body ?? "")}</p>
-                </>
-              ) : (
-                <>
-                  <div className="ss-plan-price">
-                    <span className="num">$24</span>
-                    <span className="per">a month</span>
-                  </div>
-                  <p>{renderCopy(studio?.body ?? "")}</p>
-                </>
-              )}
+              <div hidden={yearly}>
+                <div className="ss-plan-price">
+                  <span className="num">$24</span>
+                  <span className="per">a month</span>
+                </div>
+                <p>{renderCopy(studio?.body ?? "")}</p>
+                <a
+                  className="ss-plan-cta"
+                  href="/api/pay/checkout?plan=studio"
+                  data-shipsite-checkout="true"
+                  data-product="studio"
+                  aria-disabled={salesReady === false ? true : undefined}
+                  data-sales-off={salesReady === false ? true : undefined}
+                >
+                  Start Studio — $24 a month
+                </a>
+              </div>
+              <div hidden={!yearly}>
+                <div className="ss-plan-price">
+                  <span className="num">$20</span>
+                  <span className="per">a month · billed $240 yearly</span>
+                </div>
+                <p>{renderCopy(studioYear?.body ?? "")}</p>
+                <a
+                  className="ss-plan-cta"
+                  href="/api/pay/checkout?plan=studio-annual"
+                  data-shipsite-checkout="true"
+                  data-product="studio-annual"
+                  aria-disabled={salesReady === false ? true : undefined}
+                  data-sales-off={salesReady === false ? true : undefined}
+                >
+                  Start Studio — $240 a year
+                </a>
+              </div>
             </article>
           </div>
           {pack ? (
@@ -141,6 +195,16 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 </div>
               </div>
               <p>{renderCopy(pack.body ?? "")}</p>
+              <a
+                className="ss-plan-cta"
+                href="/api/pay/checkout?plan=separation-pack"
+                data-shipsite-checkout="true"
+                data-product="separation-pack"
+                aria-disabled={salesReady === false ? true : undefined}
+                data-sales-off={salesReady === false ? true : undefined}
+              >
+                Buy the Separation Pack — $8
+              </a>
             </article>
           ) : null}
         </section>

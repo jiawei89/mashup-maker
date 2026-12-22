@@ -738,9 +738,9 @@
       "Beat-matches two audio files the visitor uploads (auto BPM and key detection, one-tap tempo alignment, adjustable per-track volume) and exports the aligned mix as a downloadable MP3, entirely in the visitor's browser with no server upload."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -906,13 +906,6 @@
   "contactEmail": "hello@mashup-maker.online",
   "footerNote": "Mashup Maker is an independent site run by its owner and is not affiliated with RaveDJ, Song Mashup Maker, Lacuna or any music platform. Mix only songs you have the rights to use.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-TDZ705YLBH",
     "clarity": "zwtf3cnjns",

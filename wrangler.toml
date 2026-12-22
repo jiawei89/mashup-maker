@@ -22,9 +22,20 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-e19f92d1-0e3-mashup-maker.davidjw-deng-f9a.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 PROJECT_ID = "prj_e19f92d1-0e3"
-# The pricing contract's release_authority.public_sales is false: nothing is sold
-# until the owner lifts the pause. Checkout refuses while this is not "1".
-SALES_ENABLED = "0"
+# The owner connected the payment platform (live keys): selling is on. Checkout
+# refuses while this is not "1".
+SALES_ENABLED = "1"
+PAYMENT_PROVIDER = "stripe"
+# Stripe price ids, live mode (production defaults; [env.preview.vars] override
+# them with the test-mode ids).
+STRIPE_PRICE_PRO = "price_1UpVLM8UgHCD4qofE0auSYay"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UpVLM8UgHCD4qof32kXwb64"
+STRIPE_PRICE_STUDIO = "price_1UpVLN8UgHCD4qofxF5FKTsW"
+STRIPE_PRICE_STUDIO_ANNUAL = "price_1UpVLN8UgHCD4qofAvKjGwPI"
+STRIPE_PRICE_PACK = "price_1UpVLN8UgHCD4qofcuWHWxYt"
+# Pro's first-month intro: a one-time $7-off coupon the Worker applies to the
+# checkout session for a first-time Pro monthly customer.
+PAYMENT_INTRO_COUPON = "pro-first-month"
 
 [env.preview]
 name = "shipsite-site-prj-e19f92d1-0e3-mashup-maker-preview"
@@ -46,7 +57,15 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-e19f92d1-0e3-mashup-maker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 PROJECT_ID = "prj_e19f92d1-0e3"
-SALES_ENABLED = "0"
+SALES_ENABLED = "1"
+PAYMENT_PROVIDER = "stripe"
+# Stripe price ids, test mode: the preview takes test payments.
+STRIPE_PRICE_PRO = "price_1UpVLK9pX6NJBtQlYy2GVcJi"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UpVLK9pX6NJBtQlNARQw1Mh"
+STRIPE_PRICE_STUDIO = "price_1UpVLL9pX6NJBtQleDMyqDnG"
+STRIPE_PRICE_STUDIO_ANNUAL = "price_1UpVLL9pX6NJBtQlRBgKgjaF"
+STRIPE_PRICE_PACK = "price_1UpVLL9pX6NJBtQlposKtzFV"
+PAYMENT_INTRO_COUPON = "pro-first-month"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -73,7 +92,8 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://mashup-maker.online"
 SHIPSITE_ENVIRONMENT = "production"
 PROJECT_ID = "prj_e19f92d1-0e3"
-SALES_ENABLED = "0"
+# Selling is on (the owner connected the payment platform, live keys).
+SALES_ENABLED = "1"
 CSP_SCRIPT_SRC = "enforce"
 
 [[env.production.d1_databases]]
