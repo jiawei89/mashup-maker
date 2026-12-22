@@ -13,7 +13,8 @@
     "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "cf-build": "opennextjs-cloudflare build",
-    "cf-preview": "opennextjs-cloudflare preview"
+    "cf-preview": "opennextjs-cloudflare preview",
+    "test:offline-checkout": "node scripts/offline-checkout-test.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
