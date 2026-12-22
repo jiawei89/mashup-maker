@@ -385,6 +385,38 @@ main#main, main#main > * { min-width: 0; }
 .ss-items li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 4px; border-radius: 2px; background: var(--secondary); }
 .ss-items strong { font-weight: 700; }
 
+/* ---------- checkout return: feedback invite (records only which reason was picked) ---------- */
+.ss-feedback-invite {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-panel);
+  padding: 18px 20px;
+  margin: 0 auto 22px;
+  max-width: 60ch;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ss-feedback-invite p { margin: 0; color: var(--text); max-width: none; font-size: 0.98rem; }
+.ss-feedback-thanks { color: var(--text-muted); }
+.ss-feedback-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.ss-feedback-options button {
+  background: #FFFFFF; color: var(--text); border: 1.5px solid var(--line);
+  border-radius: var(--radius-control); min-height: 40px; padding: 6px 16px;
+  font-family: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+}
+.ss-feedback-options button:hover { border-color: var(--accent); color: var(--accent); }
+.ss-feedback-more { color: var(--text-muted); font-size: 0.92rem; }
+.ss-feedback-more a { color: var(--accent); font-weight: 600; }
+.ss-feedback-dismiss {
+  position: absolute; top: 10px; right: 12px;
+  background: none; border: none; color: var(--text-muted);
+  font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  min-height: 32px; padding: 4px 8px;
+}
+.ss-feedback-dismiss:hover { color: var(--text); }
+
 @media (max-width: 900px) {
   .ss-plans { grid-template-columns: 1fr; }
   .ss-pack { grid-template-columns: 1fr; }

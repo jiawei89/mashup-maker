@@ -2,6 +2,7 @@ import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import MashupTool from "./MashupTool";
 import { LockFigure } from "./HowToMakeAMashupPage";
 import { renderCopy } from "./copy";
+import { FeedbackInvite } from "./FeedbackInvite";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -60,6 +61,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SkipLink />
       <SiteHeader config={config} />
       <main id="main">
+        <FeedbackInvite />
         <section className="ss-hero">
           <div className="ss-hero-head">
             <h1>{h1}</h1>
