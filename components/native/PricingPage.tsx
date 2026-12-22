@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -30,6 +30,48 @@ type LooseTable = {
   rows: { cells: string[] }[];
 };
 type FaqItem = { question: string; answer: string };
+
+// A guest who paid on another device names the email they paid with; the
+// Worker matches it against its own completed orders server-side and returns
+// a signed-in session. Nothing is granted from a return URL.
+function RestorePurchase({ t }: { t: ReturnType<typeof uiStringsFor> }) {
+  const [email, setEmail] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (state === "sending") return;
+    setState("sending");
+    fetch("/api/pay/restore", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email }),
+    })
+      .then(async (r) => {
+        const d = (await r.json().catch(() => ({}))) as { ok?: boolean };
+        setState(r.ok && d.ok ? "done" : "error");
+      })
+      .catch(() => setState("error"));
+  };
+  return (
+    <form className="ss-manage ss-restore" onSubmit={submit}>
+      <label htmlFor="restore-email">{t.restoreLabel}</label>
+      <p>{t.restoreHint}</p>
+      <input
+        id="restore-email"
+        type="email"
+        required
+        placeholder={t.restorePlaceholder}
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <button type="submit" className="ss-secondary" data-shipsite-restore-purchase="true" disabled={state === "sending"}>
+        {state === "sending" ? t.restoreSending : t.restoreAction}
+      </button>
+      {state === "done" ? <p role="status">{t.restoreDone}</p> : null}
+      {state === "error" ? <p role="alert">{t.restoreError}</p> : null}
+    </form>
+  );
+}
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
@@ -122,6 +164,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   className="ss-plan-cta"
                   href="/api/pay/checkout?plan=pro"
                   data-shipsite-checkout="true"
+                  data-shipsite-cta="true"
+                  data-shipsite-moment="pricing"
                   data-product="pro"
                   aria-disabled={salesReady === false ? true : undefined}
                   data-sales-off={salesReady === false ? true : undefined}
@@ -139,6 +183,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   className="ss-plan-cta"
                   href="/api/pay/checkout?plan=pro-annual"
                   data-shipsite-checkout="true"
+                  data-shipsite-cta="true"
+                  data-shipsite-moment="pricing"
                   data-product="pro-annual"
                   aria-disabled={salesReady === false ? true : undefined}
                   data-sales-off={salesReady === false ? true : undefined}
@@ -159,6 +205,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   className="ss-plan-cta"
                   href="/api/pay/checkout?plan=studio"
                   data-shipsite-checkout="true"
+                  data-shipsite-cta="true"
+                  data-shipsite-moment="pricing"
                   data-product="studio"
                   aria-disabled={salesReady === false ? true : undefined}
                   data-sales-off={salesReady === false ? true : undefined}
@@ -176,6 +224,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   className="ss-plan-cta"
                   href="/api/pay/checkout?plan=studio-annual"
                   data-shipsite-checkout="true"
+                  data-shipsite-cta="true"
+                  data-shipsite-moment="pricing"
                   data-product="studio-annual"
                   aria-disabled={salesReady === false ? true : undefined}
                   data-sales-off={salesReady === false ? true : undefined}
@@ -199,6 +249,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 className="ss-plan-cta"
                 href="/api/pay/checkout?plan=separation-pack"
                 data-shipsite-checkout="true"
+                data-shipsite-cta="true"
+                data-shipsite-moment="pricing"
                 data-product="separation-pack"
                 aria-disabled={salesReady === false ? true : undefined}
                 data-sales-off={salesReady === false ? true : undefined}
@@ -214,6 +266,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             </a>{" "}
             — cancel, change your plan or update your card in your payment provider's billing portal.
           </p>
+          <RestorePurchase t={t} />
         </section>
 
         {compare ? (

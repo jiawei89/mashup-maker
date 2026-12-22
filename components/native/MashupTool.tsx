@@ -620,7 +620,7 @@ function LaneColumn({
             e.target.value = "";
           }}
         />
-        <span className="ss-drop-name">{lane ? lane.file.name : t.noFile}</span>
+        <span className="ss-drop-name">{lane ? lane.file.name : slot === "a" ? t.noFileFirst : t.noFileSecond}</span>
         <span className="choose">{t.chooseFile}</span>
       </div>
       {lane?.busy ? (

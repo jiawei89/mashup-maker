@@ -32,7 +32,8 @@ const primary = {
   laneFirst: "First song — sings",
   laneSecond: "Second song — plays the backing",
   chooseFile: "Choose file",
-  noFile: "No file chosen",
+  noFileFirst: "No file chosen",
+  noFileSecond: "No second song yet",
   fileFormats: "MP3, WAV, M4A or FLAC",
 
   // the guide's checked example pair (CC BY 3.0; the licence link follows in JSX)
@@ -118,6 +119,13 @@ const primary = {
   accountIntro:
     "Sign in to keep your mixes, your plan and your separation allowances in one place. Without an account the browser mixer on the home page still works — nothing is stored there.",
   accountUnconfigured: "Sign-in is being set up. When it opens, this page shows your plan and what you have used.",
+  restoreLabel: "Bought a plan as a guest?",
+  restoreHint: "Enter the email you paid with — this browser and any device you sign in with that address get your plan back.",
+  restorePlaceholder: "you@example.com",
+  restoreAction: "Restore purchase",
+  restoreDone: "Purchase restored — your plan is active here.",
+  restoreError: "No purchase found for that email. Check the address, or complete a checkout first.",
+  restoreSending: "Checking…",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
