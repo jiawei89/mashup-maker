@@ -484,17 +484,21 @@ async function payPlan(request, env) {
 }
 
 async function payPortal(request, env) {
+  // A browser opening the manage-subscription link follows a real redirect to
+  // the provider's portal; JSON callers get the URL to follow themselves.
+  const wantsPage = acceptsHtml(request);
+  const back = (why) => redirect(`/account/?portal=${why}`, 302);
   const payment = paymentReady(env);
-  if (!payment) return json({ error: "payment_not_connected" }, 503);
+  if (!payment) return wantsPage ? back("unavailable") : json({ error: "payment_not_connected" }, 503);
   const user = await userForRequest(env, request);
-  if (!user) return json({ error: "sign_in_required" }, 401);
+  if (!user) return wantsPage ? back("sign-in") : json({ error: "sign_in_required" }, 401);
   const customerId = user.stripe_customer_id;
-  if (!customerId) return json({ error: "no_billing_profile" }, 404);
+  if (!customerId) return wantsPage ? back("none") : json({ error: "no_billing_profile" }, 404);
   const { ok, data } = await stripeApi(payment.key, "billing_portal/sessions", {
     customer: customerId, return_url: `${new URL(request.url).origin}/account/`,
   });
-  if (!ok || !data?.url) return json({ error: "portal_failed" }, 502);
-  return json({ redirect: data.url });
+  if (!ok || !data?.url) return wantsPage ? back("failed") : json({ error: "portal_failed" }, 502);
+  return wantsPage ? redirect(data.url, 302) : json({ redirect: data.url });
 }
 
 // ---------- site: contact + events ----------

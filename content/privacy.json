@@ -8,7 +8,21 @@
     {
       "id": "data-categories",
       "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser, or Replicate for the paid tools that run on a server; legal basis: contract); Account email (source: the visitor, at sign-in; purpose: sign-in, purchases and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract); Payment details (source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "This site processes exactly three categories of personal data, listed below; no personal data beyond them is collected. To learn which pages help visitors, the live site also counts page views and clicks in aggregate: these counts use no cookies, no visitor or session identifier and no storage on your device, individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted.",
+      "items": [
+        {
+          "title": "What a visitor gives the tool (files, text, settings)",
+          "body": "Source: the visitor. Purpose: to do the job the visitor asked for. Retention: only for the request; not kept after it unless the visitor saves it. Processor: the visitor's own browser, or Replicate for the paid tools that run on a server. Legal basis: contract."
+        },
+        {
+          "title": "Account email",
+          "body": "Source: the visitor, at sign-in. Purpose: sign-in, purchases and the receipts and notices that go with them. Retention: while the account is open, then deleted on request. Processor: the site's sign-in provider. Legal basis: contract."
+        },
+        {
+          "title": "Payment details",
+          "body": "Source: the visitor, at checkout. Purpose: to take payment. Retention: held by the payment provider, never by this site. Processor: the hosted payment provider. Legal basis: contract."
+        }
+      ]
     },
     {
       "id": "processors",

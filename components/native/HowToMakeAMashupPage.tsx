@@ -48,7 +48,7 @@ function Lane({ y, heights, color }: { y: number; heights: number[]; color: stri
   );
 }
 
-function LockFigure({ ariaLabel, caption }: { ariaLabel: string; caption: string }) {
+export function LockFigure({ ariaLabel, caption }: { ariaLabel: string; caption: string }) {
   return (
     <figure className="ss-figure" role="img" aria-label={ariaLabel}>
       <svg className="ss-wave" viewBox="0 0 720 210" aria-hidden="true" focusable="false">

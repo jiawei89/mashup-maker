@@ -207,6 +207,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               </a>
             </article>
           ) : null}
+          <p className="ss-lede ss-manage">
+            Already subscribed?{" "}
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+              Manage subscription
+            </a>{" "}
+            — cancel, change your plan or update your card in your payment provider's billing portal.
+          </p>
         </section>
 
         {compare ? (

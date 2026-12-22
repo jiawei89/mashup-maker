@@ -21,15 +21,15 @@
       "id": "verify-it",
       "title": "What this mashup maker does — check it right here",
       "body": "Mashup Maker reads the two songs you give it, measures each track's speed in BPM and its musical key, lines the beats up and hands you a finished MP3 — on your device, with no upload and no account. You do not have to take that measuring on faith: the deck above ships with a built-in example pair, and these are the mashup maker's own measurements of those two files, exactly as its lanes report them. Load the example pair and watch the same numbers appear under each song.",
+      "table": {
+        "caption": "The tool's own measurements of the built-in example pair",
+        "head": ["Track", "BPM", "Key", "Length"],
+        "rows": [
+          ["Somewhere Sunny.mp3", "109", "A minor", "0:59"],
+          ["Basic Implosion.mp3", "152", "A minor", "2:30"]
+        ]
+      },
       "items": [
-        {
-          "title": "Somewhere Sunny.mp3 — measured",
-          "body": "109 BPM, A minor, 0:59."
-        },
-        {
-          "title": "Basic Implosion.mp3 — measured",
-          "body": "152 BPM, A minor, 2:30."
-        },
         {
           "title": "How to verify on the spot",
           "body": "Click “Load the example pair” in the tool above; each lane prints its track's BPM, musical key and length beside the waveform, and the mashup maker runs the same measuring on any two songs you drop in."
@@ -57,26 +57,24 @@
           "title": "Export the MP3",
           "body": "Save the aligned mix as an MP3 file on your device. No watermark, no waiting list, no account needed to download."
         }
-      ]
+      ],
+      "figure": {
+        "kind": "lock",
+        "caption": "The lock grid: each track's beats drawn as a lane of bars — when the tempos match, both lanes share one grid."
+      }
     },
     {
       "id": "what-makes-it-work",
       "title": "Why two songs fit – or clash",
       "body": "A mashup is two songs layered so each keeps its own role: one carries the vocal, the other carries the groove. The tool gives you the two numbers that predict the fit.",
-      "items": [
-        {
-          "title": "Match the tempo",
-          "body": "Two songs within a few BPM of each other align cleanly. Bigger gaps still work: the slower track speeds up a little, and drums rarely reveal a small stretch."
-        },
-        {
-          "title": "Harmonic mixing",
-          "body": "Songs in the same key, or in keys that are close on the circle of fifths, blend without sour notes. This is harmonic mixing, and it is why the key detection matters."
-        },
-        {
-          "title": "Vocal over instrumental track",
-          "body": "The classic recipe is a sung part from one song over an instrumental track from another. In the free mixer you build that balance by ear, moving each track's volume."
-        }
-      ]
+      "table": {
+        "head": ["Signal", "What it predicts"],
+        "rows": [
+          ["Match the tempo", "Two songs within a few BPM of each other align cleanly. Bigger gaps still work: the slower track speeds up a little, and drums rarely reveal a small stretch."],
+          ["Harmonic mixing", "Songs in the same key, or in keys that are close on the circle of fifths, blend without sour notes — the reason key detection matters."],
+          ["Vocal over instrumental", "The classic recipe: a sung part from one song over an instrumental track from another. In the free mixer you build that balance by ear, moving each track's volume."]
+        ]
+      }
     },
     {
       "id": "listen-and-adjust",
@@ -91,7 +89,11 @@
           "title": "Check the seams",
           "body": "Play from the middle of the mix, not just the start. The place where two songs hand over is where alignment is easiest to judge."
         }
-      ]
+      ],
+      "figure": {
+        "kind": "faders",
+        "caption": "Two per-track faders: pull one song under the other while the mix keeps playing, the way a DJ rides the crossfader."
+      }
     },
     {
       "id": "your-mix",

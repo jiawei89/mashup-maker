@@ -52,6 +52,10 @@ h1, h2, h3, h4 {
 }
 .ss-skip:focus { top: 8px; }
 
+/* Pricing page: the manage-subscription row reads as a control row, not body copy */
+.ss-manage { color: var(--text); }
+.ss-manage a { font-weight: 700; }
+
 /* ── Header / footer chrome ──────────────────────────────────────────────── */
 .ss-header { background: var(--background); }
 .ss-header-row {

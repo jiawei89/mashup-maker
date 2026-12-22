@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import MashupTool from "./MashupTool";
+import { LockFigure } from "./HowToMakeAMashupPage";
 import { renderCopy } from "./copy";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -10,6 +11,8 @@ import type { NativeRouteProps } from "./registry";
 
 type FaqItem = { question: string; answer: string };
 type LooseItem = { title?: string; body?: string };
+type LooseTable = { caption?: string; head: string[]; rows: string[][] };
+type LooseFigure = { kind: "lock" | "faders"; caption: string };
 type LooseSection = {
   id: string;
   title: string;
@@ -17,7 +20,31 @@ type LooseSection = {
   body?: string;
   items?: LooseItem[];
   steps?: LooseItem[];
+  table?: LooseTable;
+  figure?: LooseFigure;
 };
+
+// Two per-track volume faders, drawn in code (teal / ochre — the palette's
+// two accents), beside "listen and adjust".
+function FadersFigure({ caption }: { caption: string }) {
+  return (
+    <figure
+      className="ss-figure"
+      role="img"
+      aria-label="Diagram of two per-track volume faders, one teal and one ochre, each with a handle part-way along its track"
+    >
+      <svg className="ss-wave" viewBox="0 0 720 170" aria-hidden="true" focusable="false">
+        <text x={20} y={30} fontSize={13} fontWeight={700} fill="#0E6B5C">TRACK 1</text>
+        <line x1={20} y1={62} x2={700} y2={62} stroke="#C7D2CB" strokeWidth={6} strokeLinecap="round" />
+        <rect x={430} y={44} width={18} height={36} rx={6} fill="#0E6B5C" />
+        <text x={20} y={110} fontSize={13} fontWeight={700} fill="#A87614">TRACK 2</text>
+        <line x1={20} y1={142} x2={700} y2={142} stroke="#C7D2CB" strokeWidth={6} strokeLinecap="round" />
+        <rect x={250} y={124} width={18} height={36} rx={6} fill="#A87614" />
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
@@ -52,6 +79,25 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <h2>{s.title}</h2>
             {s.lead ? <p className="ss-lede">{renderCopy(s.lead)}</p> : null}
             {s.body ? <p>{renderCopy(s.body)}</p> : null}
+            {s.table ? (
+              <div className="ss-scroll">
+                <table className="ss-table">
+                  {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                  <thead>
+                    <tr>{s.table.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((row, ri) => (
+                      <tr key={ri}>
+                        {row.map((cell, ci) =>
+                          ci === 0 ? <th key={ci} scope="row">{cell}</th> : <td key={ci}>{renderCopy(cell)}</td>,
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {s.steps?.length ? (
               <ol className="ss-stepsdoc">
                 {s.steps.map((step, j) => (
@@ -76,6 +122,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 ))}
               </ul>
             ) : null}
+            {s.figure?.kind === "lock" ? (
+              <LockFigure ariaLabel={s.figure.caption} caption={s.figure.caption} />
+            ) : null}
+            {s.figure?.kind === "faders" ? <FadersFigure caption={s.figure.caption} /> : null}
           </section>
         ))}
 
