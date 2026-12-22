@@ -86,11 +86,14 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
     sections?: LooseSection[];
     faq?: FaqItem[];
     genreFaq?: FaqItem[];
+    pickFaq?: FaqItem[];
+    lastUpdated?: string;
   };
   const t = uiStringsFor(config.language || "en");
   const sections = c.sections ?? [];
   const faq = c.faq ?? [];
   const genreFaq = c.genreFaq ?? [];
+  const pickFaq = c.pickFaq ?? [];
   const h1 = c.h1 ?? content.title;
   const cta = c.ctas?.[0];
 
@@ -101,6 +104,7 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
       <main id="main">
         <div className="ss-page">
           <h1>{h1}</h1>
+          {c.lastUpdated ? <p className="ss-small">Last updated: {c.lastUpdated}</p> : null}
           {c.heroText ? <p className="ss-doc-intro">{renderCopy(c.heroText)}</p> : null}
           {cta ? (
             <a className="ss-primary ss-closing-cta" href={cta.href ?? "/"}>
@@ -155,13 +159,16 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
                 ))}
               </Cards>
             ) : null}
-            {s.id === "try-example-pair" ? (
+            {s.id === "try-the-example-pair" ? (
               <div id="tool">
+                {/* In-page jump target for "do it now" links. */}
+                <div id="do-it-now" aria-hidden="true" />
                 <MashupTool strings={t} pricingHref="/pricing/" />
               </div>
             ) : null}
             {s.id === "mashup-questions" && genreFaq.length ? <FaqList items={genreFaq} renderCopyFn={renderCopy} /> : null}
             {s.id === "making-questions" && faq.length ? <FaqList items={faq} renderCopyFn={renderCopy} /> : null}
+            {s.id === "pick-questions" && pickFaq.length ? <FaqList items={pickFaq} renderCopyFn={renderCopy} /> : null}
           </section>
         ))}
 
