@@ -16,6 +16,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 
 import { uiStringsFor } from "../../lib/ui-strings";
+import { AccountArea } from "../AccountArea";
 
 /** The off-screen link keyboard visitors land on first. */
 export function SkipLink() {
@@ -97,6 +98,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ))}
         </nav>
         <div className="ss-header-actions">
+          <AccountArea />
           <button
             type="button"
             className="ss-menu"
@@ -121,6 +123,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               </a>
             ))}
           </nav>
+          <div className="ss-menu-account">
+            <AccountArea layout="list" />
+          </div>
         </div>
       ) : null}
     </header>

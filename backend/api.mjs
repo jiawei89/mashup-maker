@@ -317,6 +317,19 @@ async function stripeApi(key, path, body) {
   return { ok: response.ok, data };
 }
 
+// GET /api/pay/status: what the storefront gates on — keys bound, the mode the
+// checkout key charges in, whether selling is open, this project's id and the
+// price ids checkout charges with.
+const PAYMENT_PRICE_VARS = ["STRIPE_PRICE_PRO", "STRIPE_PRICE_PRO_ANNUAL", "STRIPE_PRICE_STUDIO", "STRIPE_PRICE_STUDIO_ANNUAL", "STRIPE_PRICE_PACK"];
+
+function payStatus(env) {
+  const key = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : (env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY);
+  const products = PAYMENT_PRICE_VARS.map((v) => env[v]).filter(Boolean);
+  const keysBound = Boolean(key && products.length === PAYMENT_PRICE_VARS.length);
+  const mode = key && (key.startsWith("sk_live_") || key.startsWith("rk_live_")) ? "live" : "test";
+  return json({ keysBound, mode, ready: keysBound && env.SALES_ENABLED === "1", project: env.PROJECT_ID ?? "", products });
+}
+
 async function payCheckout(request, env, ctx) {
   const payment = paymentReady(env);
   const planRaw = new URL(request.url).searchParams.get("plan") ?? "";
@@ -336,6 +349,15 @@ async function payCheckout(request, env, ctx) {
 
   const orderId = randomUUID();
   const origin = new URL(request.url).origin;
+  // The page's first-month intro ($2 first month): the monthly Pro checkout
+  // applies the contract's first-time coupon, and only for a customer with no
+  // completed order — a returning buyer pays the page's renewal price ($9).
+  const paidBefore = user?.sub
+    ? await first(env, "SELECT id FROM shipsite_orders WHERE user_sub = ? AND status = 'completed' LIMIT 1", user.sub).catch(() => null)
+    : null;
+  const introDiscount = env.PAYMENT_INTRO_COUPON && plan.tier === "pro" && plan.period === "monthly" && !paidBefore
+    ? env.PAYMENT_INTRO_COUPON
+    : null;
   const { ok, data } = await stripeApi(payment.key, "checkout/sessions", {
     mode: plan.mode,
     "line_items[0][price]": priceId,
@@ -343,6 +365,7 @@ async function payCheckout(request, env, ctx) {
     client_reference_id: user?.sub ?? orderId,
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
+    ...(introDiscount ? { "discounts[0][coupon]": introDiscount } : {}),
     "metadata[shipsite_project_id]": env.PROJECT_ID ?? "",
     "metadata[tier]": plan.tier,
     "metadata[period]": plan.period,
@@ -461,17 +484,21 @@ async function payPlan(request, env) {
 }
 
 async function payPortal(request, env) {
+  // A browser opening the manage-subscription link follows a real redirect to
+  // the provider's portal; JSON callers get the URL to follow themselves.
+  const wantsPage = acceptsHtml(request);
+  const back = (why) => redirect(`/account/?portal=${why}`, 302);
   const payment = paymentReady(env);
-  if (!payment) return json({ error: "payment_not_connected" }, 503);
+  if (!payment) return wantsPage ? back("unavailable") : json({ error: "payment_not_connected" }, 503);
   const user = await userForRequest(env, request);
-  if (!user) return json({ error: "sign_in_required" }, 401);
+  if (!user) return wantsPage ? back("sign-in") : json({ error: "sign_in_required" }, 401);
   const customerId = user.stripe_customer_id;
-  if (!customerId) return json({ error: "no_billing_profile" }, 404);
+  if (!customerId) return wantsPage ? back("none") : json({ error: "no_billing_profile" }, 404);
   const { ok, data } = await stripeApi(payment.key, "billing_portal/sessions", {
     customer: customerId, return_url: `${new URL(request.url).origin}/account/`,
   });
-  if (!ok || !data?.url) return json({ error: "portal_failed" }, 502);
-  return json({ redirect: data.url });
+  if (!ok || !data?.url) return wantsPage ? back("failed") : json({ error: "portal_failed" }, 502);
+  return wantsPage ? redirect(data.url, 302) : json({ redirect: data.url });
 }
 
 // ---------- site: contact + events ----------
@@ -541,6 +568,7 @@ export async function handleApi(request, env, ctx) {
       if (method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
       return separate(request, env, ctx);
     }
+    if (path === "/api/pay/status" && method === "GET") return payStatus(env);
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env, ctx);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env, ctx);
     if (path === "/api/pay/webhook") {

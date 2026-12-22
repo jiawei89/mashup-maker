@@ -52,6 +52,10 @@ h1, h2, h3, h4 {
 }
 .ss-skip:focus { top: 8px; }
 
+/* Pricing page: the manage-subscription row reads as a control row, not body copy */
+.ss-manage { color: var(--text); }
+.ss-manage a { font-weight: 700; }
+
 /* ── Header / footer chrome ──────────────────────────────────────────────── */
 .ss-header { background: var(--background); }
 .ss-header-row {
@@ -346,7 +350,16 @@ main#main, main#main > * { min-width: 0; }
 .ss-plan-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .ss-plan-price .num { font-family: "Unbounded", Verdana, sans-serif; font-size: 2rem; color: var(--text); }
 .ss-plan-price .per { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
-.ss-plan > p { margin: 0; color: var(--text); max-width: none; font-size: 0.95rem; }
+.ss-plan p { margin: 0; color: var(--text); max-width: none; font-size: 0.95rem; }
+.ss-plan-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent); color: var(--on-accent); border: none;
+  border-radius: var(--radius-control); min-height: 44px; padding: 8px 24px;
+  font-weight: 700; font-family: inherit; font-size: 16px; text-decoration: none; cursor: pointer;
+}
+.ss-plan-cta:hover { background: var(--accent-hover); }
+.ss-plan-cta:active { background: var(--accent-active); }
+.ss-plan-cta[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 .ss-pack { margin-top: 18px; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); display: grid; align-items: center; gap: 20px; }
 .ss-pack h3 { margin: 0 0 8px; }
 .ss-table { width: 100%; border-collapse: collapse; background: var(--surface); }
