@@ -362,6 +362,10 @@ async function payCheckout(request, env, ctx) {
     mode: plan.mode,
     "line_items[0][price]": priceId,
     "line_items[0][quantity]": 1,
+    // Live accounts without Stripe's automatic payment-method selection answer
+    // "No valid payment method types" without an explicit list; card is the
+    // activated method on this account (verified against a live session).
+    "allowed_payment_method_types[]": "card",
     client_reference_id: user?.sub ?? orderId,
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
