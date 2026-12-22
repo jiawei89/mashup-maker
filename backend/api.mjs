@@ -330,7 +330,7 @@ function payStatus(env) {
   return json({ keysBound, mode, ready: keysBound && env.SALES_ENABLED === "1", project: env.PROJECT_ID ?? "", products });
 }
 
-async function payCheckout(request, env, ctx) {
+async function payCheckout(request, env, ctx, api = stripeApi) {
   const payment = paymentReady(env);
   const planRaw = new URL(request.url).searchParams.get("plan") ?? "";
   const plan = checkoutTierOf(planRaw);
@@ -358,7 +358,7 @@ async function payCheckout(request, env, ctx) {
   const introDiscount = env.PAYMENT_INTRO_COUPON && plan.tier === "pro" && plan.period === "monthly" && !paidBefore
     ? env.PAYMENT_INTRO_COUPON
     : null;
-  const { ok, data } = await stripeApi(payment.key, "checkout/sessions", {
+  const { ok, data } = await api(payment.key, "checkout/sessions", {
     mode: plan.mode,
     "line_items[0][price]": priceId,
     "line_items[0][quantity]": 1,
@@ -401,14 +401,18 @@ async function grantCompleted(env, ctx, session, paymentKey) {
   const amountUsd = session.amount_total != null ? session.amount_total / 100 : null;
   const tier = String(metadata.tier ?? "").slice(0, 40);
   const period = String(metadata.period ?? "").slice(0, 20);
+  // The email the buyer paid with (Stripe's checkout contact): the anchor a
+  // guest's restore-purchase request is matched against, server-side only.
+  const buyerEmail = String(session.customer_details?.email ?? session.customer_email ?? "").trim().slice(0, 200);
 
   await run(env,
-    `INSERT INTO shipsite_orders (id, user_sub, session_id, provider, provider_order_id, tier, period, amount_usd, currency, status, test, created_at, updated_at)
-     VALUES (?, ?, ?, 'stripe', ?, ?, ?, ?, ?, 'completed', ?, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET status = 'completed', updated_at = excluded.updated_at`,
+    `INSERT INTO shipsite_orders (id, user_sub, session_id, provider, provider_order_id, tier, period, amount_usd, currency, status, test, buyer_email, created_at, updated_at)
+     VALUES (?, ?, ?, 'stripe', ?, ?, ?, ?, ?, 'completed', ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET status = 'completed', buyer_email = COALESCE(excluded.buyer_email, shipsite_orders.buyer_email), updated_at = excluded.updated_at`,
     existing?.id ?? randomUUID(), sub, session.id, providerOrderId, tier, period, amountUsd,
     String(session.currency ?? "usd").toUpperCase(),
     String(session.id ?? "").startsWith("cs_test_") ? 1 : 0,
+    buyerEmail || null,
     existing?.created_at ?? new Date().toISOString(), new Date().toISOString());
   if (sub) await run(env, "UPDATE shipsite_users SET plan = ? WHERE sub = ?", tier, sub).catch(() => {});
   ctx?.waitUntil?.(recordEvent(env, ctx, "purchase", "/api/pay/webhook", {
@@ -435,6 +439,45 @@ async function payReturn(request, env, ctx) {
   return wantsPage
     ? redirect(`/?checkout=completed&ref=${encodeURIComponent(digest(data.id))}`, 302)
     : json({ status: "completed" });
+}
+
+// POST /api/pay/restore { email }: a guest (or a visitor on a new device)
+// names the email they paid with; the server matches that email against its
+// own completed orders and re-grants the entitlement as a signed-in session.
+// Nothing is granted from a return URL: only this server-side order match.
+async function payRestore(request, env, ctx) {
+  const user = await userForRequest(env, request);
+  let body = {};
+  try { body = await request.json(); } catch { body = {}; }
+  // A signed-in visitor's verified Google email is tried first; a guest names
+  // the email in the form. Both are matched server-side, never from the URL.
+  const email = String(body?.email ?? user?.email ?? "").trim().slice(0, 200).toLowerCase();
+  if (!EMAIL_RE.test(email)) return json({ error: "invalid_email" }, 400);
+  if (rateLimited(`restore:${ipOf(request)}`, 10, 3600_000)) return json({ error: "rate_limited" }, 429);
+  const orders = await env.DB.prepare(
+    `SELECT id, tier, period, user_sub FROM shipsite_orders
+      WHERE provider = 'stripe' AND status = 'completed' AND lower(buyer_email) = ?
+      ORDER BY created_at DESC LIMIT 10`).bind(email).all().catch(() => ({ results: [] }));
+  const list = orders.results ?? [];
+  if (!list.length) return json({ error: "no_purchase_found" }, 404);
+  // The entitlement follows the paid email: the same email restores the same
+  // plan on any device, and an order already tied to an account keeps it.
+  const sub = list.find((o) => o.user_sub)?.user_sub ?? `email:${digest(email)}`;
+  const tier = list[0].tier;
+  await run(env,
+    `INSERT INTO shipsite_users (sub, email, name, picture, plan, created_at)
+     VALUES (?, ?, NULL, NULL, ?, ?)
+     ON CONFLICT(sub) DO UPDATE SET email = excluded.email, plan = excluded.plan`,
+    sub, email, tier, new Date().toISOString()).catch(() => {});
+  await run(env, "UPDATE shipsite_orders SET user_sub = ?, updated_at = ? WHERE id = ? AND user_sub IS NULL",
+    sub, new Date().toISOString(), list[0].id).catch(() => {});
+  const token = newToken();
+  await run(env, "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)",
+    randomUUID(), hashToken(token), sub, email, new Date(Date.now() + SESSION_DAYS * 86400_000).toISOString());
+  ctx?.waitUntil?.(recordEvent(env, ctx, "purchase_restored", "/api/pay/restore", {
+    tier, order_id: digest(list[0].id), provider: "stripe",
+  }));
+  return json({ ok: true, plan: tier }, 200, { "Set-Cookie": sessionCookie(token) });
 }
 
 async function payWebhook(request, env, ctx) {
@@ -580,6 +623,10 @@ export async function handleApi(request, env, ctx) {
       return payWebhook(request, env, ctx);
     }
     if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
+    if (path === "/api/pay/restore") {
+      if (method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+      return payRestore(request, env, ctx);
+    }
     if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
     if (path === "/api/_site/contact") {
       if (method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
@@ -605,3 +652,8 @@ export async function handleApi(request, env, ctx) {
 function acceptsHtml(request) {
   return (request.headers.get("Accept") ?? "").includes("text/html");
 }
+
+// Test hooks for the offline checkout harness (scripts/offline-checkout-test.mjs):
+// the plan mapping and the checkout builder with the provider injected, so the
+// exact request is asserted with no network and no credentials.
+export { checkoutTierOf, payCheckout };
