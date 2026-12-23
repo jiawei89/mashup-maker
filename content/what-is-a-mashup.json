@@ -1,0 +1,63 @@
+{
+  "title": "What Is a Mashup? Definition, Examples & How It Works",
+  "description": "A plain-English answer to what a mashup is, with real examples, why BPM and key decide whether two songs blend, and how to make one in your browser.",
+  "h1": "What Is a Mashup?",
+  "heroText": "So, what is a mashup? A mashup is a new track built by layering two existing songs so each keeps its own role — one song carries the vocal, the other carries the groove — over a shared beat. This page gives you the plain definition, examples you already know by heart, the two numbers that decide whether any pair will blend, and the fastest way to hear it yourself: right here in your browser, with your own two files.",
+  "ctas": [
+    {
+      "label": "Make a mashup now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the step-by-step guide",
+      "href": "/how-to-make-a-mashup/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "mashup-music-definition",
+      "title": "The mashup music definition, in plain English",
+      "body": "A mashup is one finished song made from two. Take the vocal from a song you love, lay it over the instrumental of a different song, and line the two up so they move at the same speed and land their beats together. Neither song is re-recorded, rebuilt or replaced — each one keeps the job it was made for. The first song keeps being a vocal: the melody, the words, the performance. The second keeps being a groove: the drums, the bass, the chords the vocal rides on.\n\nThat division of labour is what separates a mashup from every neighbouring form. A remix rebuilds one song. A cover re-performs one song. A mashup is the only form where two finished recordings meet, unchanged, and become a third thing. Done well, it sounds almost inevitable — a familiar voice landing somewhere it has never been, on a beat it seems to have always known.\n\nThat is the whole definition. Everything else on this page — the examples, the BPM and key talk, the browser tool — exists to make that one sentence happen."
+    },
+    {
+      "id": "famous-mashup-examples",
+      "title": "Mashup examples you already know",
+      "body": "The form got its name and its audience in the early 2000s, and its landmarks are tracks a beginner usually recognises within seconds. Freelance Hellraiser's “A Stroke of Genie-us” (2001) is widely credited as the track that started the craze: it put Christina Aguilera's vocal from “Genie in a Bottle” over The Strokes' “The Modern Age”, and the collision of pop vocal and guitar-band groove made the point better than any manifesto could — two songs from different worlds, each doing its own job, on one beat.\n\nThe genre's most famous artefact arrived in 2004, when Danger Mouse stitched the vocals of Jay-Z's Black Album over instrumentals rebuilt from The Beatles' White Album to make The Grey Album. It was never sold in shops, but it turned the mashup into a mainstream talking point about sampling, copyright and what counts as a new work. Through the rest of the 2000s, producers like Girl Talk carried the layering idea onto festival stages, cutting dozens of recognisable songs into long, continuous mixes.\n\nAnd the idea never went away. The same craft runs through club DJ sets today, and through the short-form video edits where a pop vocal lands on a dance instrumental and the comment section asks for the full version. Every one of those is a mashup: a vocal, a groove, and a shared tempo holding them together."
+    },
+    {
+      "id": "bpm-and-key",
+      "title": "Why BPM and key decide whether two songs blend",
+      "body": "Two numbers decide almost everything about how a mashup turns out: each song's BPM and each song's key.\n\nBPM — beats per minute — is a song's tempo. When two songs sit within a few BPM of each other, beat matching is easy: you slow the faster track down to meet the slower one, and the speed change is too small to hear. That nudge is tempo sync, and once it is done, the two songs share one tempo and their beats can be lined up so the kick drum of one lands exactly where the listener expects a beat in the other. A large BPM gap forces a stretch big enough to drag the music or rush it, which is why some pairs simply refuse to blend however carefully you align them.\n\nKey is the other half. A song's key is the set of notes its melody and chords are built from. Harmonic mixing is the craft of pairing keys that share those notes: two songs in the same key overlap completely, so a vocal from one sits in tune over the chords of the other. Neighbouring keys on the circle of fifths — the wheel musicians use to map key relationships — share most of their notes and also blend comfortably. Keys far apart on the wheel clash, and the result is the classic failed mashup: everything lines up rhythmically, but the vocal sounds sour over the backing.\n\nSo the pairing rule is simple to state: close tempos for the beat, same or neighbouring keys for the tune. Key detection and tempo detection exist precisely so you can check both numbers before you commit to a pair."
+    },
+    {
+      "id": "worked-example",
+      "title": "One pair, from input to finished file",
+      "body": "Here is what the whole thing looks like in practice, with an illustrative pair. Suppose you have a song with a vocal you want to keep, and a second song with a groove you want underneath it. Say the vocal track reads 104 BPM in A minor, and the groove track reads 100 BPM in D minor.\n\nFirst, check the pair. A minor and D minor are neighbours on the circle of fifths, so the vocal's notes mostly overlap the backing's chords — harmonically, this pair is safe. The tempo gap is 4 BPM, small enough that easing the faster track down will not audibly change its feel.\n\nSecond, sync the tempo. The faster song is nudged down to 100 BPM so both songs now run at the groove's original speed, and the beats are aligned so the two kick drums land together — vocal on top, groove underneath, one shared pulse.\n\nThird, balance and check. The blend is a matter of taste: vocal forward so the words carry, or groove forward so it drives. Listen to the chorus — the densest moment of any song — because if the chorus sits in tune and in time, the rest will too.\n\nThe output is a single finished file: the vocal track, slowed to 100 BPM, riding the groove track, with the levels set the way you want them. Two inputs, one mashup."
+    },
+    {
+      "id": "how-the-browser-tool-matches",
+      "title": "How Mashup Maker does the matching for you",
+      "body": "None of the checking above requires trained ears or a desktop studio. [The tool on the homepage](/) does it in four moves. You load two tracks from your own files. The tool detects each track's BPM and key automatically and shows both numbers beside the waveform, so the pairing check from the last two sections is a glance rather than an afternoon. One tap aligns the beats, matching the faster track down to the slower one — the same convention from the worked example, applied for you. Per-track volume faders let you set the balance between vocal and groove, and you export the finished mashup as an MP3.\n\nDetection is honest about its limits: when a track's tempo or key is ambiguous, the tool says so rather than showing a confident number it does not stand behind.\n\nThere is nothing to install and nothing to sign up for, and your files are processed in your browser — nothing is uploaded anywhere. Ready to try it? [Open the tool](/) and load your two songs; you will be reading their BPM and key within a minute."
+    },
+    {
+      "id": "learn-the-craft",
+      "title": "From definition to your first mashup",
+      "body": "This page answers what a mashup is and why BPM and key decide the blend. The craft itself — choosing a pair, reading the numbers, aligning the beats, balancing the mix and exporting — is a set of steps, and it has its own guide. The step-by-step walkthrough, with a checked example pair you can load in one tap, lives at [How to Make a Mashup](/how-to-make-a-mashup/). Read this page for the why, that one for the how, and keep the tool open in another tab while you do."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What counts as a mashup?",
+      "answer": "A mashup is two finished songs combined into one new track, with each keeping its original role: one provides the vocal, the other provides the instrumental. If a vocal from one recording is performed over a groove from another on a shared beat, it is a mashup — whether it is a full-length track, a club edit or a short-form video edit."
+    },
+    {
+      "question": "Do the two songs need the same key and BPM?",
+      "answer": "Not exactly the same — but close. Keys that are the same or adjacent on the circle of fifths blend cleanly, and a small tempo gap can be synced without changing the feel of either song. The section above on BPM and key explains how to read both numbers before you commit to a pair."
+    },
+    {
+      "question": "What do you need to make a mashup?",
+      "answer": "Just your own two audio files: one whose vocal you want to keep, one whose groove you want underneath. Load both into [Mashup Maker](/), and the tool handles the tempo detection, key detection and beat alignment from there."
+    }
+  ]
+}

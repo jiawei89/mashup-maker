@@ -12,6 +12,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import HowToMakeAMashupPage from "./HowToMakeAMashupPage";
+import WhatIsAMashupPage from "./WhatIsAMashupPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -32,5 +33,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/how-to-make-a-mashup/": HowToMakeAMashupPage,
+  "/what-is-a-mashup/": WhatIsAMashupPage,
 };
 
