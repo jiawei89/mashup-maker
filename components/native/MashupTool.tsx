@@ -303,6 +303,7 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
   const bars = useBarLines(result ? (a?.analysis?.bpm ?? 120) : 0, result ? result.durationSec : 0);
   const anaA = a?.analysis;
   const anaB = b?.analysis;
+  const [moreOpen, setMoreOpen] = useState(false);
 
   return (
     <section
@@ -343,8 +344,9 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
       </div>
 
       {phase === "idle" && (!a || !b) ? (
-        <details className="ss-moreoptions">
+        <details className="ss-moreoptions" onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
           <summary>{t.moreOptions}</summary>
+          {moreOpen ? (
           <div className="ss-moreoptions-body">
             <p className="ss-hint">{t.fileFormats}</p>
             <div className="ss-example">
@@ -365,6 +367,7 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
               </p>
             </div>
           </div>
+          ) : null}
         </details>
       ) : null}
 
