@@ -221,9 +221,24 @@
       "navLabel": "How to make a mashup",
       "lastModified": "2026-12-20",
       "canonical": "/how-to-make-a-mashup/"
+    },
+    {
+      "path": "/what-is-a-mashup/",
+      "contentKey": "what-is-a-mashup",
+      "role": "guide",
+      "title": "What Is a Mashup? Definition, Examples & How It Works",
+      "description": "A plain-English answer to what a mashup is, with real examples, why BPM and key decide whether two songs blend, and how to make one in your browser.",
+      "index": true,
+      "navLabel": "What is a mashup",
+      "lastModified": "2026-12-23",
+      "canonical": "/what-is-a-mashup/"
     }
   ],
   "nav": [
+    {
+      "label": "What is a mashup",
+      "href": "/what-is-a-mashup/"
+    },
     {
       "label": "How to make a mashup",
       "href": "/how-to-make-a-mashup/"
