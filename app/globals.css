@@ -340,6 +340,19 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
   display: flex; flex-direction: column; gap: 10px; min-width: 0;
 }
 .ss-plan.is-recommended { background: #FFFFFF; border-color: var(--accent); }
+/* Each column's billing sizes as selectable rows; the buy button below
+   follows the selected row. */
+.ss-plan-options { display: flex; flex-direction: column; gap: 8px; margin: 2px 0; }
+.ss-plan-option {
+  display: flex; flex-direction: column; gap: 2px; text-align: left;
+  border: 1.5px solid var(--line); border-radius: var(--radius-control);
+  background: var(--surface); padding: 10px 12px; cursor: pointer;
+  font-family: inherit; font-size: 0.9rem; color: var(--text);
+}
+.ss-plan-option.is-selected { border-color: var(--accent); background: #FFFFFF; }
+.ss-option-size { font-weight: 700; }
+.ss-option-price { font-weight: 600; }
+.ss-option-unit { color: var(--text-muted); font-size: 0.85rem; }
 /* Filled surfaces, not outlined boxes: one tone step from the page ground; the
    recommended card carries the single accent outline. */
 .ss-plan-badge { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
