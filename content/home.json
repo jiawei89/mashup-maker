@@ -2,7 +2,7 @@
   "title": "Mashup Maker – Mix Two Songs Online, Free MP3 Download",
   "description": "Mix two songs into one mashup in your browser. Mashup Maker detects BPM and key, aligns the beats and exports a free MP3 – no account, nothing uploaded.",
   "h1": "Mashup Maker",
-  "heroText": "Pick two songs from your own collection and this free mashup maker finds each track's speed (BPM) and musical key, lines the beats up and hands you a finished MP3. The whole mix is made on your device: your files are never uploaded, and you do not need an account.",
+  "heroText": "Pick two songs from your collection and this free mashup maker finds each track's BPM and musical key, lines the beats up and hands you a finished MP3 — made entirely on your device, with no account and nothing uploaded.",
   "lastUpdated": "21 December 2026",
   "ctas": [
     {
@@ -20,23 +20,23 @@
     {
       "id": "how-it-works",
       "title": "How to make a mashup",
-      "body": "Four short steps, all on this page. The tool does the measuring; you decide the sound.",
+      "body": "Four steps. The tool measures; you decide the sound. The full walkthrough is in [the beginner guide](/how-to-make-a-mashup/).",
       "steps": [
         {
           "title": "Add your two songs",
-          "body": "Choose two audio files from your device. Each track's waveform appears as it loads, and nothing leaves your computer to load it."
+          "body": "Choose two files from your device; each waveform appears as it loads."
         },
         {
           "title": "Read the numbers",
-          "body": "The tool detects each song's BPM, its beats per minute, and its key. Those two numbers are what decide whether two songs can sit together."
+          "body": "The tool reports each song's BPM and key — the two numbers that decide whether two songs can sit together."
         },
         {
           "title": "Line up the beats",
-          "body": "One tap slows the faster track to match the slower one. Play the result and nudge the per-track volume until both songs are audible the way you want."
+          "body": "One tap matches the tempos; play and nudge the per-track volume until both songs sit the way you want."
         },
         {
           "title": "Export the MP3",
-          "body": "Save the aligned mix as an MP3 file on your device. No watermark, no waiting list, no account needed to download."
+          "body": "Save the aligned mix as an MP3 — no watermark, no account."
         }
       ],
       "figure": {
@@ -47,7 +47,7 @@
     {
       "id": "what-makes-it-work",
       "title": "Why two songs fit – or clash",
-      "body": "A mashup is two songs layered so each keeps its own role: one carries the vocal, the other carries the groove. The tool gives you the two numbers that predict the fit.",
+      "body": "A mashup is two songs layered so each keeps its role: one carries the vocal, the other the groove. Two numbers predict the fit.",
       "table": {
         "head": [
           "Signal",
@@ -56,15 +56,15 @@
         "rows": [
           [
             "Match the tempo",
-            "Two songs within a few BPM of each other align cleanly. Bigger gaps still work: the slower track speeds up a little, and drums rarely reveal a small stretch."
+            "Songs within a few BPM align cleanly; bigger gaps still work with a small, barely audible stretch."
           ],
           [
             "Harmonic mixing",
-            "Songs in the same key, or in keys that are close on the circle of fifths, blend without sour notes — the reason key detection matters."
+            "Same or nearby keys blend without sour notes — why key detection matters."
           ],
           [
             "Vocal over instrumental",
-            "The classic recipe: a sung part from one song over an instrumental track from another. In the free mixer you build that balance by ear, moving each track's volume."
+            "The classic recipe — a vocal from one song over another's instrumental, balanced by ear with the faders."
           ]
         ]
       }
@@ -72,7 +72,7 @@
     {
       "id": "listen-and-adjust",
       "title": "Listen before you commit",
-      "body": "The mix stays live until you export: per-track faders sit right beside the result, so you can pull one song under the other and play from the middle, where two songs hand over, to judge the seam. The beginner guide's [how to make a mashup](/how-to-make-a-mashup/) walks the full listening pass."
+      "body": "The mix stays live until you export: the faders sit beside the result, so play from the middle — where two songs hand over — and judge the seam. [The guide](/how-to-make-a-mashup/) walks the full listening pass."
     },
     {
       "id": "your-mix",
@@ -81,11 +81,11 @@
       "items": [
         {
           "title": "MP3 export",
-          "body": "One click writes the aligned mix to an MP3 file in your downloads. It works the same on the hundredth mix as on the first, and the file is made on your device."
+          "body": "One click writes the mix to an MP3 in your downloads, made on your device."
         },
         {
           "title": "Want vocals split first?",
-          "body": "The paid plans add cloud vocal separation from a stronger model run in our cloud: pull the vocal out of one song or the instrumental track out of the other, then mix here. See the plans for what they include."
+          "body": "The paid plans add cloud vocal separation: pull a vocal or an instrumental out first, then mix here. [See the plans](/pricing/)."
         }
       ]
     },
@@ -96,15 +96,15 @@
       "items": [
         {
           "title": "Bring your own files",
-          "body": "The tool mixes audio files you already have. It does not fetch songs from streaming platforms, because that would bypass their access controls."
+          "body": "The tool mixes files you already have; it does not fetch songs from streaming platforms."
         },
         {
           "title": "Made for desktop browsers",
-          "body": "The mixing runs in a recent desktop browser such as Chrome, Edge or Firefox, using [the audio engine built into your browser](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). Phones are not the target."
+          "body": "Runs in a recent desktop browser such as Chrome, Edge or Firefox, using [your browser's audio engine](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). Phones are not the target."
         },
         {
           "title": "Free means free",
-          "body": "The browser mixer, the detections and the MP3 export are free, with no sign-in. Only the cloud separations on the paid plans cost money."
+          "body": "Mixing, detection and MP3 export are free with no sign-in; only the cloud separations on paid plans cost money."
         }
       ]
     },
