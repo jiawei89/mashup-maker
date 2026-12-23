@@ -18,25 +18,6 @@
   ],
   "sections": [
     {
-      "id": "verify-it",
-      "title": "What this mashup maker does — check it right here",
-      "body": "Mashup Maker reads the two songs you give it, measures each track's speed in BPM and its musical key, lines the beats up and hands you a finished MP3 — on your device, with no upload and no account. You do not have to take that measuring on faith: the deck above ships with a built-in example pair, and these are the mashup maker's own measurements of those two files, exactly as its lanes report them. Load the example pair and watch the same numbers appear under each song.",
-      "table": {
-        "caption": "The tool's own measurements of the built-in example pair",
-        "head": ["Track", "BPM", "Key", "Length"],
-        "rows": [
-          ["Somewhere Sunny.mp3", "109", "A minor", "0:59"],
-          ["Basic Implosion.mp3", "152", "A minor", "2:30"]
-        ]
-      },
-      "items": [
-        {
-          "title": "How to verify on the spot",
-          "body": "Click “Load the example pair” in the tool above; each lane prints its track's BPM, musical key and length beside the waveform, and the mashup maker runs the same measuring on any two songs you drop in."
-        }
-      ]
-    },
-    {
       "id": "how-it-works",
       "title": "How to make a mashup",
       "body": "Four short steps, all on this page. The tool does the measuring; you decide the sound.",
@@ -68,32 +49,30 @@
       "title": "Why two songs fit – or clash",
       "body": "A mashup is two songs layered so each keeps its own role: one carries the vocal, the other carries the groove. The tool gives you the two numbers that predict the fit.",
       "table": {
-        "head": ["Signal", "What it predicts"],
+        "head": [
+          "Signal",
+          "What it predicts"
+        ],
         "rows": [
-          ["Match the tempo", "Two songs within a few BPM of each other align cleanly. Bigger gaps still work: the slower track speeds up a little, and drums rarely reveal a small stretch."],
-          ["Harmonic mixing", "Songs in the same key, or in keys that are close on the circle of fifths, blend without sour notes — the reason key detection matters."],
-          ["Vocal over instrumental", "The classic recipe: a sung part from one song over an instrumental track from another. In the free mixer you build that balance by ear, moving each track's volume."]
+          [
+            "Match the tempo",
+            "Two songs within a few BPM of each other align cleanly. Bigger gaps still work: the slower track speeds up a little, and drums rarely reveal a small stretch."
+          ],
+          [
+            "Harmonic mixing",
+            "Songs in the same key, or in keys that are close on the circle of fifths, blend without sour notes — the reason key detection matters."
+          ],
+          [
+            "Vocal over instrumental",
+            "The classic recipe: a sung part from one song over an instrumental track from another. In the free mixer you build that balance by ear, moving each track's volume."
+          ]
         ]
       }
     },
     {
       "id": "listen-and-adjust",
       "title": "Listen before you commit",
-      "body": "Nothing is final until you export, so the mix stays live while you shape it.",
-      "items": [
-        {
-          "title": "Move each fader",
-          "body": "Adjustable per-track volume lets you duck the chorus of one song under the hook of the other, the way a DJ would."
-        },
-        {
-          "title": "Check the seams",
-          "body": "Play from the middle of the mix, not just the start. The place where two songs hand over is where alignment is easiest to judge."
-        }
-      ],
-      "figure": {
-        "kind": "faders",
-        "caption": "Two per-track faders: pull one song under the other while the mix keeps playing, the way a DJ rides the crossfader."
-      }
+      "body": "The mix stays live until you export: per-track faders sit right beside the result, so you can pull one song under the other and play from the middle, where two songs hand over, to judge the seam. The beginner guide's [how to make a mashup](/how-to-make-a-mashup/) walks the full listening pass."
     },
     {
       "id": "your-mix",

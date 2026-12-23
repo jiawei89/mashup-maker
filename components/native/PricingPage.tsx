@@ -9,12 +9,12 @@ import { renderCopy } from "./copy";
 import type { NativeRouteProps } from "./registry";
 
 // Pricing: one scannable page — the free mixer leads, Pro is the recommended
-// pick, the billing toggle switches the subscription cards between monthly and
-// yearly, the Separation Pack sits below as its own one-time card. Every tier
-// on sale carries its own checkout link (/api/pay/checkout?plan=<tier id>),
-// and both billing variants stay in the HTML — the toggle only hides one set.
-// After hydration /api/pay/status gates the links: while selling is not ready
-// they are marked aria-disabled + data-sales-off.
+// pick, the Separation Pack sits below as its own one-time card. Each paid
+// column lists its billing sizes as rows (data-shipsite-plan-option); the
+// column's one buy button follows the selected row's checkout link
+// (/api/pay/checkout?plan=<tier id>). After hydration /api/pay/status gates
+// the links: while selling is not ready they are marked aria-disabled +
+// data-sales-off.
 
 type LooseItem = { title?: string; body?: string };
 type LooseSection = {
@@ -126,16 +126,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               {cta.label}
             </a>
           ) : null}
-          <div className="ss-billing">
-            <div className="seg" role="group" aria-label={t.billingLabel}>
-              <button type="button" aria-pressed={!yearly} onClick={() => setBilling("monthly")}>
-                {t.billingMonthly}
-              </button>
-              <button type="button" aria-pressed={yearly} onClick={() => setBilling("yearly")}>
-                {t.billingYearly}
-              </button>
-            </div>
-          </div>
+
         </div>
 
         <section className="ss-section" id="plans">
@@ -153,95 +144,108 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <h3>
                 {pro?.title} <span className="ss-plan-badge">{t.planRecommended}</span>
               </h3>
-              {/* Both billing variants stay in the HTML; the toggle only hides one. */}
-              <div hidden={yearly}>
-                <div className="ss-plan-price">
-                  <span className="num">$2</span>
-                  <span className="per">first month</span>
-                </div>
-                <p>{renderCopy(pro?.body ?? "")}</p>
-                <a
-                  className="ss-plan-cta"
-                  href="/api/pay/checkout?plan=pro"
-                  data-shipsite-checkout="true"
-                  data-shipsite-cta="true"
-                  data-shipsite-moment="pricing"
+              {/* Each billing size is its own row; the buy button follows the selected row. */}
+              <div className="ss-plan-options" role="radiogroup" aria-label={t.billingLabel}>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={!yearly}
+                  className={`ss-plan-option${yearly ? "" : " is-selected"}`}
+                  data-shipsite-plan-option
                   data-product="pro"
-                  aria-disabled={salesReady === false ? true : undefined}
-                  data-sales-off={salesReady === false ? true : undefined}
+                  onClick={() => setBilling("monthly")}
                 >
-                  Start Pro — $2 first month
-                </a>
-              </div>
-              <div hidden={!yearly}>
-                <div className="ss-plan-price">
-                  <span className="num">$7.50</span>
-                  <span className="per">a month · billed $90 yearly</span>
-                </div>
-                <p>{renderCopy(proYear?.body ?? "")}</p>
-                <a
-                  className="ss-plan-cta"
-                  href="/api/pay/checkout?plan=pro-annual"
-                  data-shipsite-checkout="true"
-                  data-shipsite-cta="true"
-                  data-shipsite-moment="pricing"
+                  <span className="ss-option-size">30 separations a month</span>
+                  <span className="ss-option-price">$2 first month, then $9 a month</span>
+                  <span className="ss-option-unit">$0.30 a separation</span>
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={yearly}
+                  className={`ss-plan-option${yearly ? " is-selected" : ""}`}
+                  data-shipsite-plan-option
                   data-product="pro-annual"
-                  aria-disabled={salesReady === false ? true : undefined}
-                  data-sales-off={salesReady === false ? true : undefined}
+                  onClick={() => setBilling("yearly")}
                 >
-                  Start Pro — $90 a year
-                </a>
+                  <span className="ss-option-size">30 separations a month</span>
+                  <span className="ss-option-price">$7.50 a month · billed $90 yearly</span>
+                  <span className="ss-option-unit">$0.25 a separation · 17% saved</span>
+                </button>
               </div>
+              <p>{renderCopy((yearly ? proYear : pro)?.body ?? "")}</p>
+              <a
+                className="ss-plan-cta"
+                href={yearly ? "/api/pay/checkout?plan=pro-annual" : "/api/pay/checkout?plan=pro"}
+                data-shipsite-checkout="true"
+                data-shipsite-cta="true"
+                data-shipsite-moment="pricing"
+                data-product={yearly ? "pro-annual" : "pro"}
+                aria-disabled={salesReady === false ? true : undefined}
+                data-sales-off={salesReady === false ? true : undefined}
+              >
+                {yearly ? "Start Pro — $90 a year" : "Start Pro — $2 first month"}
+              </a>
             </article>
             <article className="ss-plan">
               <h3>{studio?.title}</h3>
-              <div hidden={yearly}>
-                <div className="ss-plan-price">
-                  <span className="num">$24</span>
-                  <span className="per">a month</span>
-                </div>
-                <p>{renderCopy(studio?.body ?? "")}</p>
-                <a
-                  className="ss-plan-cta"
-                  href="/api/pay/checkout?plan=studio"
-                  data-shipsite-checkout="true"
-                  data-shipsite-cta="true"
-                  data-shipsite-moment="pricing"
+              <div className="ss-plan-options" role="radiogroup" aria-label={t.billingLabel}>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={!yearly}
+                  className={`ss-plan-option${yearly ? "" : " is-selected"}`}
+                  data-shipsite-plan-option
                   data-product="studio"
-                  aria-disabled={salesReady === false ? true : undefined}
-                  data-sales-off={salesReady === false ? true : undefined}
+                  onClick={() => setBilling("monthly")}
                 >
-                  Start Studio — $24 a month
-                </a>
-              </div>
-              <div hidden={!yearly}>
-                <div className="ss-plan-price">
-                  <span className="num">$20</span>
-                  <span className="per">a month · billed $240 yearly</span>
-                </div>
-                <p>{renderCopy(studioYear?.body ?? "")}</p>
-                <a
-                  className="ss-plan-cta"
-                  href="/api/pay/checkout?plan=studio-annual"
-                  data-shipsite-checkout="true"
-                  data-shipsite-cta="true"
-                  data-shipsite-moment="pricing"
+                  <span className="ss-option-size">120 separations a month</span>
+                  <span className="ss-option-price">$24 a month</span>
+                  <span className="ss-option-unit">$0.20 a separation</span>
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={yearly}
+                  className={`ss-plan-option${yearly ? " is-selected" : ""}`}
+                  data-shipsite-plan-option
                   data-product="studio-annual"
-                  aria-disabled={salesReady === false ? true : undefined}
-                  data-sales-off={salesReady === false ? true : undefined}
+                  onClick={() => setBilling("yearly")}
                 >
-                  Start Studio — $240 a year
-                </a>
+                  <span className="ss-option-size">120 separations a month</span>
+                  <span className="ss-option-price">$20 a month · billed $240 yearly</span>
+                  <span className="ss-option-unit">$0.20 a separation · 17% saved</span>
+                </button>
               </div>
+              <p>{renderCopy((yearly ? studioYear : studio)?.body ?? "")}</p>
+              <a
+                className="ss-plan-cta"
+                href={yearly ? "/api/pay/checkout?plan=studio-annual" : "/api/pay/checkout?plan=studio"}
+                data-shipsite-checkout="true"
+                data-shipsite-cta="true"
+                data-shipsite-moment="pricing"
+                data-product={yearly ? "studio-annual" : "studio"}
+                aria-disabled={salesReady === false ? true : undefined}
+                data-sales-off={salesReady === false ? true : undefined}
+              >
+                {yearly ? "Start Studio — $240 a year" : "Start Studio — $24 a month"}
+              </a>
             </article>
           </div>
           {pack ? (
             <article className="ss-plan ss-pack">
-              <div>
-                <h3>{pack.title}</h3>
-                <div className="ss-plan-price">
-                  <span className="num">$8</span>
-                  <span className="per">one-time purchase</span>
+              <h3>{pack.title}</h3>
+              <div className="ss-plan-options">
+                <div
+                  className="ss-plan-option is-selected"
+                  role="radio"
+                  aria-checked="true"
+                  data-shipsite-plan-option
+                  data-product="separation-pack"
+                >
+                  <span className="ss-option-size">10 separations, never expire</span>
+                  <span className="ss-option-price">$8 one-time purchase</span>
+                  <span className="ss-option-unit">$0.80 a separation</span>
                 </div>
               </div>
               <p>{renderCopy(pack.body ?? "")}</p>

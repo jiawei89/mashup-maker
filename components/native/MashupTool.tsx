@@ -325,9 +325,11 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
           onPick={(f) => void analyze("a", f)}
           onDragOver={(v) => setOver(v ? "a" : null)}
         />
-        <button type="button" className="ss-swap" onClick={swapLanes} aria-label={t.swap} title={t.swap}>
-          ⇄
-        </button>
+        {a || b ? (
+          <button type="button" className="ss-swap" onClick={swapLanes} aria-label={t.swap} title={t.swap}>
+            ⇄
+          </button>
+        ) : null}
         <LaneColumn
           slot="b"
           lane={b}
@@ -340,56 +342,31 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
         />
       </div>
 
-      <p className="ss-hint">{t.fileFormats}</p>
-
       {phase === "idle" && (!a || !b) ? (
-        <div className="ss-example">
-          <button
-            type="button"
-            className="ss-secondary"
-            data-shipsite-example
-            aria-busy={exBusy || undefined}
-            onClick={() => void loadExamplePair()}
-          >
-            {exBusy ? t.exampleLoading : t.exampleBtn}
-          </button>
-          <p className="ss-hint" data-shipsite-example-credit>
-            {t.exampleCredit}{" "}
-            <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noopener">
-              CC BY 3.0
-            </a>
-          </p>
-        </div>
+        <details className="ss-moreoptions">
+          <summary>{t.moreOptions}</summary>
+          <div className="ss-moreoptions-body">
+            <p className="ss-hint">{t.fileFormats}</p>
+            <div className="ss-example">
+              <button
+                type="button"
+                className="ss-secondary"
+                data-shipsite-example
+                aria-busy={exBusy || undefined}
+                onClick={() => void loadExamplePair()}
+              >
+                {exBusy ? t.exampleLoading : t.exampleBtn}
+              </button>
+              <p className="ss-hint" data-shipsite-example-credit>
+                {t.exampleCredit}{" "}
+                <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noopener">
+                  CC BY 3.0
+                </a>
+              </p>
+            </div>
+          </div>
+        </details>
       ) : null}
-
-      <div className="ss-mixline">
-        <div className="ss-vol">
-          <label htmlFor="vol-a">{t.volumeFirstLabel}</label>
-          <input
-            id="vol-a"
-            type="range"
-            min={0}
-            max={1.5}
-            step={0.05}
-            value={gainA}
-            onChange={(e) => setGainA(Number(e.target.value))}
-          />
-          <output htmlFor="vol-a">{Math.round(gainA * 100)}%</output>
-        </div>
-        <div className="ss-vol">
-          <label htmlFor="vol-b">{t.volumeSecondLabel}</label>
-          <input
-            id="vol-b"
-            type="range"
-            min={0}
-            max={1.5}
-            step={0.05}
-            value={gainB}
-            onChange={(e) => setGainB(Number(e.target.value))}
-          />
-          <output htmlFor="vol-b">{Math.round(gainB * 100)}%</output>
-        </div>
-      </div>
 
       {phase === "working" ? (
         <div className="ss-progress" role="progressbar" aria-label={t.progressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
@@ -504,6 +481,34 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
               }}
             />
             <span className="ss-time">{fmtTime(dur)}</span>
+          </div>
+          <div className="ss-mixline">
+            <div className="ss-vol">
+              <label htmlFor="vol-a">{t.volumeFirstLabel}</label>
+              <input
+                id="vol-a"
+                type="range"
+                min={0}
+                max={1.5}
+                step={0.05}
+                value={gainA}
+                onChange={(e) => setGainA(Number(e.target.value))}
+              />
+              <output htmlFor="vol-a">{Math.round(gainA * 100)}%</output>
+            </div>
+            <div className="ss-vol">
+              <label htmlFor="vol-b">{t.volumeSecondLabel}</label>
+              <input
+                id="vol-b"
+                type="range"
+                min={0}
+                max={1.5}
+                step={0.05}
+                value={gainB}
+                onChange={(e) => setGainB(Number(e.target.value))}
+              />
+              <output htmlFor="vol-b">{Math.round(gainB * 100)}%</output>
+            </div>
           </div>
           <div className="ss-listen" role="group" aria-label={t.listenLabel}>
             {(
