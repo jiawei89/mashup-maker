@@ -57,6 +57,8 @@ export function Container({ children, className }: { children: ReactNode; classN
 }
 
 export type HeroToolProps = {
+  /** Optional ToolResults below the full-size tool, never an extra hero above it. */
+  examples?: ReactNode;
   /** The page's H1: one compact line that reads as the tool's title (it is all that sits above the tool). */
   title: ReactNode;
   /** The tool (a ToolFrame), placed on the feature line right under the H1. */
@@ -93,7 +95,7 @@ const paragraph = (node: ReactNode) => (typeof node === "string" || typeof node 
   : node);
 
 /** The first screen, first under the header: the H1 and the tool, nothing else above it; the short answer under the tool. */
-export function HeroTool({ title, intro, lead, children, id, className }: HeroToolProps) {
+export function HeroTool({ title, intro, lead, children, id, className, examples }: HeroToolProps) {
   const titleId = id ? `${id}-title` : undefined;
   const below = [lead, intro].filter((node) => node !== undefined && node !== null && node !== false && node !== "");
   return (
@@ -102,6 +104,7 @@ export function HeroTool({ title, intro, lead, children, id, className }: HeroTo
         <h1 id={titleId}>{title}</h1>
       </div>
       <div className="ss-hero-tool">{children}</div>
+      {examples ? <div className="ss-tool-examples">{examples}</div> : null}
       {below.length ? <div className="ss-hero-intro">{below.map((node, index) => <Fragment key={index}>{paragraph(node)}</Fragment>)}</div> : null}
     </section>
   );
@@ -399,9 +402,12 @@ export function PlanCard({ name, price, period, terms, features, action, feature
 
 /** The site's name with its mark on one line, linking home: Header's `brand`. */
 export function Brand({ name, logo, href = "/", className }: { name: ReactNode; logo?: ReactNode; href?: string; className?: string }) {
+  // siteConfig.brandLogo is the builder's public path. Other strings may be initials.
+  // ReactNode includes iterables, so the path has to be a string before it is an img src.
+  const mark = typeof logo === "string" && logo === "/brand/logo.svg" ? <img src={logo} alt="" width={32} height={32} /> : logo;
   return (
     <a className={join("ss-brand", className)} href={href}>
-      {logo ? <span className="ss-brand-mark" aria-hidden="true">{logo}</span> : null}
+      {mark ? <span className="ss-brand-mark" aria-hidden="true">{mark}</span> : null}
       <span className="ss-brand-name">{name}</span>
     </a>
   );

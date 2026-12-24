@@ -1,0 +1,78 @@
+{
+  "title": "Song Mixer – Mix Two Songs Online Free",
+  "description": "Mix two songs online free: Mashup Maker detects BPM and key, aligns the beats and exports your mix as an MP3 — in your browser, nothing uploaded.",
+  "h1": "Song Mixer: Mix Two Songs Online Free",
+  "heroText": "A song mixer takes two finished songs and layers them into one new track — the vocal of one riding the groove of the other — and hands you a single downloadable audio file. That is a different job from DJ software: decks exist for live, track-to-track mixing in front of a crowd, while a song mixer exists to produce a finished file. This page serves the first need: Mashup Maker's browser tool detects each song's BPM and key, aligns the beats and exports your mix as an MP3, free and without an account. It is the same tool as on the [homepage](/), pointed at the mix-two-songs job.",
+  "ctas": [
+    {
+      "label": "Mix two songs free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "song-mixer-vs-dj-software",
+      "title": "A song mixer is not DJ software",
+      "body": "The two tools share a vocabulary — tempo, key, beat-matching — but they answer different questions. DJ software is built for performance: two decks playing at once, transitions judged live by ear, the output heard by the room rather than saved. A song mixer is built for the file: it layers your two chosen tracks into one finished audio recording you keep, share or use as background music. If you want a saved mix of two specific songs rather than a live set, you want the second tool — and that is exactly what the rest of this page covers."
+    },
+    {
+      "id": "mix-in-your-browser",
+      "title": "Mix two songs right here, in your browser",
+      "body": "To mix two songs you do not need a DAW, a download or a tutorial marathon. Mashup Maker does the technical work for you: it analyses each track you add, detects its BPM and key automatically, matches the two songs' tempos and aligns their beats with one tap, and exports the result as an MP3. The whole mix runs inside your browser — your files stay on your device and nothing is uploaded to a server. There is no signup and no cost: the tool is free to use, and it is honest about its limits, telling you when a track's tempo or key is ambiguous rather than pretending to a confident answer."
+    },
+    {
+      "id": "how-to-mix-two-songs",
+      "title": "How to mix two songs in four steps",
+      "body": "The mixer follows the same four-step flow as every mashup on this site. Here is the whole journey from two files on your device to one finished MP3.",
+      "items": [
+        {
+          "title": "Pick two tracks",
+          "body": "Choose the two songs you want to blend from your device. No upload step — the tool reads them where they are."
+        },
+        {
+          "title": "Read the BPM and key",
+          "body": "The tool reports each song's tempo and key automatically and matches the pair, so you can see at a glance whether the two songs sit well together."
+        },
+        {
+          "title": "Preview and balance",
+          "body": "Play the beat-aligned preview and adjust the per-track volumes until the blend sounds right — louder vocal, softer backing, or wherever you like it."
+        },
+        {
+          "title": "Export your MP3",
+          "body": "Happy with the preview? Export the finished mix as an MP3 and it is yours."
+        }
+      ]
+    },
+    {
+      "id": "choosing-songs-that-blend",
+      "title": "Two tips for songs that blend well",
+      "body": "The mixer handles the alignment, but the pair you choose decides how good the result can sound. Two ideas from mixing craft will steer your choices well — and both are explained in depth in the [step-by-step mashup guide](/how-to-make-a-mashup/).",
+      "items": [
+        {
+          "title": "Choose keys that sit close together",
+          "body": "Harmonic mixing is the habit of pairing songs whose keys are near neighbours — the same key, or keys adjacent on the circle of fifths. Close keys share most of their notes, so one song's melody and vocals land in tune over the other's chords, and the blend sounds clean instead of sour."
+        },
+        {
+          "title": "Watch out for big tempo gaps",
+          "body": "When two songs sit within a few BPM of each other, the tool can match their tempos without the music audibly speeding up or dragging. The wider the gap, the more one song has to stretch, and a large stretch changes its feel — so if two songs are far apart in tempo, the best fix is not a setting but a different pairing."
+        }
+      ]
+    },
+    {
+      "id": "start-mixing",
+      "title": "Mix your two songs now",
+      "body": "Curious where this fits in the bigger picture? [What is a mashup?](/what-is-a-mashup/) covers the basics of the genre this tool serves. Otherwise, you have everything you need: pick your two songs, and the mixer takes it from there."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I mix more than two songs at once?",
+      "answer": "The mixer blends one pair per mix: two tracks in, one finished MP3 out. For a longer blend of several songs, export mixes pair by pair and join the results in the order you like."
+    },
+    {
+      "question": "Do I need DJ experience to use the song mixer?",
+      "answer": "No. Beat-matching and key matching are handled automatically — your part is choosing two songs, playing the preview and setting how loud each track sits in the blend."
+    }
+  ]
+}
