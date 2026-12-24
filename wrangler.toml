@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-e19f92d1-0e3-mashup-maker.davidjw-deng-f9a.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_e19f92d1-0e3"
 PROJECT_ID = "prj_e19f92d1-0e3"
 # The owner connected the payment platform (live keys): selling is on. Checkout
 # refuses while this is not "1".
@@ -56,6 +57,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-e19f92d1-0e3-mashup-maker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_e19f92d1-0e3"
 PROJECT_ID = "prj_e19f92d1-0e3"
 SALES_ENABLED = "1"
 PAYMENT_PROVIDER = "stripe"
@@ -91,6 +93,7 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://mashup-maker.online"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_e19f92d1-0e3"
 PROJECT_ID = "prj_e19f92d1-0e3"
 # Selling is on (the owner connected the payment platform, live keys).
 SALES_ENABLED = "1"

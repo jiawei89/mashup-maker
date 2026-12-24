@@ -24,7 +24,11 @@ const cspManifestCache = new WeakMap();
 // The site's own backend (backend/api.mjs): contact form, first-party events,
 // and the sign-in / cloud-separation / billing lanes, dormant until the owner's
 // keys are bound. /api/* never reaches the asset layer.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+// Platform-owned read-only kit, rewritten on every build: never edit the
+// modules themselves. Both mounts answer before any site handler below.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -214,12 +218,28 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical.href, canonical.status);
+    // Platform auth (Google sign-in through the shared broker) and Stripe
+    // relay mounts answer before the static fallback, the catch-all 404 or
+    // handleApi. Each returns null and falls through when it does not own the
+    // request, so /api/auth/me, /api/auth/logout and /api/pay/webhook still
+    // reach this site's own handlers in backend/api.mjs. The mount responses
+    // join the same header pass as every other route, so they keep the
+    // transport's security headers.
+    let response = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (!response) {
+      response = await handleShipsiteRelay(request, env, {
+        projectId: env.SHIPSITE_PROJECT_ID,
+        fulfill: (event, e) => fulfillStripeEvent(event, e),
+      });
+    }
     // /api/* is the site's own backend (backend/api.mjs): it never reaches the
     // asset layer and is never trailing-slash redirected.
     const pathname = new URL(request.url).pathname;
-    const response = pathname === "/api" || pathname.startsWith("/api/")
-      ? await handleApi(request, env, ctx)
-      : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    if (!response) {
+      response = pathname === "/api" || pathname.startsWith("/api/")
+        ? await handleApi(request, env, ctx)
+        : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    }
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
