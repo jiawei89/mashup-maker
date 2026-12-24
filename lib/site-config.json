@@ -232,6 +232,17 @@
       "navLabel": "What is a mashup",
       "lastModified": "2026-12-23",
       "canonical": "/what-is-a-mashup/"
+    },
+    {
+      "path": "/song-mixer/",
+      "contentKey": "song-mixer",
+      "role": "tool_adjacent",
+      "title": "Song Mixer – Mix Two Songs Online Free",
+      "description": "Mix two songs online free: Mashup Maker detects BPM and key, aligns the beats and exports your mix as an MP3 — in your browser, nothing uploaded.",
+      "index": true,
+      "navLabel": "Song Mixer",
+      "lastModified": "2026-12-24",
+      "canonical": "/song-mixer/"
     }
   ],
   "nav": [
@@ -242,6 +253,10 @@
     {
       "label": "How to make a mashup",
       "href": "/how-to-make-a-mashup/"
+    },
+    {
+      "label": "Song Mixer",
+      "href": "/song-mixer/"
     },
     {
       "label": "Pricing",
