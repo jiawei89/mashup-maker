@@ -24,7 +24,16 @@ const cspManifestCache = new WeakMap();
 // The site's own backend (backend/api.mjs): contact form, first-party events,
 // and the sign-in / cloud-separation / billing lanes, dormant until the owner's
 // keys are bound. /api/* never reaches the asset layer.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+// Platform kit, mounted first in fetch (owner-accounts.md): the unified
+// sign-in broker (lib/shipsite-auth.mjs) owns the sign-in lanes when its
+// bridge pair is bound and returns null — so the site's own Google handlers
+// below keep serving — when it is not; the payment relay
+// (lib/shipsite-relay.mjs) verifies POST /api/pay/relay signatures and hands
+// the verified Stripe event to the same fulfillStripeEvent the direct webhook
+// uses, so fulfillment and dedupe stay identical on both paths.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -217,6 +226,19 @@ export default {
     // /api/* is the site's own backend (backend/api.mjs): it never reaches the
     // asset layer and is never trailing-slash redirected.
     const pathname = new URL(request.url).pathname;
+    // Platform mounts before any /api handling (owner-accounts.md). When the
+    // broker pair or relay secrets are not bound these answer null and every
+    // route below — /api/auth/me, /api/auth/logout, /api/pay/webhook and the
+    // rest — reaches the site's own handlers exactly as before.
+    if (pathname === "/api" || pathname.startsWith("/api/")) {
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return authResponse;
+      const relayResponse = await handleShipsiteRelay(request, env, {
+        projectId: env.SHIPSITE_PROJECT_ID,
+        fulfill: (event, e) => fulfillStripeEvent(event, e),
+      });
+      if (relayResponse) return relayResponse;
+    }
     const response = pathname === "/api" || pathname.startsWith("/api/")
       ? await handleApi(request, env, ctx)
       : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);

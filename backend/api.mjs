@@ -10,7 +10,11 @@
 // 7-day retention window on the provider's own storage.
 import { randomUUID, randomBytes, createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-const SESSION_COOKIE = "shm_session";
+// The session cookie name is the platform's (lib/shipsite-auth.mjs writes the
+// same shipsite_session cookie; both lanes hash the token into the same
+// shipsite_sessions rows, so either sign-in path serves the other's session).
+const SESSION_COOKIE = "shipsite_session";
+const SESSION_HINT_COOKIE = "shipsite_session_hint";
 const OAUTH_STATE_COOKIE = "shm_oauth_state";
 const SESSION_DAYS = 30;
 
@@ -99,7 +103,8 @@ async function recordEvent(env, ctx, name, path, props = {}) {
   const id = randomUUID();
   const task = run(env, "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, NULL)",
     id, name, path.slice(0, 120), JSON.stringify(clean).slice(0, 2000), new Date().toISOString());
-  ctx?.waitUntil?.(task.catch(() => {}));
+  if (ctx?.waitUntil) ctx.waitUntil(task.catch(() => {}));
+  else await task.catch(() => {}); // no ctx (shared fulfillment): the write must commit before the reply
   return id;
 }
 
@@ -154,7 +159,13 @@ function oauthUrl(env, request, state) {
 
 async function googleStart(request, env) {
   if (rateLimited(`gstart:${ipOf(request)}`, 10, 60_000)) return json({ error: "rate_limited" }, 429);
-  if (!googleReady(env)) return redirect("/?sign_in=google_auth_not_configured", 302);
+  if (!googleReady(env)) {
+    // No provider configured: never a dead link to Google. Browsers get the
+    // page's sign-in-unavailable notice, API callers an explicit 409.
+    const accept = request.headers.get("Accept") ?? "";
+    if (!accept.includes("text/html")) return json({ error: "sign_in_unavailable" }, 409);
+    return redirect("/?sign_in=google_auth_not_configured", 302);
+  }
   const next = safeNext(new URL(request.url).searchParams.get("next"), "/account/");
   const state = newToken();
   const mac = createHmac("sha256", env.GOOGLE_CLIENT_SECRET).update(state).digest("hex").slice(0, 32);
@@ -322,12 +333,16 @@ async function stripeApi(key, path, body) {
 // price ids checkout charges with.
 const PAYMENT_PRICE_VARS = ["STRIPE_PRICE_PRO", "STRIPE_PRICE_PRO_ANNUAL", "STRIPE_PRICE_STUDIO", "STRIPE_PRICE_STUDIO_ANNUAL", "STRIPE_PRICE_PACK"];
 
+// This project's id: the plain var the platform mounts carry into both
+// environments (SHIPSITE_PROJECT_ID), falling back to the site's own var.
+const projectIdOf = (env) => env.SHIPSITE_PROJECT_ID ?? env.PROJECT_ID ?? "";
+
 function payStatus(env) {
   const key = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : (env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY);
   const products = PAYMENT_PRICE_VARS.map((v) => env[v]).filter(Boolean);
   const keysBound = Boolean(key && products.length === PAYMENT_PRICE_VARS.length);
   const mode = key && (key.startsWith("sk_live_") || key.startsWith("rk_live_")) ? "live" : "test";
-  return json({ keysBound, mode, ready: keysBound && env.SALES_ENABLED === "1", project: env.PROJECT_ID ?? "", products });
+  return json({ keysBound, mode, ready: keysBound && env.SALES_ENABLED === "1", project: projectIdOf(env), products });
 }
 
 async function payCheckout(request, env, ctx, api = stripeApi) {
@@ -370,10 +385,24 @@ async function payCheckout(request, env, ctx, api = stripeApi) {
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
     ...(introDiscount ? { "discounts[0][coupon]": introDiscount } : {}),
-    "metadata[shipsite_project_id]": env.PROJECT_ID ?? "",
+    "metadata[shipsite_project_id]": projectIdOf(env),
+    "metadata[shipsite_tier_id]": plan.tier,
     "metadata[tier]": plan.tier,
     "metadata[period]": plan.period,
     "metadata[order_id]": orderId,
+    // The relay and webhook fulfillment join on these ids too, so they ride on
+    // the subscription and the payment intent itself, not only the session.
+    ...(plan.mode === "subscription"
+      ? {
+          "subscription_data[metadata][shipsite_project_id]": projectIdOf(env),
+          "subscription_data[metadata][order_id]": orderId,
+          "subscription_data[metadata][shipsite_tier_id]": plan.tier,
+        }
+      : {
+          "payment_intent_data[metadata][shipsite_project_id]": projectIdOf(env),
+          "payment_intent_data[metadata][order_id]": orderId,
+          "payment_intent_data[metadata][shipsite_tier_id]": plan.tier,
+        }),
   });
   if (!ok || !data?.url) return json({ error: "checkout_failed" }, 502);
   const test = !String(env.PAYMENT_SECRET_KEY ?? "").startsWith("sk_live_") && env.SHIPSITE_ENVIRONMENT !== "production";
@@ -389,7 +418,7 @@ async function payCheckout(request, env, ctx, api = stripeApi) {
 
 async function grantCompleted(env, ctx, session, paymentKey) {
   const metadata = session?.metadata ?? {};
-  if ((metadata.shipsite_project_id ?? "") !== (env.PROJECT_ID ?? "")) return { granted: false, reason: "project_mismatch" };
+  if ((metadata.shipsite_project_id ?? "") !== projectIdOf(env)) return { granted: false, reason: "project_mismatch" };
   if ((session.payment_status ?? "") !== "paid") return { granted: false, reason: "not_paid" };
   const providerOrderId = session.id;
   const existing = await first(env, "SELECT id, status, user_sub FROM shipsite_orders WHERE provider = 'stripe' AND provider_order_id = ?", providerOrderId);
@@ -415,10 +444,13 @@ async function grantCompleted(env, ctx, session, paymentKey) {
     buyerEmail || null,
     existing?.created_at ?? new Date().toISOString(), new Date().toISOString());
   if (sub) await run(env, "UPDATE shipsite_users SET plan = ? WHERE sub = ?", tier, sub).catch(() => {});
-  ctx?.waitUntil?.(recordEvent(env, ctx, "purchase", "/api/pay/webhook", {
+  // Both lanes reach this point: with ctx (payReturn) recordEvent hands the
+  // write to waitUntil; without it (webhook/relay fulfillment) it awaits so
+  // the analytics row commits before { received: true } goes back.
+  await recordEvent(env, ctx, "purchase", "/api/pay/webhook", {
     provider: "stripe", kind: "purchase", tier, period, amount_usd: amountUsd ?? 0, order_id: digest(providerOrderId),
     test: String(session.id ?? "").startsWith("cs_test_") ? "1" : "0",
-  }));
+  });
   return { granted: true, sub, tier };
 }
 
@@ -481,7 +513,7 @@ async function payRestore(request, env, ctx) {
 }
 
 async function payWebhook(request, env, ctx) {
-  const secret = env.PAYMENT_WEBHOOK_SECRET;
+  const secret = env.STRIPE_WEBHOOK_SECRET ?? env.PAYMENT_WEBHOOK_SECRET;
   const body = await request.text();
   const header = request.headers.get("Stripe-Signature") ?? "";
   let verified = false;
@@ -496,26 +528,46 @@ async function payWebhook(request, env, ctx) {
   let event;
   try { event = JSON.parse(body); } catch { return json({ error: "bad_signature" }, 400); }
 
+  // Already verified above: fulfillment is shared with the relay lane.
+  return fulfillStripeEvent(event, env);
+}
+
+// Shared Stripe fulfillment for both lanes: /api/pay/webhook (verified against
+// STRIPE_WEBHOOK_SECRET / PAYMENT_WEBHOOK_SECRET above) and /api/pay/relay
+// (verified by the platform's handleShipsiteRelay before calling). Takes an
+// ALREADY VERIFIED event — no signature or relay-secret check here. Dedupes by
+// Stripe event id across both lanes (shipsite_stripe_events) and by business
+// effect: grantCompleted upserts idempotently on the provider order id and the
+// refund UPDATE only moves a row that is not refunded yet. Returns
+// { received: true } only after the DB writes commit.
+async function fulfillStripeEvent(event, env) {
+  const eventId = String(event?.id ?? "");
+  if (eventId) {
+    const seen = await run(env,
+      "INSERT INTO shipsite_stripe_events (event_id, seen_at) VALUES (?, ?) ON CONFLICT(event_id) DO NOTHING",
+      eventId, new Date().toISOString());
+    if (seen?.meta && seen.meta.changes === 0) return { received: true, duplicate: true };
+  }
   const payment = paymentReady(env) ?? { key: env.PAYMENT_SECRET_KEY ?? env.PAYMENT_TEST_SECRET_KEY };
   const type = String(event?.type ?? "");
   if (type === "checkout.session.completed" && payment.key) {
     const session = event.data?.object ?? {};
-    const grant = await grantCompleted(env, ctx, session, payment.key);
-    if (!grant.granted && grant.reason !== "already_granted") console.warn(`webhook-grant-skipped:${grant.reason}`);
+    const grant = await grantCompleted(env, null, session, payment.key);
+    if (!grant.granted && grant.reason !== "already_granted") console.warn(`fulfill-grant-skipped:${grant.reason}`);
   } else if (type === "refund.created" || type === "charge.refunded") {
     const refundId = event.data?.object?.id ?? "";
     const orderId = event.data?.object?.payment_intent ?? event.data?.object?.charge ?? "";
     await run(env, "UPDATE shipsite_orders SET status = 'refunded', updated_at = ? WHERE provider_order_id = ? AND status != 'refunded'",
       new Date().toISOString(), orderId).catch(() => {});
-    ctx?.waitUntil?.(recordEvent(env, ctx, "purchase", "/api/pay/webhook", {
+    await recordEvent(env, null, "purchase", "/api/pay/webhook", {
       provider: "stripe", kind: "refund", order_id: digest(orderId || refundId), refund_id: digest(refundId),
-    }));
+    });
   } else if (type === "checkout.session.expired") {
     await run(env, "UPDATE shipsite_orders SET status = 'expired', updated_at = ? WHERE provider_order_id = ? AND status = 'pending'",
       new Date().toISOString(), event.data?.object?.id ?? "").catch(() => {});
   }
   // Everything unrelated is acknowledged without side effects.
-  return json({ received: true });
+  return { received: true };
 }
 
 async function payPlan(request, env) {
@@ -601,15 +653,34 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/auth/google/start" && method === "GET") return googleStart(request, env);
     if (path === "/api/auth/google/callback" && method === "GET") return googleCallback(request, env, ctx);
     if (path === "/api/auth/me" && method === "GET") {
+      // The platform session shape (lib/shipsite-auth.mjs serves the same
+      // shipsite_sessions rows in this shape when the broker pair is bound).
       const user = await userForRequest(env, request);
-      return user
-        ? json({ signed_in: true, email: user.email ?? null, plan: user.plan ?? "free" })
-        : json({ signed_in: false, email: null, plan: "free" });
+      if (!user) return json({ signedIn: false }, 401);
+      const plan = user.plan ?? "free";
+      return json({
+        signedIn: true,
+        user: { email: user.email ?? null, name: user.name ?? null, picture: user.picture ?? null },
+        plan,
+        subscription: plan === "pro" || plan === "studio",
+      });
     }
-    if (path === "/api/auth/logout" && method === "POST") {
+    if (path === "/api/auth/logout" && (method === "GET" || method === "POST")) {
       const token = cookiesOf(request)[SESSION_COOKIE];
       if (token) await run(env, "DELETE FROM shipsite_sessions WHERE token_hash = ?", hashToken(token)).catch(() => {});
-      return json({ ok: true }, 200, { "Set-Cookie": clearCookie(SESSION_COOKIE) });
+      // Both cookies either sign-in lane may have set. Browser navigation
+      // lands back on the site; fetch callers get JSON — the same contract
+      // lib/shipsite-auth.mjs uses.
+      const setCookies = [clearCookie(SESSION_COOKIE), clearCookie(SESSION_HINT_COOKIE)];
+      const wantsJson = request.headers.get("x-requested-with") === "fetch" || !acceptsHtml(request);
+      if (wantsJson) {
+        const headers = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+        for (const c of setCookies) headers.append("Set-Cookie", c);
+        return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+      }
+      const headers = new Headers({ Location: "/", "Cache-Control": "no-store" });
+      for (const c of setCookies) headers.append("Set-Cookie", c);
+      return new Response(null, { status: 303, headers });
     }
     if (path === "/api/separate") {
       if (method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
@@ -656,4 +727,4 @@ function acceptsHtml(request) {
 // Test hooks for the offline checkout harness (scripts/offline-checkout-test.mjs):
 // the plan mapping and the checkout builder with the provider injected, so the
 // exact request is asserted with no network and no credentials.
-export { checkoutTierOf, payCheckout };
+export { checkoutTierOf, payCheckout, fulfillStripeEvent };
