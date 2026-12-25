@@ -25,6 +25,14 @@ const cspManifestCache = new WeakMap();
 // and the sign-in / cloud-separation / billing lanes, dormant until the owner's
 // keys are bound. /api/* never reaches the asset layer.
 import { handleApi } from "./backend/api.mjs";
+import { fulfillStripeEvent } from "./backend/api.mjs";
+// Platform kit (rewritten on every build — never edited): the unified Google
+// sign-in via the owner's bridge and the payment relay the bridge platform
+// points its webhooks at. Mounted before every site handler; each returns null
+// when the platform has not bound its secrets, so the site's own handlers
+// below keep serving exactly as before (rollback = remove the secrets).
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -214,6 +222,16 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical.href, canonical.status);
+    // Platform mounts first (owner-accounts.md): the bridge sign-in and the
+    // payment relay answer when the platform binds their secrets, and each
+    // returns null otherwise so the site's own handlers below serve the
+    // request. They run here, before every site handler — a broker error never
+    // falls back to the site's own flow, and the site's flow never answers a
+    // mounted route.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     // /api/* is the site's own backend (backend/api.mjs): it never reaches the
     // asset layer and is never trailing-slash redirected.
     const pathname = new URL(request.url).pathname;
