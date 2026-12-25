@@ -1,24 +1,29 @@
 {
   "title": "What Is a Mashup? Definition, Examples & How It Works",
-  "description": "A plain-English answer to what a mashup is, with real examples, why BPM and key decide whether two songs blend, and how to make one in your browser.",
+  "description": "A plain-English answer to what a mashup is — and how it differs from a remix or a cover — with famous examples, why BPM and key decide whether two songs blend, and a free browser tool that makes one from your own two files.",
   "h1": "What Is a Mashup?",
-  "heroText": "So, what is a mashup? A mashup is a new track built by layering two existing songs so each keeps its own role — one song carries the vocal, the other carries the groove — over a shared beat. This page gives you the plain definition, examples you already know by heart, the two numbers that decide whether any pair will blend, and the fastest way to hear it yourself: right here in your browser, with your own two files.",
+  "heroText": "So, what is a mashup? A mashup is a new track built by layering two existing songs so each keeps its own role — one song carries the vocal, the other carries the groove — over a shared beat. This page gives you the plain definition, how it differs from a remix or a cover, examples you already know by heart, the two numbers that decide whether any pair will blend, and the fastest way to hear it yourself: right here in your browser, with your own two files.",
   "ctas": [
     {
-      "label": "Make a mashup now",
       "href": "/",
+      "label": "Make a mashup now",
       "primary": true
     },
     {
-      "label": "Read the step-by-step guide",
-      "href": "/how-to-make-a-mashup/"
+      "href": "/how-to-make-a-mashup/",
+      "label": "Read the step-by-step guide"
     }
   ],
   "sections": [
     {
       "id": "mashup-music-definition",
       "title": "The mashup music definition, in plain English",
-      "body": "A mashup is one finished song made from two. Take the vocal from a song you love, lay it over the instrumental of a different song, and line the two up so they move at the same speed and land their beats together. Neither song is re-recorded, rebuilt or replaced — each one keeps the job it was made for. The first song keeps being a vocal: the melody, the words, the performance. The second keeps being a groove: the drums, the bass, the chords the vocal rides on.\n\nThat division of labour is what separates a mashup from every neighbouring form. A remix rebuilds one song. A cover re-performs one song. A mashup is the only form where two finished recordings meet, unchanged, and become a third thing. Done well, it sounds almost inevitable — a familiar voice landing somewhere it has never been, on a beat it seems to have always known.\n\nThat is the whole definition. Everything else on this page — the examples, the BPM and key talk, the browser tool — exists to make that one sentence happen."
+      "body": "A mashup is one finished song made from two. Take the vocal from a song you love, lay it over the instrumental of a different song, and line the two up so they move at the same speed and land their beats together. Neither song is re-recorded, rebuilt or replaced — each one keeps the job it was made for. The first song keeps being a vocal: the melody, the words, the performance. The second keeps being a groove: the drums, the bass, the chords the vocal rides on.\n\nDone well, a mashup sounds almost inevitable — a familiar voice landing somewhere it has never been, on a beat it seems to have always known. That is the whole definition; everything else on this page exists to make that one sentence happen."
+    },
+    {
+      "id": "mashup-vs-remix-vs-cover",
+      "title": "Mashup vs remix vs cover",
+      "body": "The division of labour between the two songs is what separates a mashup from every neighbouring form, and it is worth stating the differences once, cleanly.\n\nA remix rebuilds one song: the same material, rearranged — new drums, a new arrangement, maybe a new vocal take, but one source track. A cover re-performs one song: the same words and melody played live or re-recorded by someone else, again from one source. A mashup is the only form where two finished recordings meet, unchanged, and become a third thing. Nobody re-performs anything; the craft is in choosing two records that already fit and letting each do the job it was made for.\n\nThat is also why the label matters when you go looking for one: a “remix of X” will sound like X rearranged, while a mashup will sound like X and another record at once, neither one bent to fit the other."
     },
     {
       "id": "famous-mashup-examples",
@@ -48,16 +53,12 @@
   ],
   "faq": [
     {
-      "question": "What counts as a mashup?",
-      "answer": "A mashup is two finished songs combined into one new track, with each keeping its original role: one provides the vocal, the other provides the instrumental. If a vocal from one recording is performed over a groove from another on a shared beat, it is a mashup — whether it is a full-length track, a club edit or a short-form video edit."
-    },
-    {
       "question": "Do the two songs need the same key and BPM?",
-      "answer": "Not exactly the same — but close. Keys that are the same or adjacent on the circle of fifths blend cleanly, and a small tempo gap can be synced without changing the feel of either song. The section above on BPM and key explains how to read both numbers before you commit to a pair."
+      "answer": "Not exactly the same — but close. Keys that are the same or adjacent on the circle of fifths blend cleanly, and a small tempo gap can be synced without changing the feel of either song. The tool on the homepage reads both numbers for you before you commit to a pair."
     },
     {
-      "question": "What do you need to make a mashup?",
-      "answer": "Just your own two audio files: one whose vocal you want to keep, one whose groove you want underneath. Load both into [Mashup Maker](/), and the tool handles the tempo detection, key detection and beat alignment from there."
+      "question": "What do you need to make a song mashup?",
+      "answer": "Just your own two audio files: one whose vocal you want to keep, one whose groove you want underneath. Load both into [Mashup Maker](/), and the tool handles tempo detection, key detection and beat alignment from there."
     }
   ]
 }
