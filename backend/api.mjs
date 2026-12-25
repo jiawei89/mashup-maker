@@ -11,6 +11,11 @@
 import { randomUUID, randomBytes, createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 const SESSION_COOKIE = "shm_session";
+// The platform sign-in module (lib/shipsite-auth.mjs) writes its own session
+// cookie into the same shipsite_sessions table. Both tokens stay valid, and
+// logout revokes the row and clears every cookie (owner-accounts.md).
+const BROKER_SESSION_COOKIE = "shipsite_session";
+const BROKER_HINT_COOKIE = "shipsite_session_hint";
 const OAUTH_STATE_COOKIE = "shm_oauth_state";
 const SESSION_DAYS = 30;
 
@@ -52,6 +57,15 @@ const redirect = (location, status = 302, extra = {}) =>
 const digest = (value) => createHash("sha256").update(String(value)).digest("hex").slice(0, 16);
 const hashToken = (token) => createHash("sha256").update(token).digest("hex");
 const newToken = () => randomBytes(32).toString("hex");
+// This site's public project id: tagged on every checkout and checked on every
+// grant, so only this project's own payments ever grant a plan.
+const projectIdOf = (env) => String(env.SHIPSITE_PROJECT_ID || env.PROJECT_ID || "");
+// The session token whichever lane signed the visitor in (the platform module's
+// shipsite_session first, the site's legacy shm_session kept valid).
+const sessionTokenOf = (request) => {
+  const cookies = cookiesOf(request);
+  return cookies[BROKER_SESSION_COOKIE] ?? cookies[SESSION_COOKIE] ?? "";
+};
 
 function cookiesOf(request) {
   const header = request.headers.get("Cookie") ?? "";
@@ -103,19 +117,30 @@ async function recordEvent(env, ctx, name, path, props = {}) {
   return id;
 }
 
+// The visitor's session row, read from shipsite_sessions — the table both the
+// site's own Google callback and the platform sign-in module write. The users
+// join is a LEFT JOIN: a broker session can exist before its users row does,
+// and the session's own email answers until then (the plan defaults to free).
 async function userForRequest(env, request) {
-  const token = cookiesOf(request)[SESSION_COOKIE];
+  const token = sessionTokenOf(request);
   if (!token || token.length < 32) return null;
+  const tokenHash = hashToken(token);
   const row = await first(env,
-    `SELECT u.sub, u.email, u.name, u.picture, u.plan, s.expires_at
-       FROM shipsite_sessions s JOIN shipsite_users u ON u.sub = s.user_sub
-      WHERE s.token_hash = ?`, hashToken(token));
+    `SELECT s.user_sub AS sub, s.user_email AS session_email, u.email, u.name, u.picture, u.plan, s.expires_at
+       FROM shipsite_sessions s LEFT JOIN shipsite_users u ON u.sub = s.user_sub
+      WHERE s.token_hash = ?`, tokenHash);
   if (!row) return null;
   if (row.expires_at && new Date(row.expires_at).getTime() < Date.now()) {
-    await run(env, "DELETE FROM shipsite_sessions WHERE token_hash = ?", hashToken(token));
+    await run(env, "DELETE FROM shipsite_sessions WHERE token_hash = ?", tokenHash);
     return null;
   }
-  return row;
+  return {
+    sub: row.sub,
+    email: row.email ?? row.session_email ?? null,
+    name: row.name ?? null,
+    picture: row.picture ?? null,
+    plan: row.plan ?? "free",
+  };
 }
 
 function separationsLimitFor(user, packRemaining) {
@@ -154,7 +179,14 @@ function oauthUrl(env, request, state) {
 
 async function googleStart(request, env) {
   if (rateLimited(`gstart:${ipOf(request)}`, 10, 60_000)) return json({ error: "rate_limited" }, 429);
-  if (!googleReady(env)) return redirect("/?sign_in=google_auth_not_configured", 302);
+  if (!googleReady(env)) {
+    // Browser navigation lands on the site with the unavailable notice; a
+    // fetch caller gets the machine answer. No dead link either way.
+    if ((request.headers.get("Accept") ?? "").includes("application/json") && !(request.headers.get("Accept") ?? "").includes("text/html")) {
+      return json({ error: "sign_in_unavailable", reason: "google_auth_not_configured" }, 409);
+    }
+    return redirect("/?sign_in=google_auth_not_configured", 302);
+  }
   const next = safeNext(new URL(request.url).searchParams.get("next"), "/account/");
   const state = newToken();
   const mac = createHmac("sha256", env.GOOGLE_CLIENT_SECRET).update(state).digest("hex").slice(0, 32);
@@ -327,7 +359,7 @@ function payStatus(env) {
   const products = PAYMENT_PRICE_VARS.map((v) => env[v]).filter(Boolean);
   const keysBound = Boolean(key && products.length === PAYMENT_PRICE_VARS.length);
   const mode = key && (key.startsWith("sk_live_") || key.startsWith("rk_live_")) ? "live" : "test";
-  return json({ keysBound, mode, ready: keysBound && env.SALES_ENABLED === "1", project: env.PROJECT_ID ?? "", products });
+  return json({ keysBound, mode, ready: keysBound && env.SALES_ENABLED === "1", project: projectIdOf(env), products });
 }
 
 async function payCheckout(request, env, ctx, api = stripeApi) {
@@ -344,7 +376,7 @@ async function payCheckout(request, env, ctx, api = stripeApi) {
 
   // Sign the visitor out first, then on to the provider.
   const user = await userForRequest(env, request);
-  const token = cookiesOf(request)[SESSION_COOKIE];
+  const token = sessionTokenOf(request);
   if (token) await run(env, "DELETE FROM shipsite_sessions WHERE token_hash = ?", hashToken(token)).catch(() => {});
 
   const orderId = randomUUID();
@@ -370,10 +402,29 @@ async function payCheckout(request, env, ctx, api = stripeApi) {
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
     ...(introDiscount ? { "discounts[0][coupon]": introDiscount } : {}),
-    "metadata[shipsite_project_id]": env.PROJECT_ID ?? "",
+    // The project, tier and order travel on the session and, per mode, on the
+    // subscription or payment intent, so fulfillment can match a webhook or
+    // relay event back to this exact checkout.
+    "metadata[shipsite_project_id]": projectIdOf(env),
+    "metadata[shipsite_tier_id]": plan.tier,
     "metadata[tier]": plan.tier,
     "metadata[period]": plan.period,
     "metadata[order_id]": orderId,
+    ...(plan.mode === "subscription"
+      ? {
+          "subscription_data[metadata][shipsite_project_id]": projectIdOf(env),
+          "subscription_data[metadata][shipsite_tier_id]": plan.tier,
+          "subscription_data[metadata][tier]": plan.tier,
+          "subscription_data[metadata][period]": plan.period,
+          "subscription_data[metadata][order_id]": orderId,
+        }
+      : {
+          "payment_intent_data[metadata][shipsite_project_id]": projectIdOf(env),
+          "payment_intent_data[metadata][shipsite_tier_id]": plan.tier,
+          "payment_intent_data[metadata][tier]": plan.tier,
+          "payment_intent_data[metadata][period]": plan.period,
+          "payment_intent_data[metadata][order_id]": orderId,
+        }),
   });
   if (!ok || !data?.url) return json({ error: "checkout_failed" }, 502);
   const test = !String(env.PAYMENT_SECRET_KEY ?? "").startsWith("sk_live_") && env.SHIPSITE_ENVIRONMENT !== "production";
@@ -389,7 +440,7 @@ async function payCheckout(request, env, ctx, api = stripeApi) {
 
 async function grantCompleted(env, ctx, session, paymentKey) {
   const metadata = session?.metadata ?? {};
-  if ((metadata.shipsite_project_id ?? "") !== (env.PROJECT_ID ?? "")) return { granted: false, reason: "project_mismatch" };
+  if ((metadata.shipsite_project_id ?? "") !== projectIdOf(env)) return { granted: false, reason: "project_mismatch" };
   if ((session.payment_status ?? "") !== "paid") return { granted: false, reason: "not_paid" };
   const providerOrderId = session.id;
   const existing = await first(env, "SELECT id, status, user_sub FROM shipsite_orders WHERE provider = 'stripe' AND provider_order_id = ?", providerOrderId);
@@ -495,27 +546,66 @@ async function payWebhook(request, env, ctx) {
   if (!verified) return json({ error: "bad_signature" }, 400);
   let event;
   try { event = JSON.parse(body); } catch { return json({ error: "bad_signature" }, 400); }
+  const result = await fulfillStripeEvent(event, env, ctx);
+  return result ? json(result) : json({ error: "fulfill_failed" }, 500);
+}
 
-  const payment = paymentReady(env) ?? { key: env.PAYMENT_SECRET_KEY ?? env.PAYMENT_TEST_SECRET_KEY };
-  const type = String(event?.type ?? "");
-  if (type === "checkout.session.completed" && payment.key) {
-    const session = event.data?.object ?? {};
-    const grant = await grantCompleted(env, ctx, session, payment.key);
-    if (!grant.granted && grant.reason !== "already_granted") console.warn(`webhook-grant-skipped:${grant.reason}`);
-  } else if (type === "refund.created" || type === "charge.refunded") {
-    const refundId = event.data?.object?.id ?? "";
-    const orderId = event.data?.object?.payment_intent ?? event.data?.object?.charge ?? "";
-    await run(env, "UPDATE shipsite_orders SET status = 'refunded', updated_at = ? WHERE provider_order_id = ? AND status != 'refunded'",
-      new Date().toISOString(), orderId).catch(() => {});
-    ctx?.waitUntil?.(recordEvent(env, ctx, "purchase", "/api/pay/webhook", {
-      provider: "stripe", kind: "refund", order_id: digest(orderId || refundId), refund_id: digest(refundId),
-    }));
-  } else if (type === "checkout.session.expired") {
-    await run(env, "UPDATE shipsite_orders SET status = 'expired', updated_at = ? WHERE provider_order_id = ? AND status = 'pending'",
-      new Date().toISOString(), event.data?.object?.id ?? "").catch(() => {});
+// Shared fulfillment for an ALREADY VERIFIED Stripe event: /api/pay/webhook
+// verifies STRIPE_WEBHOOK_SECRET before calling this, /api/pay/relay is
+// verified by handleShipsiteRelay. No signature or relay-secret check lives
+// here. Deduped by Stripe event id across BOTH entry points (a retry or the
+// same event on the other path is acknowledged without side effects), and
+// grantCompleted itself dedupes by provider order. Returns {received:true}
+// only after the DB writes commit; returns false on failure so each caller
+// can answer its own error, and frees the claim so a retry can be fulfilled.
+async function fulfillStripeEvent(event, env, ctx) {
+  if (!event || typeof event !== "object" || typeof event.id !== "string" || !event.id) return false;
+  const eventId = event.id.slice(0, 200);
+  let claimed = 0;
+  try {
+    const res = await run(env,
+      "INSERT INTO shipsite_stripe_events (event_id, received_at) VALUES (?, ?) ON CONFLICT(event_id) DO NOTHING",
+      eventId, new Date().toISOString());
+    claimed = res?.meta?.changes ?? 0;
+  } catch {
+    // Migration not applied yet: create the dedupe table and claim again.
+    await run(env, `CREATE TABLE IF NOT EXISTS shipsite_stripe_events (
+      event_id TEXT PRIMARY KEY,
+      received_at TEXT NOT NULL
+    )`).catch(() => {});
+    const res = await run(env,
+      "INSERT INTO shipsite_stripe_events (event_id, received_at) VALUES (?, ?) ON CONFLICT(event_id) DO NOTHING",
+      eventId, new Date().toISOString()).catch(() => null);
+    claimed = res?.meta?.changes ?? 0;
   }
-  // Everything unrelated is acknowledged without side effects.
-  return json({ received: true });
+  if (!claimed) return { received: true, duplicate: true };
+
+  const type = String(event.type ?? "");
+  try {
+    const payment = paymentReady(env) ?? { key: env.PAYMENT_SECRET_KEY ?? env.PAYMENT_TEST_SECRET_KEY };
+    if (type === "checkout.session.completed" && payment.key) {
+      const session = event.data?.object ?? {};
+      const grant = await grantCompleted(env, ctx, session, payment.key);
+      if (!grant.granted && grant.reason !== "already_granted") console.warn(`webhook-grant-skipped:${grant.reason}`);
+    } else if (type === "refund.created" || type === "charge.refunded") {
+      const refundId = event.data?.object?.id ?? "";
+      const orderId = event.data?.object?.payment_intent ?? event.data?.object?.charge ?? "";
+      await run(env, "UPDATE shipsite_orders SET status = 'refunded', updated_at = ? WHERE provider_order_id = ? AND status != 'refunded'",
+        new Date().toISOString(), orderId);
+      ctx?.waitUntil?.(recordEvent(env, ctx, "purchase", "/api/pay/webhook", {
+        provider: "stripe", kind: "refund", order_id: digest(orderId || refundId), refund_id: digest(refundId),
+      }));
+    } else if (type === "checkout.session.expired") {
+      await run(env, "UPDATE shipsite_orders SET status = 'expired', updated_at = ? WHERE provider_order_id = ? AND status = 'pending'",
+        new Date().toISOString(), event.data?.object?.id ?? "");
+    }
+    // Everything unrelated is acknowledged without side effects.
+  } catch (error) {
+    console.error(`fulfill-failed:${type}:${error?.message ?? error}`);
+    await run(env, "DELETE FROM shipsite_stripe_events WHERE event_id = ?", eventId).catch(() => {});
+    return false;
+  }
+  return { received: true };
 }
 
 async function payPlan(request, env) {
@@ -602,14 +692,31 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/auth/google/callback" && method === "GET") return googleCallback(request, env, ctx);
     if (path === "/api/auth/me" && method === "GET") {
       const user = await userForRequest(env, request);
-      return user
-        ? json({ signed_in: true, email: user.email ?? null, plan: user.plan ?? "free" })
-        : json({ signed_in: false, email: null, plan: "free" });
+      if (!user) return json({ signedIn: false }, 401);
+      return json({
+        signedIn: true,
+        user: { email: user.email ?? null, name: user.name ?? null, picture: user.picture ?? null },
+        plan: user.plan ?? "free",
+        subscription: user.plan === "pro" || user.plan === "studio",
+      });
     }
-    if (path === "/api/auth/logout" && method === "POST") {
-      const token = cookiesOf(request)[SESSION_COOKIE];
-      if (token) await run(env, "DELETE FROM shipsite_sessions WHERE token_hash = ?", hashToken(token)).catch(() => {});
-      return json({ ok: true }, 200, { "Set-Cookie": clearCookie(SESSION_COOKIE) });
+    // Logout revokes the session row and clears every session cookie (the
+    // platform module's and the site's legacy one); a browser navigation lands
+    // back on the home page with a 303, a fetch caller gets JSON.
+    if (path === "/api/auth/logout" && (method === "POST" || method === "GET")) {
+      const cookies = cookiesOf(request);
+      for (const name of [BROKER_SESSION_COOKIE, SESSION_COOKIE]) {
+        const token = cookies[name];
+        if (token) await run(env, "DELETE FROM shipsite_sessions WHERE token_hash = ?", hashToken(token)).catch(() => {});
+      }
+      const cleared = [
+        clearCookie(BROKER_SESSION_COOKIE),
+        clearCookie(BROKER_HINT_COOKIE),
+        clearCookie(SESSION_COOKIE),
+      ].join(", ");
+      return acceptsHtml(request)
+        ? redirect("/", 303, { "Set-Cookie": cleared })
+        : json({ ok: true }, 200, { "Set-Cookie": cleared });
     }
     if (path === "/api/separate") {
       if (method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
@@ -656,4 +763,4 @@ function acceptsHtml(request) {
 // Test hooks for the offline checkout harness (scripts/offline-checkout-test.mjs):
 // the plan mapping and the checkout builder with the provider injected, so the
 // exact request is asserted with no network and no credentials.
-export { checkoutTierOf, payCheckout };
+export { checkoutTierOf, payCheckout, fulfillStripeEvent };
