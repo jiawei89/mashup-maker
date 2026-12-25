@@ -19,7 +19,7 @@
     {
       "id": "mix-in-your-browser",
       "title": "Mix two songs right here, in your browser",
-      "body": "To mix two songs you do not need a DAW, a download or a tutorial marathon. Mashup Maker does the technical work for you: it analyses each track you add, detects its BPM and key automatically, matches the two songs' tempos and aligns their beats with one tap, and exports the result as an MP3. The whole mix runs inside your browser — your files stay on your device and nothing is uploaded to a server. There is no signup and no cost: the tool is free to use, and it is honest about its limits, telling you when a track's tempo or key is ambiguous rather than pretending to a confident answer."
+      "body": "To mix songs in your browser you do not need a DAW, a download or a tutorial marathon. Mashup Maker does the technical work for you: it analyses each track you add, detects its BPM and key automatically, matches the two songs' tempos and aligns their beats with one tap, and exports the result as an MP3. The whole mix runs inside your browser — your files stay on your device and nothing is uploaded to a server. There is no signup and no cost: the tool is free to use, and it is honest about its limits, telling you when a track's tempo or key is ambiguous rather than pretending to a confident answer."
     },
     {
       "id": "how-to-mix-two-songs",
@@ -60,6 +60,11 @@
       ]
     },
     {
+      "id": "how-to-mix-songs-together",
+      "title": "How do you mix two songs together?",
+      "body": "Pick the two tracks you want, add both to the mixer above, and let it read each song's BPM and key — it matches the tempos and aligns the beats for you, so the two songs play in time from the first bar. Play the preview, balance the per-track volumes until one song sits where you want it against the other, then export the finished mix as an MP3. That is the whole job; the longer [step-by-step mashup walkthrough](/how-to-make-a-mashup/) covers the parts that take practice, like choosing a pair that blends well."
+    },
+    {
       "id": "start-mixing",
       "title": "Mix your two songs now",
       "body": "Curious where this fits in the bigger picture? [What is a mashup?](/what-is-a-mashup/) covers the basics of the genre this tool serves. Otherwise, you have everything you need: pick your two songs, and the mixer takes it from there."
@@ -73,6 +78,10 @@
     {
       "question": "Do I need DJ experience to use the song mixer?",
       "answer": "No. Beat-matching and key matching are handled automatically — your part is choosing two songs, playing the preview and setting how loud each track sits in the blend."
+    },
+    {
+      "question": "What does it mean to mix songs?",
+      "answer": "Mixing songs means layering two finished songs into one saved track — for example one song's vocal riding the other's backing — so the result is a single audio file you can keep. That saved output is what separates it from live DJ mixing, where the blend is heard by the room in the moment rather than recorded."
     }
   ]
 }
