@@ -243,12 +243,27 @@
       "navLabel": "Song Mixer",
       "lastModified": "2026-12-24",
       "canonical": "/song-mixer/"
+    },
+    {
+      "path": "/mashup-songs/",
+      "contentKey": "mashup-songs",
+      "role": "guide",
+      "title": "Mashup Songs: Pairs That Work & How to Make Your Own",
+      "description": "Which song pairs make good mashup songs? See what tempo and key decide, browse well-known pairings, and check your own pair with the built-in BPM and key tool.",
+      "index": true,
+      "navLabel": "Mashup Songs",
+      "lastModified": "2026-12-26",
+      "canonical": "/mashup-songs/"
     }
   ],
   "nav": [
     {
       "label": "What is a mashup",
       "href": "/what-is-a-mashup/"
+    },
+    {
+      "label": "Mashup Songs",
+      "href": "/mashup-songs/"
     },
     {
       "label": "How to make a mashup",
