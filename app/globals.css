@@ -16,7 +16,7 @@
   --accent-hover: #0A544A;
   --accent-active: #083F38;
   --on-accent: #FFFFFF;
-  --secondary: #A87614;
+  --secondary: #9A6C12;
   --secondary-hover: #8F620F;
   --edge: #8FA39B;
   --line: #C7D2CB;
@@ -385,6 +385,18 @@ main#main, main#main > * { min-width: 0; }
 @media (max-width: 560px) {
   .ss-scroll .ss-table tbody th { min-inline-size: 10em; }
 }
+/* Kit container query (<26rem): the squeezed header buttons lose their
+   min-content width to the kit's overflow-wrap reset, so "Menu" can break
+   mid-word. Give the menu button its whole word back. */
+@container ss-nav (width < 26rem) {
+  .ss-header-actions .ss-menu {
+    overflow-wrap: normal;
+    flex: none;
+    min-inline-size: 40px;
+    justify-content: center;
+  }
+}
+
 .ss-visually-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
