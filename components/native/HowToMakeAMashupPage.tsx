@@ -57,7 +57,7 @@ export function LockFigure({ ariaLabel, caption }: { ariaLabel: string; caption:
         ))}
         <text x={20} y={24} fontSize={13} fontWeight={700} fill="#0E6B5C">VOCAL</text>
         <Lane y={70} heights={VOCAL} color="#0E6B5C" />
-        <text x={20} y={200} fontSize={13} fontWeight={700} fill="#A87614">GROOVE</text>
+        <text x={20} y={200} fontSize={13} fontWeight={700} fill="#9A6C12">GROOVE</text>
         <Lane y={160} heights={GROOVE} color="#A87614" />
       </svg>
       <figcaption>{caption}</figcaption>

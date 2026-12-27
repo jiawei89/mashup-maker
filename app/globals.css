@@ -16,7 +16,7 @@
   --accent-hover: #0A544A;
   --accent-active: #083F38;
   --on-accent: #FFFFFF;
-  --secondary: #A87614;
+  --secondary: #9A6C12;
   --secondary-hover: #8F620F;
   --edge: #8FA39B;
   --line: #C7D2CB;
@@ -67,7 +67,7 @@ h1, h2, h3, h4 {
 .ss-header-nav a:hover { color: var(--accent); }
 .ss-header-nav a[aria-current="page"] { color: var(--accent); }
 .ss-header-row a:hover { color: var(--accent); }
-.ss-header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.ss-header-actions { margin-left: auto; flex: none; display: flex; align-items: center; gap: 12px; }
 .ss-footer { background: var(--background); border-top: 1px solid var(--line); }
 .ss-footer-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ss-group); padding: 28px 0 8px; }
 .ss-footer-groups h3 { font-family: "Hanken Grotesk", "Segoe UI", sans-serif; font-size: 0.95rem; color: var(--text-muted); margin: 0 0 10px; }
@@ -272,6 +272,7 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
   display: none; background: var(--surface); border: 2px solid var(--accent); color: var(--accent);
   border-radius: var(--radius-control); min-height: 44px; padding: 0 14px;
   font: inherit; font-weight: 700; cursor: pointer;
+  flex: none; white-space: nowrap; overflow-wrap: normal;
 }
 .ss-menu:hover { background: var(--accent-hover); color: #fff; }
 .ss-menu[aria-expanded="true"] { background: var(--accent); color: #fff; }

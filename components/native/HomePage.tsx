@@ -38,7 +38,7 @@ function FadersFigure({ caption }: { caption: string }) {
         <text x={20} y={30} fontSize={13} fontWeight={700} fill="#0E6B5C">TRACK 1</text>
         <line x1={20} y1={62} x2={700} y2={62} stroke="#C7D2CB" strokeWidth={6} strokeLinecap="round" />
         <rect x={430} y={44} width={18} height={36} rx={6} fill="#0E6B5C" />
-        <text x={20} y={110} fontSize={13} fontWeight={700} fill="#A87614">TRACK 2</text>
+        <text x={20} y={110} fontSize={13} fontWeight={700} fill="#9A6C12">TRACK 2</text>
         <line x1={20} y1={142} x2={700} y2={142} stroke="#C7D2CB" strokeWidth={6} strokeLinecap="round" />
         <rect x={250} y={124} width={18} height={36} rx={6} fill="#A87614" />
       </svg>
