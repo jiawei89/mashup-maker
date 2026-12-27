@@ -380,6 +380,11 @@ main#main, main#main > * { min-width: 0; }
 .ss-table th, .ss-table td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; font-size: 0.95rem; }
 .ss-table thead th { background: var(--surface-alt); }
 .ss-table tbody th { background: #FDFEFB; }
+/* Narrow screens: keep row labels like "Harmonic mixing" on one line —
+   .ss-scroll absorbs the extra width instead of squeezing the label. */
+@media (max-width: 560px) {
+  .ss-scroll .ss-table tbody th { min-inline-size: 10em; }
+}
 .ss-visually-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;

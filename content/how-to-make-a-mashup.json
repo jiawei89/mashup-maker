@@ -236,6 +236,10 @@
   ],
   "faq": [
     {
+      "question": "How do I mash songs up?",
+      "answer": "It's the same five-step process this page walks through: pick two fitting tracks, match their BPM and key, align the beats, blend the vocal over the groove, and export the result — all of it runs in your browser with Mashup Maker. If you want the quickest side-by-side mix, [Song Mixer](/song-mixer/) is built for exactly that job."
+    },
+    {
       "question": "Do both songs need the same BPM?",
       "answer": "No. The alignment step matches the faster track down to the slower one, so a tempo gap is normal. What matters is that the gap is small — the closer the two tempos are, the cleaner the alignment sounds."
     },
