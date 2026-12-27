@@ -39,6 +39,7 @@ import "../app/frame.css";
 import { Children, Fragment, isValidElement } from "react";
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { PageIndex } from "./PageIndex";
+import { ShipsiteHeaderMenu } from "./ShipsiteHeaderMenu";
 import { ShipsitePlanAction } from "./ShipsitePlanAction";
 import { SiteEvents } from "./SiteEvents";
 
@@ -75,17 +76,37 @@ const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 /** Link targets copy may carry: site-relative, http(s), mailto; anything else (javascript:, data:) stays plain text. */
 const SAFE_HREF = /^(?:[/#?]|https?:\/\/|mailto:)/i;
 
-/** Copy as the plan wrote it: its markdown links ([Write to us](/contact/)) are links; anything not a string passes through. */
+// A paired marker in prose, not an exponent, identifier or an unfinished price.
+// Match within one line, never inside a link target. React escapes the text.
+const EMPHASIS = /(?<![\w*~\\])(\*\*|~~)([^\s*~\n](?:[^*~\n]{0,238}[^\s*~\n])?)\1(?![\w*~])/g;
+function emphasis(text: string, offset: number): ReactNode {
+  if (!text.includes("**") && !text.includes("~~")) return text;
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(EMPHASIS)) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    const Tag = match[1] === "**" ? "strong" : "del";
+    parts.push(<Tag key={offset + match.index}>{match[2]}</Tag>);
+    last = match.index + match[0].length;
+  }
+  if (!last) return text;
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+/** Plain text, paired emphasis and safe markdown links. Site markup passes through. */
 export function inline(node: ReactNode): ReactNode {
-  if (typeof node !== "string" || !node.includes("](")) return node;
+  if (typeof node !== "string") return node;
+  if (!node.includes("](")) return emphasis(node, 0);
   const parts: ReactNode[] = [];
   let last = 0;
   for (const match of node.matchAll(MARKDOWN_LINK)) {
-    if (match.index > last) parts.push(node.slice(last, match.index));
-    parts.push(SAFE_HREF.test(match[2]) ? <a key={match.index} href={match[2]}>{match[1]}</a> : match[1]);
+    if (match.index > last) parts.push(emphasis(node.slice(last, match.index), last));
+    const label = emphasis(match[1], match.index);
+    parts.push(SAFE_HREF.test(match[2]) ? <a key={match.index} href={match[2]}>{label}</a> : label);
     last = match.index + match[0].length;
   }
-  if (last < node.length) parts.push(node.slice(last));
+  if (last < node.length) parts.push(emphasis(node.slice(last), last));
   return parts;
 }
 
@@ -482,22 +503,22 @@ export function Header({ brand, links, group, actions, menuLabel = "Menu", class
           <nav className="ss-header-nav">
             {row}
             {group && more.length ? (
-              <details className="ss-header-group">
+              <ShipsiteHeaderMenu className="ss-header-group">
                 <summary>{group.label}</summary>
                 <div className="ss-header-drop">{more}</div>
-              </details>
+              </ShipsiteHeaderMenu>
             ) : null}
           </nav>
         ) : null}
         <div className="ss-header-actions">
           {actions}
           {all.length || more.length ? (
-            <details className="ss-header-menu">
+            <ShipsiteHeaderMenu className="ss-header-menu">
               <summary aria-label={menuLabel}>
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
               </summary>
               <nav className="ss-header-drawer" aria-label={menuLabel}>{all}{Children.toArray(group?.links)}</nav>
-            </details>
+            </ShipsiteHeaderMenu>
           ) : null}
         </div>
       </div>
