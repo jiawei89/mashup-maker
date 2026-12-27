@@ -138,7 +138,6 @@ export type AccountAreaProps = {
 };
 
 const look: Record<string, CSSProperties> = {
-  area: { position: "relative", display: "inline-flex", alignItems: "center", marginInlineStart: "auto" },
   list: { display: "grid", gap: "8px", width: "100%" },
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
@@ -192,7 +191,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
     return (
-      <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
+      <div ref={root} className={layout === "list" ? className : `ss-account-area${className ? ` ${className}` : ""}`} data-shipsite-account="signed-out" style={layout === "list" ? look.list : undefined}>
         {ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
@@ -220,7 +219,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     );
   }
   return (
-    <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
+    <div ref={root} className={`ss-account-area${className ? ` ${className}` : ""}`} data-shipsite-account="signed-in">
       <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.trigger}>
         <Avatar user={user} />
         <span style={look.name}>{displayName(user)}</span>

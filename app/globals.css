@@ -16,8 +16,8 @@
   --accent-hover: #0A544A;
   --accent-active: #083F38;
   --on-accent: #FFFFFF;
-  --secondary: #A87614;
-  --secondary-hover: #8F620F;
+  --secondary: #9A6C12;
+  --secondary-hover: #81580D;
   --edge: #8FA39B;
   --line: #C7D2CB;
   --radius-panel: 16px;
@@ -68,6 +68,7 @@ h1, h2, h3, h4 {
 .ss-header-nav a[aria-current="page"] { color: var(--accent); }
 .ss-header-row a:hover { color: var(--accent); }
 .ss-header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.ss-account-area { position: relative; display: inline-flex; align-items: center; margin-inline-start: auto; }
 .ss-footer { background: var(--background); border-top: 1px solid var(--line); }
 .ss-footer-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ss-group); padding: 28px 0 8px; }
 .ss-footer-groups h3 { font-family: "Hanken Grotesk", "Segoe UI", sans-serif; font-size: 0.95rem; color: var(--text-muted); margin: 0 0 10px; }
@@ -291,6 +292,16 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
   .ss-header-nav { display: none; }
   .ss-menu { display: inline-flex; }
   .ss-footer-groups { grid-template-columns: 1fr; gap: 18px; }
+}
+/* Phone (416px is where the layout kit starts letting the header account label
+   wrap): the disabled "Sign-in coming soon" message cannot fit beside the brand
+   and the menu button, so the words would break mid-header. The menu panel
+   already carries the account area (<AccountArea layout="list" />), so from
+   here down the placeholder collapses into the menu; the short, working
+   "Sign in" link still fits and stays on the row. */
+@media (max-width: 440px) {
+  .ss-header-row { flex-wrap: nowrap; }
+  .ss-header-actions .ss-account-area[data-shipsite-account]:has(> button[disabled]) { display: none; }
 }
 
 /* ---------- page sections below the first screen ---------- */
