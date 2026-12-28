@@ -619,6 +619,7 @@ function LaneColumn({
         <input
           ref={inputRef}
           id={`file-${slot}`}
+          data-tool-input={slot === "a" ? "f1" : "f2"}
           className="ss-file"
           type="file"
           accept={AUDIO_ACCEPT}
