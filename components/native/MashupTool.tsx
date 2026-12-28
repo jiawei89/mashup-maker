@@ -622,6 +622,7 @@ function LaneColumn({
           className="ss-file"
           type="file"
           accept={AUDIO_ACCEPT}
+          data-tool-input={slot === "a" ? "g1" : "g2"}
           aria-labelledby={`lane-label-${slot}`}
           onChange={(e) => {
             onPick(e.target.files?.[0]);
