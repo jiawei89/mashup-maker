@@ -248,7 +248,7 @@ async function notReadyCheck(page, tag) {
   const label = (await btn.innerText()).trim();
   check(`${tag}-notready-label`, /Add both songs/i.test(label), label);
   check(`${tag}-notready-aria`, (await btn.getAttribute("aria-disabled")) === "true", "");
-  await btn.click(); // answers by staying put, no crash
+  await btn.click({ force: true }); // aria-disabled still answers; Playwright refuses unforced clicks on it
   check(`${tag}-notready-press`, true);
 }
 
