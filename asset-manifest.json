@@ -1,10 +1,13 @@
 {
   "available": [
-    "/images/entities/cloud-vocal-separations.svg",
-    "/images/entities/wav-export.svg",
-    "/images/entities/batch-processing.svg",
-    "/images/entities/priority-in-separation-queue.svg",
-    "/images/entities/saved-mixes-in-your-account.svg"
+    "/images/entities/price.svg",
+    "/images/entities/separation-exports.svg",
+    "/images/entities/two-song-mixer-and-mp3-export.svg",
+    "/images/entities/sign-in.svg",
+    "/images/entities/club-house-1983.svg",
+    "/images/entities/beats-international-1990.svg",
+    "/images/entities/ecc-1994.svg",
+    "/images/entities/bootleg-scene-2000s.svg"
   ],
   "missing": []
 }

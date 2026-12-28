@@ -1,87 +1,144 @@
 {
-  "title": "Song Mixer – Mix Two Songs Online Free",
-  "description": "Mix two songs online free: Mashup Maker detects BPM and key, aligns the beats and exports your mix as an MP3 — in your browser, nothing uploaded.",
-  "h1": "Song Mixer: Mix Two Songs Online Free",
-  "heroText": "A song mixer takes two finished songs and layers them into one new track — the vocal of one riding the groove of the other — and hands you a single downloadable audio file. That is a different job from DJ software: decks exist for live, track-to-track mixing in front of a crowd, while a song mixer exists to produce a finished file. This page serves the first need: Mashup Maker's browser tool detects each song's BPM and key, aligns the beats and exports your mix as an MP3, free and without an account. It is the same tool as on the [homepage](/), pointed at the mix-two-songs job.",
+  "title": "Song Mixer vs Mashup Maker: Which One Fits Your Mix?",
+  "description": "A song mixer blends two full tracks with a crossfade and tempo sync. A mashup maker aligns two songs' beats and keys. Here is which one your mix needs.",
+  "h1": "Song mixer vs mashup maker: what's the difference?",
+  "heroText": "Both tools put two songs together, but they answer different questions. A mixer moves smoothly from one full track into another, the way a DJ would. A mashup maker welds two songs into one, so a vocal from one track rides the beat of the other. Mashup Maker is the second kind: it detects both songs' tempo and key, aligns them, and exports the result as an MP3 in your browser.",
   "ctas": [
     {
-      "label": "Mix two songs free",
+      "label": "Make a mashup now",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "song-mixer-vs-dj-software",
-      "title": "A song mixer is not DJ software",
-      "body": "The two tools share a vocabulary — tempo, key, beat-matching — but they answer different questions. DJ software is built for performance: two decks playing at once, transitions judged live by ear, the output heard by the room rather than saved. A song mixer is built for the file: it layers your two chosen tracks into one finished audio recording you keep, share or use as background music. If you want a saved mix of two specific songs rather than a live set, you want the second tool — and that is exactly what the rest of this page covers."
-    },
-    {
-      "id": "mix-in-your-browser",
-      "title": "Mix two songs right here, in your browser",
-      "body": "To mix songs in your browser you do not need a DAW, a download or a tutorial marathon. Mashup Maker does the technical work for you: it analyses each track you add, detects its BPM and key automatically, matches the two songs' tempos and aligns their beats with one tap, and exports the result as an MP3. The whole mix runs inside your browser — your files stay on your device and nothing is uploaded to a server. There is no signup and no cost: the tool is free to use, and it is honest about its limits, telling you when a track's tempo or key is ambiguous rather than pretending to a confident answer."
-    },
-    {
-      "id": "how-to-mix-two-songs",
-      "title": "How to mix two songs in four steps",
-      "body": "The mixer follows the same four-step flow as every mashup on this site. Here is the whole journey from two files on your device to one finished MP3.",
+      "id": "what-a-song-mixer-does",
+      "title": "What a mixer does",
+      "body": "A mixer is a DJ's segue in software. Each track keeps its own structure, and the tool handles the handover between them: it matches the outgoing and incoming tempo, often called tempo sync, and fades the volume across so one song dissolves into the next.",
       "items": [
         {
-          "title": "Pick two tracks",
-          "body": "Choose the two songs you want to blend from your device. No upload step — the tool reads them where they are."
+          "title": "Keeps both songs intact",
+          "body": "Nothing is combined into a new arrangement. Track A plays, then track B, with the transition in between."
         },
         {
-          "title": "Read the BPM and key",
-          "body": "The tool reports each song's tempo and key automatically and matches the pair, so you can see at a glance whether the two songs sit well together."
-        },
-        {
-          "title": "Preview and balance",
-          "body": "Play the beat-aligned preview and adjust the per-track volumes until the blend sounds right — louder vocal, softer backing, or wherever you like it."
-        },
-        {
-          "title": "Export your MP3",
-          "body": "Happy with the preview? Export the finished mix as an MP3 and it is yours."
+          "title": "The transition is the product",
+          "body": "Crossfade length, tempo matching and equaliser moves at the seam are what a mixer controls. Good for party sets and continuous playlists."
         }
       ]
     },
     {
-      "id": "choosing-songs-that-blend",
-      "title": "Two tips for songs that blend well",
-      "body": "The mixer handles the alignment, but the pair you choose decides how good the result can sound. Two ideas from mixing craft will steer your choices well — and both are explained in depth in the [step-by-step mashup guide](/how-to-make-a-mashup/). For pairs already known to blend, [Mashup Songs](/mashup-songs/) lists measured examples — tempo, key and why each pairing works.",
+      "id": "what-a-mashup-maker-does",
+      "title": "What a mashup maker does",
+      "body": "A mashup maker treats the two songs as raw material for one new track. Instead of handing over from one song to the next, it aligns them so they play together: verse over chorus, a cappella over instrumental, and the beats landing together for the whole length.",
       "items": [
         {
-          "title": "Choose keys that sit close together",
-          "body": "Harmonic mixing is the habit of pairing songs whose keys are near neighbours — the same key, or keys adjacent on the circle of fifths. Close keys share most of their notes, so one song's melody and vocals land in tune over the other's chords, and the blend sounds clean instead of sour."
+          "title": "Two songs become one track",
+          "body": "The output is a single file where both songs are audible at once, not one after the other."
         },
         {
-          "title": "Watch out for big tempo gaps",
-          "body": "When two songs sit within a few BPM of each other, the tool can match their tempos without the music audibly speeding up or dragging. The wider the gap, the more one song has to stretch, and a large stretch changes its feel — so if two songs are far apart in tempo, the best fix is not a setting but a different pairing."
+          "title": "Tempo and key have to match",
+          "body": "The tool detects each song's BPM and musical key, then adjusts one to fit the other. Without that alignment the combined track sounds like a mistake; with it, it sounds like a release."
         }
       ]
     },
     {
-      "id": "how-to-mix-songs-together",
-      "title": "How do you mix two songs together?",
-      "body": "Pick the two tracks you want, add both to the mixer above, and let it read each song's BPM and key — it matches the tempos and aligns the beats for you, so the two songs play in time from the first bar. Play the preview, balance the per-track volumes until one song sits where you want it against the other, then export the finished mix as an MP3. That is the whole job; the longer [step-by-step mashup walkthrough](/how-to-make-a-mashup/) covers the parts that take practice, like choosing a pair that blends well."
+      "id": "which-you-need",
+      "title": "Which one you need",
+      "body": "Choose by what you want the listener to hear.",
+      "items": [
+        {
+          "title": "Choose a mixer when you want flow",
+          "body": "A continuous DJ set, a workout playlist, or a smooth handover between two tracks at a party."
+        },
+        {
+          "title": "Choose a mashup maker when you want a combination",
+          "body": "A famous vocal over a new instrumental, two hits meeting in one chorus, a track to post under its own name."
+        },
+        {
+          "title": "Want the background first?",
+          "body": "If you are still deciding what a mashup even is, the [what is a mashup](/what-is-a-mashup/) guide defines it with examples before you start."
+        }
+      ]
     },
     {
-      "id": "start-mixing",
-      "title": "Mix your two songs now",
-      "body": "Curious where this fits in the bigger picture? [What is a mashup?](/what-is-a-mashup/) covers the basics of the genre this tool serves. Otherwise, you have everything you need: pick your two songs, and the mixer takes it from there."
+      "id": "how-mashup-maker-handles-it",
+      "title": "How Mashup Maker handles the hard part",
+      "body": "You upload the two files, the tool reads the waveform of each to find tempo and key, and one tap aligns them. Per-track volume dials the balance in, and the finished song mashup exports as an MP3 without any sign-up. The whole mix runs on your own device."
     }
   ],
   "faq": [
     {
-      "question": "Can I mix more than two songs at once?",
-      "answer": "The mixer blends one pair per mix: two tracks in, one finished MP3 out. For a longer blend of several songs, export mixes pair by pair and join the results in the order you like."
+      "question": "Can DJ software also make a mashup?",
+      "answer": "Not in one step. A mixer gives you a transition between two complete tracks; a mashup needs both songs aligned and playing at the same time. Some DJ software can do both because it gives you manual control over every element, but a dedicated mashup tool does the tempo and key alignment for you automatically."
     },
     {
-      "question": "Do I need DJ experience to use the song mixer?",
-      "answer": "No. Beat-matching and key matching are handled automatically — your part is choosing two songs, playing the preview and setting how loud each track sits in the blend."
+      "question": "Do I need the songs' stems for a mashup?",
+      "answer": "No. The classic mashup used an official a cappella, but most mixes today start from the normal mixed-down files. If you want the vocal truly alone, stem separation can pull the voice out of the full track; on Mashup Maker that separation export is part of the paid plans."
     },
     {
-      "question": "What does it mean to mix songs?",
-      "answer": "Mixing songs means layering two finished songs into one saved track — for example one song's vocal riding the other's backing — so the result is a single audio file you can keep. That saved output is what separates it from live DJ mixing, where the blend is heard by the room in the moment rather than recorded."
+      "question": "Does tempo sync change the pitch of the song?",
+      "answer": "It does not have to. Modern time-stretch changes a song's speed while keeping its pitch, so the vocal stays natural. Older methods sped the audio up, which raised the pitch. Mashup Maker aligns tempo and then checks the musical key, so the combination stays in tune."
+    },
+    {
+      "question": "Which tool is faster for a beginner?",
+      "answer": "A mashup maker, if the goal is one finished track: you upload two files, the tool detects BPM and key, and you export. A mixer asks you to ride the crossfade and the equaliser yourself, which takes practice to do smoothly."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Song mixer vs mashup maker: what's the difference?",
+        "url": "https://mashup-maker.online/song-mixer/",
+        "mainEntityOfPage": "https://mashup-maker.online/song-mixer/",
+        "author": {
+          "@type": "Organization",
+          "name": "Mashup Maker"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Mashup Maker",
+          "url": "https://mashup-maker.online/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can DJ software also make a mashup?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in one step. A mixer gives you a transition between two complete tracks; a mashup needs both songs aligned and playing at the same time. Some DJ software can do both because it gives you manual control over every element, but a dedicated mashup tool does the tempo and key alignment for you automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need the songs' stems for a mashup?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The classic mashup used an official a cappella, but most mixes today start from the normal mixed-down files. If you want the vocal truly alone, stem separation can pull the voice out of the full track; on Mashup Maker that separation export is part of the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does tempo sync change the pitch of the song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It does not have to. Modern time-stretch changes a song's speed while keeping its pitch, so the vocal stays natural. Older methods sped the audio up, which raised the pitch. Mashup Maker aligns tempo and then checks the musical key, so the combination stays in tune."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which tool is faster for a beginner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A mashup maker, if the goal is one finished track: you upload two files, the tool detects BPM and key, and you export. A mixer asks you to ride the crossfade and the equaliser yourself, which takes practice to do smoothly."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

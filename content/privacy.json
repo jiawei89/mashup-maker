@@ -1,77 +1,46 @@
 {
-  "title": "Privacy Policy — Mashup Maker",
-  "description": "Privacy Policy for Mashup Maker: data practices, commitments, and how to reach the operator.",
-  "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Mashup Maker. Practices change only after this page is updated.",
+  "title": "Privacy Policy – Mashup Maker",
+  "description": "What Mashup Maker keeps and what it never sees: your files stay on your device when you mix, and nothing is uploaded unless you buy a cloud separation export.",
+  "h1": "Mashup Maker privacy policy",
+  "heroText": "The short version: the free mix never leaves your browser. Only a paid cloud separation export sends anything to our server, and messages you send through the contact form are kept so we can reply.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes exactly three categories of personal data, listed below; no personal data beyond them is collected. To learn which pages help visitors, the live site also counts page views and clicks in aggregate: these counts use no cookies, no visitor or session identifier and no storage on your device, individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted.",
-      "items": [
-        {
-          "title": "What a visitor gives the tool (files, text, settings)",
-          "body": "Source: the visitor. Purpose: to do the job the visitor asked for. Retention: only for the request; not kept after it unless the visitor saves it. Processor: the visitor's own browser, or Replicate for the paid tools that run on a server. Legal basis: contract."
-        },
-        {
-          "title": "Account email",
-          "body": "Source: the visitor, at sign-in. Purpose: sign-in, purchases and the receipts and notices that go with them. Retention: while the account is open, then deleted on request. Processor: the site's sign-in provider. Legal basis: contract."
-        },
-        {
-          "title": "Payment details",
-          "body": "Source: the visitor, at checkout. Purpose: to take payment. Retention: held by the payment provider, never by this site. Processor: the hosted payment provider. Legal basis: contract."
-        }
-      ]
+      "id": "what-never-leaves-your-device",
+      "title": "What never leaves your device",
+      "body": "When you mix two songs with the free tool, the files are read, analysed and mixed entirely in your browser. Nothing is uploaded, no account is created, and no mix history exists to keep. Closing the tab ends the session."
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser, or Replicate for the paid tools that run on a server handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
+      "id": "cloud-separation-exports",
+      "title": "Cloud separation exports",
+      "body": "The paid plans sell stem separation exports, which run on our server. An export sends the audio file you choose to that server, processes it, and returns the separated stems. The input is used to produce your result and is not shared with anyone else."
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
+      "id": "messages-you-send",
+      "title": "Messages you send",
+      "body": "The contact form keeps your message and reply address in this site's own storage so the owner can read and answer it. Nothing from it is published, sold or passed to another service."
     },
     {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact form on this site, or write to [hello@mashup-maker.online](mailto:hello@mashup-maker.online); the operator responds within a reasonable time."
+      "id": "cookies-and-analytics",
+      "title": "Cookies and analytics",
+      "body": "The site sets only the cookies it needs to run. There are no advertising cookies and no cross-site trackers. The cookies policy lists what is set."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. What happens to a file is your choice, made with the switch beside the upload control:",
-      "items": [
-        {
-          "title": "Switch on (the default)",
-          "body": "The file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked."
-        },
-        {
-          "title": "Switch off",
-          "body": "The file is deleted as soon as the job finishes."
-        },
-        {
-          "title": "Processed on your device",
-          "body": "Processing that runs on your device uploads no file."
-        },
-        {
-          "title": "Recorded about each job",
-          "body": "Only an anonymous summary (such as its length, format and whether it succeeded) — never a file's content or name."
-        }
-      ]
+      "id": "your-rights",
+      "title": "Your rights and requests",
+      "body": "You can ask what is held about you or ask for it to be deleted at any time through the contact form. Requests from the reply address you used are actioned; you do not need an account because the site does not use accounts for the free tool."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-20"
+    "@type": "Article",
+    "name": "Privacy Policy – Mashup Maker",
+    "headline": "Mashup Maker privacy policy",
+    "url": "https://mashup-maker.online/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker",
+      "url": "https://mashup-maker.online/"
+    }
   }
 }

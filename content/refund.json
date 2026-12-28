@@ -1,25 +1,35 @@
 {
-  "title": "Refund Policy — Mashup Maker",
-  "description": "Refund Policy for Mashup Maker: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Mashup Maker. Practices change only after this page is updated.",
+  "title": "Refund Policy – Mashup Maker",
+  "description": "Mashup Maker's refund policy: how to request a refund for a Pro plan or a Creator Pack, what qualifies, and how long it takes.",
+  "h1": "Refund policy",
+  "heroText": "If a plan is not what you expected, tell us within 14 days of the purchase and we will refund it.",
   "ctas": [],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options (the contact form or [hello@mashup-maker.online](mailto:hello@mashup-maker.online)) for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send the request through the [contact form](/contact/) within 14 days of the purchase. Include the date and the amount of the charge and the email address you paid with. The refund goes back to the same payment method; the payment provider usually shows it within a few working days."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "what-qualifies",
+      "title": "What qualifies",
+      "body": "A Pro subscription purchased within the last 14 days can be refunded, and the plan is cancelled so it does not renew. A Creator Pack can be refunded within 14 days if none of its separation exports have been used. A subscription renewed a second month is refunded for the unused period on request."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling instead of refunding",
+      "body": "A Pro subscription can be cancelled at any time without a refund request; cancelling stops the next charge and keeps access until the paid period ends. Refunds are for purchases that did not deliver what the page promised, not a substitute for cancelling."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-20"
+    "name": "Refund Policy – Mashup Maker",
+    "url": "https://mashup-maker.online/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker",
+      "url": "https://mashup-maker.online/"
+    }
   }
 }

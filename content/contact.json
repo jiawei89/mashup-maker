@@ -1,43 +1,50 @@
 {
   "title": "Contact Mashup Maker",
-  "description": "Write to the owner of Mashup Maker about a result that looks wrong, a missing feature, a billing question, or a privacy request.",
+  "description": "Write to Mashup Maker about a wrong-looking result, a billing question, or deleting your data. The message form on this page reaches the site's owner.",
   "h1": "Contact Mashup Maker",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Open the mixer",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "The message form on this page reaches the site's owner directly. Tell us what you were doing in the tool and what you expected, and you will get a reply.",
+  "ctas": [],
   "sections": [
     {
-      "id": "write-to-us",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Use the message form on this page, or write straight to [hello@mashup-maker.online](mailto:hello@mashup-maker.online). It reaches the owner directly, and every message gets a reply. Write in English or Chinese.",
+      "body": "Three kinds of messages are useful, and each has a different home. Pick the one that fits and your message can be answered without a follow-up.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the two songs you used, the BPM and key the tool reported, and the result you expected. For example: beat matching slid one track but not the other, or the crossfade ends abruptly."
+          "body": "If a mix sounds off tempo, off key, or the export fails, say which two files you used (format and length is enough), what the tool detected, and what you expected to hear."
         },
         {
-          "title": "A feature request or a bug",
-          "body": "Tell us what you tried to do and what happened instead. A short description of the songs and your browser helps us reproduce it."
-        },
-        {
-          "title": "Billing and plans",
-          "body": "Questions about a payment, your plan, or a refund. Include the email address you paid with. Refund terms are on the refund policy page."
+          "title": "A paid plan or billing question",
+          "body": "Questions about the Pro plan, the Creator Pack, an export allowance or a charge go here. If a charge looks wrong, say the date and the amount on it."
         },
         {
           "title": "Privacy and deletion",
-          "body": "Ask us to delete your account or data. Include the email address on the account."
+          "body": "To ask what data is kept or to have it deleted, read the [privacy policy](/privacy/) first, then send the request with the email address you used."
         }
       ]
     },
     {
-      "id": "not-helped",
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "For a result question, the two audio files' names, lengths and formats, plus what you expected, are what makes the problem reproducible. For anything about a payment, include the date and amount. Without these details a reply usually has to ask for them first."
+    },
+    {
+      "id": "what-we-cannot-help-with",
       "title": "What we cannot help with",
-      "body": "We cannot clear copyright for commercial songs, remove DRM from files you do not own, or recover an export your browser deleted. For those you need the rights holder or your own backups."
+      "body": "Mashup Maker is a tool, not a rights service. It cannot clear a song for commercial release, settle a copyright dispute, or advise whether your mix counts as fair use. Mixing music you do not hold the rights to is your own decision; the terms of use say so in plain words."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Contact Mashup Maker",
+    "headline": "Contact Mashup Maker",
+    "url": "https://mashup-maker.online/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker",
+      "url": "https://mashup-maker.online/"
+    }
+  }
 }

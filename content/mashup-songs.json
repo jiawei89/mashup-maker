@@ -1,82 +1,139 @@
 {
-  "title": "Mashup Songs: Pairs That Work & How to Make Your Own",
-  "description": "Which song pairs make good mashup songs? See what tempo and key decide, browse well-known pairings, and check your own pair with the built-in BPM and key tool.",
-  "h1": "Mashup Songs: How Song Pairs Become Mashups",
-  "heroText": "A mashup song is a new track built from two existing ones — the vocal of one song laid over the instrumental of another, on a beat the two share. Which songs can share a beat is the whole question: mashup songs work when a pair's tempo and key fit, and they fail when they don't. This page shows you what makes a pair fit, the pairing styles people love, and how to check any two songs before you blend them. Want the full definition first? [What is a mashup?](/what-is-a-mashup/) has it.",
+  "title": "Mashup Songs: Famous Examples and How They're Made",
+  "description": "The mashup songs that defined the genre, from The Grey Album to Girl Talk, and the three moves every mashup uses: stem separation, key matching and tempo sync.",
+  "h1": "Mashup songs: famous examples and how they're made",
+  "heroText": "A mashup song takes the vocal from one track and the instrumental from another and makes them sound like they were always one song. The famous ones did it with months of manual editing; today the alignment is automatic. Here are the songs that set the bar and the three moves they all share.",
   "ctas": [
     {
-      "label": "Open the song mixer",
-      "href": "/song-mixer/",
+      "label": "Make your own mashup",
+      "href": "/",
       "primary": true
-    },
-    {
-      "label": "Read the full walkthrough",
-      "href": "/how-to-make-a-mashup/"
     }
   ],
   "sections": [
     {
-      "id": "what-makes-a-pair-work",
-      "title": "What makes a song pair work",
-      "body": "Every mashup song stands or falls on the pair behind it, and a pair stands or falls on two numbers: tempo and key. Get those right and even a simple blend sounds deliberate. Get them wrong and no amount of editing will make an out-of-tune, off-beat vocal sit on a groove it was never written for.\n\n**Tempo first.** A song's tempo is measured in BPM — beats per minute. When two songs sit close in tempo, one can be nudged onto the other's beat without the music audibly dragging or racing. When a pair is ten or more BPM apart, forcing them onto one tempo stretches the music and changes how the slower song feels, so pairings that far apart are usually better swapped than rescued.\n\n**Then key.** Harmonic mixing is the craft of pairing keys that sound good together. The safest choice is two songs in the same key — every note in the vocal lands in tune over the instrumental. The next-best is keys that sit next to each other on the circle of fifths, the wheel musicians use to map key relationships. Keys far apart on that wheel fight each other, and the vocal will sound sour no matter how neatly the beats line up.\n\nYou don't have to take any of this on faith. This site carries a licensed sample pair — “Somewhere Sunny” and “Basic Implosion”, two Kevin MacLeod tracks released under CC BY 3.0 — and the fit checker further down this page measures both. Run them through and read what it reports: a tempo and a key for each track, close enough in tempo and compatible enough in key to blend. That readout is exactly what you want to see for any pair you are considering.",
+      "id": "famous-examples",
+      "title": "The famous mashup songs",
+      "body": "Two releases turned the mashup from a DJ-party trick into a genre with its own name.",
       "items": [
         {
-          "title": "Close tempos",
-          "body": "A small BPM gap between two songs aligns cleanly; a big one stretches the music until its feel changes."
+          "title": "The Grey Album (2004)",
+          "body": "Danger Mouse layered Jay-Z's a cappella Black Album over the Beatles' White Album. Entertainment Weekly named it the best album of 2004, and 100,000 copies were downloaded in a single protest day after the label tried to block it. [Wikipedia: The Grey Album](https://en.wikipedia.org/wiki/The_Grey_Album)"
         },
         {
-          "title": "Same key or neighbours",
-          "body": "Same-key pairs always blend in tune; keys adjacent on the circle of fifths are the next-best choice."
-        },
-        {
-          "title": "A vocal and a groove",
-          "body": "One song should carry a strong, steady vocal; the other should hold up as an instrumental you would enjoy on its own."
+          "title": "Girl Talk's albums (2006–2010)",
+          "body": "Gregg Gillis, working as Girl Talk, built dense tracks from dozens of overlapping samples. Night Ripper (2006) and All Day (2010), both released free online, made sample-stacked song mashup records a working genre. [Wikipedia: Girl Talk](https://en.wikipedia.org/wiki/Girl_Talk_(musician))"
         }
       ]
     },
     {
-      "id": "known-pairings",
-      "title": "Well-known mashup styles and pairings",
-      "body": "Some pairings come up again and again, and knowing the shapes helps you pick a direction before you check any numbers.\n\n**The classic vocal swap.** The form the genre is built on: one song's vocal performed over another song's instrumental. It works because each song keeps the role it was built for — a voice on top, a groove underneath — and listeners hear two things they know in a combination they have never heard.\n\n**The genre clash.** A vocal pulled out of one world and dropped into another: a rock vocal over a dance beat, a rap verse over a pop chorus, a soul hook over something electronic. The contrast itself is the appeal — but contrast only lands when tempo and key fit, so the clash should be one of styles, never of tunings.\n\n**The era swap.** An instrumental from one decade under a vocal from another, so a throwback groove carries a voice your ear places somewhere else in time. Nostalgia does half the work; the fit check still has to do the rest.\n\n**The verse-and-chorus trade.** Instead of one full vocal over one full instrumental, the edit takes the verse from one song and hands the chorus to the other, so the mashup alternates between the two. It needs a tighter edit, but it rewards you with a track that builds like a single song.\n\nWhichever shape you choose, the rules from the last section don't change: the numbers decide before the style does."
-    },
-    {
-      "id": "make-your-own",
-      "title": "Make your own mashup song in three moves",
-      "body": "You don't need to study the craft before trying it. The whole job is three moves: pick a pair that fits, blend it on a shared beat, export the result. If you want the detailed version of every step — which track's tempo to keep, how to fix a vocal that lands slightly off the beat, how loud the instrumental should sit — the full walkthrough at [how to make a mashup](/how-to-make-a-mashup/) covers the craft end to end. Here is the short path.",
-      "items": [
+      "id": "how-they-are-made",
+      "title": "How a song mashup is actually made",
+      "body": "Every mashup, famous or bedroom-made, solves the same three problems, in the same order.",
+      "steps": [
         {
-          "title": "Pick a vocal and a groove",
-          "body": "One song with a clear, steady vocal you can imagine over other music; one instrumental that stands on its own."
+          "title": "Get the vocal alone",
+          "body": "The mashup needs one song's voice without its original instrumental. Classic producers used official a cappella releases; where none exists, stem separation lifts the vocal out of the full mix."
         },
         {
-          "title": "Check the fit",
-          "body": "Read the pair's BPM and key — the checker on this page measures them for you — and compare them against the tempo and key rules above."
+          "title": "Match the key",
+          "body": "Two songs in different musical keys clash the moment they sound together. Producers transpose one track so the harmonies agree; the tool does the detection and suggests the shift."
         },
         {
-          "title": "Blend and export",
-          "body": "Load the pair into the mixer, align the beats, balance the vocal against the instrumental, and export the finished file."
+          "title": "Sync the tempo",
+          "body": "One song's beats-per-minute is stretched to meet the other's, and the waveforms are lined up beat against beat. Once the grid locks, the two tracks stop sounding like a collision and start sounding like an arrangement."
         }
       ]
     },
     {
-      "id": "check-fit",
-      "title": "Check a pair before you blend it",
-      "body": "Rules of thumb get you a shortlist; numbers settle it. The fit checker embedded on this page is Mashup Maker's own detection engine, preset for exactly this job: hand it any two songs and it reports, for each track, a tempo in BPM and a musical key — so you can compare the pair against the rules above in seconds. Nothing is uploaded: the analysis runs entirely in your browser.\n\n**A worked example, from input to checked output.** Load the site's sample pair, “Somewhere Sunny” and “Basic Implosion”. The checker returns a tempo line and a key line for each track. Read them side by side: the two tempos sit close enough to align on one beat, and the two keys are compatible — the same key or neighbours on the circle of fifths. That is a pass. The pair will share a beat with the vocal landing in tune, and it is safe to take it to the mixer.\n\n**When the checker is honest about doubt.** Detection reads audio, and some audio is hard to read. When a track's tempo or key is ambiguous, the checker warns you that its measurement is uncertain rather than presenting a confident answer it does not have. Treat the warning as useful information: a clean readout is a pair you can trust, and an uncertain one deserves a listen with your own ears before you commit.\n\n**Fixing a failed check.** If the report shows tempos far apart, or keys a long way from each other on the wheel, the kindest thing you can do is swap one of the two songs rather than force the pair. A forced tempo match changes how a song feels, and far-apart keys turn a vocal sour — both problems are far easier to avoid at the picking stage than to repair after the blend."
+      "id": "what-makes-one-good",
+      "title": "What separates a good mashup from a mess",
+      "body": "Technique is table stakes. The mashups people remember make a claim: two songs that nobody would have put together turn out to belong together. That is a taste decision, not a technical one, which is why the tool handles the technical part and leaves the choice of songs to you."
     },
     {
-      "id": "blend-a-verified-pair",
-      "title": "Blend a verified pair",
-      "body": "A checked pair is ready for the real thing. Take it to the [song mixer](/song-mixer/) — Mashup Maker's main tool — where the tracks are detected, their beats are aligned and the blend plays right in your browser, with a balance control for vocal and instrumental and an MP3 export at the end. Or head straight to the [Mashup Maker homepage](/) and drop in your two songs: nothing to install, no account to make, and every step runs on your own device. Two songs in, one mashup song out — start with a pair that fits, and the rest is listening."
+      "id": "the-legal-side",
+      "title": "One honest note on rights",
+      "body": "Most famous mashups were never cleared with the rights holders, and The Grey Album's history is the proof: EMI tried to stop its distribution even with Jay-Z's approval. Mixing for your own listening is one thing; releasing or monetising a song mashup may need licences from the owners of both tracks. Mixing music you do not hold the rights to is your decision, as the [terms of use](/terms/) state plainly."
+    },
+    {
+      "id": "try-it",
+      "title": "Try it with your own two songs",
+      "body": "You now know the recipe the famous mashups used. Mashup Maker does the detection and alignment for you in the browser, and the step-by-step [how to make a mashup](/how-to-make-a-mashup/) guide walks you through your first one. The [home page](/) has the tool ready."
     }
   ],
   "faq": [
     {
-      "question": "Can I check a pair without making a mashup?",
-      "answer": "Yes. The checker on this page only measures each track's BPM and key, so you can use it to shortlist pairs and blend only the ones that pass."
+      "question": "What was the first famous mashup song?",
+      "answer": "The Grey Album is the one that made the genre famous: Danger Mouse's 2004 combination of Jay-Z's Black Album vocals with the Beatles' White Album instrumentals. The technique is older and grew out of DJ culture, but this is the release most histories start with."
     },
     {
-      "question": "Can I mash up more than two songs?",
-      "answer": "Mashup Maker blends two songs at a time. For a longer mega-mix, build it as a series of checked pairs and arrange the finished blends in your editor of choice."
+      "question": "Why do mashups use a cappella versions?",
+      "answer": "Because the vocal has to be separated from its original instruments before it can sit on a new instrumental. An official a cappella solves that cleanly. When none exists, stem separation does the same job from the normal studio recording."
+    },
+    {
+      "question": "Can I make a mashup without music software skills?",
+      "answer": "Yes, if the tool does the technical moves for you. The hard parts are key matching and tempo sync, and Mashup Maker detects both automatically, then aligns the tracks with one tap. Choosing which two songs to combine stays your creative decision."
+    },
+    {
+      "question": "Can I post my mashup on YouTube or Spotify?",
+      "answer": "Uploading it is technically possible; staying up and monetising it is not guaranteed. Most mashups contain two copyrighted recordings and need licences for public release. Many creators post anyway and accept claims or takedowns; read the site's terms to see where the responsibility sits."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Mashup songs: famous examples and how they're made",
+        "url": "https://mashup-maker.online/mashup-songs/",
+        "mainEntityOfPage": "https://mashup-maker.online/mashup-songs/",
+        "author": {
+          "@type": "Organization",
+          "name": "Mashup Maker"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Mashup Maker",
+          "url": "https://mashup-maker.online/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What was the first famous mashup song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Grey Album is the one that made the genre famous: Danger Mouse's 2004 combination of Jay-Z's Black Album vocals with the Beatles' White Album instrumentals. The technique is older and grew out of DJ culture, but this is the release most histories start with."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do mashups use a cappella versions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the vocal has to be separated from its original instruments before it can sit on a new instrumental. An official a cappella solves that cleanly. When none exists, stem separation does the same job from the normal studio recording."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make a mashup without music software skills?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, if the tool does the technical moves for you. The hard parts are key matching and tempo sync, and Mashup Maker detects both automatically, then aligns the tracks with one tap. Choosing which two songs to combine stays your creative decision."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I post my mashup on YouTube or Spotify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Uploading it is technically possible; staying up and monetising it is not guaranteed. Most mashups contain two copyrighted recordings and need licences for public release. Many creators post anyway and accept claims or takedowns; read the site's terms to see where the responsibility sits."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

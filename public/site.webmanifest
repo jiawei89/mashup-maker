@@ -1,7 +1,7 @@
 {
   "name": "Mashup Maker",
   "short_name": "Mashup Maker",
-  "description": "Make a mashup from two of your own songs right in your browser. Auto BPM and key detection, one-tap tempo sync, free MP3 download. No sign-up, no upload.",
+  "description": "Mix two songs into one mashup in your browser. Automatic tempo and key alignment, instant preview, free MP3 download. No sign-up and no upload.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#eef1ec",

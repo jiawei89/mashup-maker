@@ -1,45 +1,41 @@
 {
   "title": "Terms of Use – Mashup Maker",
-  "description": "The rules for using Mashup Maker: mix two songs in your browser, the rights you need to your music, and what the paid plans include.",
-  "h1": "Terms of Use",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Start mixing",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "description": "The rules for using Mashup Maker: you must hold the rights to the music you mix, the tool is provided as-is, and paid plans are sold under these terms.",
+  "h1": "Mashup Maker terms of use",
+  "heroText": "Using Mashup Maker means agreeing to three things: mix only music you have the rights to, treat the tool as provided without warranty, and accept the plan terms when you buy one.",
+  "ctas": [],
   "sections": [
     {
-      "id": "service",
-      "title": "What the service does",
-      "body": "Mashup Maker is a browser tool that helps you mix two songs into one track: it detects the tempo and key of each file, offers tempo sync, and lets you export the aligned result as an MP3. The free tool runs on your own device."
+      "id": "your-music-and-your-rights",
+      "title": "Your music and your rights",
+      "body": "You keep ownership of everything you upload or mix. You confirm that you hold the rights needed to process the files you give the tool. A mashup you release publicly, sell or monetise may require licences from the owners of the original recordings, and clearing those is your responsibility."
     },
     {
-      "id": "your-rights",
-      "title": "The rights you need",
-      "body": "You may only upload music you have the right to use. A mashup of commercial songs usually needs permission from the rights holders, and we cannot grant or check that for you. You keep responsibility for what you upload and publish."
+      "id": "the-service-as-is",
+      "title": "The service is provided as-is",
+      "body": "Mashup Maker detects tempo and key automatically, but detection on unusual recordings can be wrong. The tool is offered without any warranty of fitness for a particular purpose, and the site is not liable for losses arising from your use of it or its results."
     },
     {
-      "id": "paid-plans",
-      "title": "Paid plans and allowances",
-      "body": "Paid plans add cloud processing that separates a vocal track from its instrumental, sold with a monthly or yearly allowance. The current plans, prices and allowance counts are listed on the [pricing page](/pricing/), which forms part of these terms. Unused allowances follow the plan description there."
+      "id": "plans-and-payments",
+      "title": "Paid plans and payments",
+      "body": "The free tool runs on your device with no sign-in. The paid plans add cloud separation exports and are described with their exact prices and allowances on the [pricing page](/pricing/). Buying a plan means paying the listed price for the listed period. Refunds follow the [refund policy](/refund/)."
     },
     {
-      "id": "refunds",
-      "title": "Refunds and cancellation",
-      "body": "You can cancel a subscription at any time from **Manage subscription** — the link on the [pricing page](/pricing/) or in your account menu (top right) — which opens your payment provider's billing portal, where the cancellation takes effect at the end of the paid period. Our refund promise is stated on the [refund policy](/refund/) page, which forms part of these terms."
-    },
-    {
-      "id": "liability",
-      "title": "Availability and liability",
-      "body": "The service is provided as is. We aim to keep it working, but we do not promise it will be uninterrupted or error-free, and we are not liable for losses arising from your use of it or from your mixes."
-    },
-    {
-      "id": "independence",
-      "title": "Independence",
-      "body": "Mashup Maker is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any music label, streaming platform, or other mashup tool named on this site."
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the site to process recordings you have no right to process, to break any law, or to attack the service itself. The owner can suspend access for abuse of the paid allowance or of the service."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Use – Mashup Maker",
+    "headline": "Mashup Maker terms of use",
+    "url": "https://mashup-maker.online/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker",
+      "url": "https://mashup-maker.online/"
+    }
+  }
 }

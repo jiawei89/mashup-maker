@@ -1,8 +1,8 @@
 {
-  "title": "Pricing – Mashup Maker",
-  "description": "Mashup Maker plans: the full two-song browser mixer is free. Pro adds cloud vocal separation from $2 for your first month; Studio adds batch and priority.",
+  "title": "Mashup Maker Pricing – Free Tool and Pro Plans",
+  "description": "Mashup Maker pricing: the two-song mixer is free in your browser with no sign-up. Pro and Creator Pack plans sell cloud stem separation exports, from $9 a month.",
   "h1": "Mashup Maker pricing",
-  "heroText": "The browser mixer is free for everyone, and the paid plans are for people who want more control over the parts: separating vocals from an instrumental track, exporting higher-quality audio, or running many pairs at once. Pick the plan that matches how often you mix.",
+  "heroText": "The mixer is free: beat-match two songs in your browser, no sign-up, no count. The plans below are for the one thing that needs the site's server: separating a track into vocal and instrumental files.",
   "ctas": [
     {
       "label": "Start mixing free",
@@ -14,132 +14,147 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every price below is in US dollars. Subscriptions renew each month or year until you cancel; the Separation Pack is a one-time purchase.",
+      "body": "Pick the plan that matches how often you separate tracks. The mixer itself is free on every one of them.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. The complete mixer: two songs in, tempo and key detection, one-tap alignment, adjustable per-track volume and MP3 export, all in your browser with no account."
+          "title": "Free – the mixer, at $0",
+          "body": "The full two-song mixer: auto BPM and key detection, beat-matching, volume balance and an MP3 export of your mix. Runs on your own device, no account, no daily count."
         },
         {
-          "title": "Pro",
-          "body": "$2 for your first month, then $9 a month (regular price $9.00). 30 cloud vocal separations a month, WAV export and saved mixes in your account."
+          "title": "Pro – for anyone separating tracks regularly",
+          "body": "$1 for your first month (new customers, one time), then $9 a month. Includes 10 separation exports a month."
         },
         {
-          "title": "Pro yearly",
-          "body": "$7.50 a month, billed $90 yearly – 17% saved against monthly billing. The same 30 separations a month and WAV export as Pro monthly."
+          "title": "Pro yearly – best value",
+          "body": "$7.50 a month, save 17% against monthly. Billed $90 yearly. Includes 10 separation exports a month, same as monthly Pro."
         },
         {
-          "title": "Studio",
-          "body": "$24 a month. 120 cloud vocal separations a month, WAV export, batch processing for up to 6 pairs, priority in the separation queue and saved mixes."
-        },
-        {
-          "title": "Studio yearly",
-          "body": "$20 a month, billed $240 yearly – 17% saved. The same 120 separations, batch and priority as Studio monthly."
-        },
-        {
-          "title": "Separation Pack",
-          "body": "10 cloud vocal separations that never expire. A one-time purchase for occasional use, with no subscription to cancel."
+          "title": "Creator Pack – for one project",
+          "body": "$15 once. Includes 5 separation exports that never expire, so they wait until you need them."
         }
       ]
     },
     {
-      "id": "compare",
-      "title": "What differs between the plans",
-      "body": "One row per difference, so the choice is quick.",
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One table, the rows that actually differ.",
       "table": {
-        "caption": "Plan comparison",
+        "caption": "Free, Pro and Creator Pack side by side",
         "columns": [
           "Free",
           "Pro",
-          "Studio",
-          "Separation Pack"
+          "Creator Pack"
         ],
         "rows": [
           {
             "cells": [
-              "Cloud vocal separations",
-              "–",
-              "30 a month",
-              "120 a month"
+              "Price",
+              "$0",
+              "$9/month, $1 first month"
             ],
-            "status": "working",
-            "observedAt": "2026-12-20"
+            "status": "working"
           },
           {
             "cells": [
-              "WAV export",
-              "–",
-              "Yes",
-              "Yes"
+              "Separation exports",
+              "None",
+              "10 a month"
             ],
-            "status": "working",
-            "observedAt": "2026-12-20"
+            "status": "working"
           },
           {
             "cells": [
-              "Batch processing",
-              "–",
-              "–",
-              "Up to 6 pairs"
+              "Two-song mixer and MP3 export",
+              "Included, on your device",
+              "Included"
             ],
-            "status": "working",
-            "observedAt": "2026-12-20"
+            "status": "working"
           },
           {
             "cells": [
-              "Priority in separation queue",
-              "–",
-              "–",
-              "Yes"
+              "Sign-in",
+              "Not needed",
+              "At purchase"
             ],
-            "status": "working",
-            "observedAt": "2026-12-20"
-          },
-          {
-            "cells": [
-              "Saved mixes in your account",
-              "–",
-              "Yes",
-              "Yes"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-20"
+            "status": "working"
           }
         ]
       }
     },
     {
-      "id": "refunds",
-      "title": "Paying and getting money back",
-      "body": "Checkout runs on Stripe, and every paid plan carries a 14-day money-back guarantee: if the plans did not do what you needed, ask within 14 days of the charge. The details live on the [refund policy](/refund/) page, and our billing team answers anything it does not cover – write to us on the contact page."
+      "id": "trust",
+      "title": "Payment and guarantees",
+      "body": "Payments run through Stripe with verified payment methods. [Refund and cancellation details](/refund/) and the [terms of use](/terms/) apply to every paid plan; questions before you buy go through the [contact form](/contact/)."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers to what buyers ask before checkout. Anything about how the tool itself works lives on the guide page."
     }
   ],
   "faq": [
     {
-      "question": "How does the first-month intro offer work?",
-      "answer": "New Pro customers pay the intro price shown on the Pro plan for their first month, then the regular monthly price from the second month on. It applies once per customer, and you can cancel before the first month ends to avoid the renewal."
+      "question": "What exactly do I pay for?",
+      "answer": "Cloud stem separation: splitting a track into vocal and instrumental files on the site's server. You only pay when you need separated stems."
     },
     {
-      "question": "Can I cancel a subscription?",
-      "answer": "Yes, any time. Open **Manage subscription** — the link in the plans section of this page, or the same link in your account menu — and your payment provider's billing portal handles the cancellation. Cancelling stops future renewals and keeps your plan active, with its separations, until the end of the period you already paid for."
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, anytime. Cancelling stops the next charge and keeps your plan active until the end of the period you have paid for. Details are on the refund policy page."
     },
     {
       "question": "What is the refund policy?",
-      "answer": "Subscriptions and packs carry a 14-day money-back guarantee. If the plans did not do what you needed, ask within 14 days of the charge for a refund. The details are on the refund policy page."
+      "answer": "There is a time-limited money-back guarantee on paid plans, stated on the refund policy page and again at checkout. Write through the contact form with your purchase details and it gets handled."
     },
     {
-      "question": "What happens when I use up my separations?",
-      "answer": "Your other features keep working and the separation count resets at the start of your next billing month. If you need more before then, Studio gives 120 a month, or a Separation Pack adds 10 that never expire."
+      "question": "Do Creator Pack exports expire?",
+      "answer": "No. The Creator Pack is a one-time $15 purchase with 5 separation exports that never expire, unlike Pro's 10 monthly exports, which reset each month."
     },
     {
-      "question": "Which payment methods do you take?",
-      "answer": "Card payments through Stripe, including Apple Pay, Google Pay and Link where your device offers them. We never see your card details."
+      "question": "Do unused monthly exports carry over?",
+      "answer": "No. Pro includes 10 separation exports a month, resetting at the start of each billing month. If you need exports spread across months, the Creator Pack never expires."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Mashup Maker pricing",
-    "description": "Plans and prices for Mashup Maker."
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Mashup Maker Pricing",
+        "url": "https://mashup-maker.online/pricing/"
+      },
+      {
+        "@type": "Product",
+        "name": "Mashup Maker Pro",
+        "description": "10 cloud separation exports a month.",
+        "offers": {
+          "@type": "Offer",
+          "price": "9.00",
+          "priceCurrency": "USD",
+          "url": "https://mashup-maker.online/pricing/"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Mashup Maker Pro yearly",
+        "description": "10 cloud separation exports a month, billed yearly.",
+        "offers": {
+          "@type": "Offer",
+          "price": "90.00",
+          "priceCurrency": "USD",
+          "url": "https://mashup-maker.online/pricing/"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Mashup Maker Creator Pack",
+        "description": "5 cloud separation exports, one-time purchase, never expire.",
+        "offers": {
+          "@type": "Offer",
+          "price": "15.00",
+          "priceCurrency": "USD",
+          "url": "https://mashup-maker.online/pricing/"
+        }
+      }
+    ]
   }
 }
