@@ -309,7 +309,7 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
     <section
       className="ss-tool"
       data-tool
-      data-capability="mashup-maker"
+      data-capability="mashup-tool"
       data-operation="align-and-play"
       data-state={state}
       aria-busy={phase === "working" || exportPct !== null ? true : undefined}
