@@ -350,9 +350,10 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
 .ss-hero h1 { font-size: clamp(24px, 3vw, 34px); }
 .ss-hero-intro { grid-column: feature; justify-self: center; inline-size: min(100%, 62ch); text-align: center; }
 .ss-hero-intro p { color: var(--text-muted); margin: 0; }
-/* Prose sections share one centred reading column; wide sections (plans,
-   tables, the contact split) stay on the full feature line. */
-.ss-reading { inline-size: min(100%, 72ch); margin-inline: auto; }
+/* Prose sections sit on the shared content edge with header, footer and the
+   wide sections (plans, tables, the contact split); each text child keeps the
+   72ch reading measure, so lines stay 45-90 characters. */
+.ss-reading { inline-size: 100%; }
 .ss-section h2 { font-size: 22px; margin: 0 0 12px; }
 .ss-section p { max-width: 72ch; margin: 0 0 14px; }
 .ss-section .ss-lede { color: var(--text-muted); }
