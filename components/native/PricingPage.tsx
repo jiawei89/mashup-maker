@@ -9,7 +9,7 @@ import { renderCopy } from "./copy";
 import type { NativeRouteProps } from "./registry";
 
 // Pricing: one scannable page — the free mixer leads, Pro is the recommended
-// pick, the Separation Pack sits below as its own one-time card. Each paid
+// pick, the Creator Pack sits below as its own one-time card. Each paid
 // column lists its billing sizes as rows (data-shipsite-plan-option); the
 // column's one buy button follows the selected row's checkout link
 // (/api/pay/checkout?plan=<tier id>). After hydration /api/pay/status gates
@@ -104,13 +104,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const lede = (content as { heroText?: string }).heroText ?? "";
   const cta = (content as { ctas?: { label: string; href: string }[] }).ctas?.[0];
 
-  const byTitle = new Map((plans?.items ?? []).map((i) => [i.title ?? "", i]));
-  const free = byTitle.get("Free");
-  const pro = byTitle.get("Pro");
-  const proYear = byTitle.get("Pro yearly");
-  const studio = byTitle.get("Studio");
-  const studioYear = byTitle.get("Studio yearly");
-  const pack = byTitle.get("Separation Pack");
+  // content/pricing.json item titles are "Free – the mixer, at $0",
+  // "Pro – for anyone separating tracks regularly", "Pro yearly – best value"
+  // and "Creator Pack – for one project": match them by prefix.
+  const items = plans?.items ?? [];
+  const free = items.find((i) => (i.title ?? "").startsWith("Free"));
+  const pro = items.find((i) => (i.title ?? "").startsWith("Pro "));
+  const proYear = items.find((i) => (i.title ?? "").startsWith("Pro yearly"));
+  const pack = items.find((i) => (i.title ?? "").startsWith("Creator Pack"));
   const yearly = billing === "yearly";
   const table = (compare as { table?: LooseTable } | undefined)?.table;
 
@@ -156,9 +157,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   data-product="pro"
                   onClick={() => setBilling("monthly")}
                 >
-                  <span className="ss-option-size">30 separations a month</span>
-                  <span className="ss-option-price">$2 first month, then $9 a month</span>
-                  <span className="ss-option-unit">$0.30 a separation</span>
+                  <span className="ss-option-size">10 separations a month</span>
+                  <span className="ss-option-price">$1 first month, then $9 a month</span>
+                  <span className="ss-option-unit">$0.90 a separation</span>
                 </button>
                 <button
                   type="button"
@@ -169,9 +170,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   data-product="pro-annual"
                   onClick={() => setBilling("yearly")}
                 >
-                  <span className="ss-option-size">30 separations a month</span>
+                  <span className="ss-option-size">10 separations a month</span>
                   <span className="ss-option-price">$7.50 a month · billed $90 yearly</span>
-                  <span className="ss-option-unit">$0.25 a separation · 17% saved</span>
+                  <span className="ss-option-unit">Save 17% — monthly would be $108</span>
                 </button>
               </div>
               <p>{renderCopy((yearly ? proYear : pro)?.body ?? "")}</p>
@@ -182,55 +183,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 data-shipsite-cta="true"
                 data-shipsite-moment="pricing"
                 data-product={yearly ? "pro-annual" : "pro"}
+                data-shipsite-offer={yearly ? "pro-annual" : "pro-intro"}
                 aria-disabled={salesReady === false ? true : undefined}
                 data-sales-off={salesReady === false ? true : undefined}
               >
-                {yearly ? "Start Pro — $90 a year" : "Start Pro — $2 first month"}
+                {yearly ? "Start Pro yearly — $90 a year" : "Start Pro — $1 first month"}
               </a>
-            </article>
-            <article className="ss-plan">
-              <h3>{studio?.title}</h3>
-              <div className="ss-plan-options" role="radiogroup" aria-label={t.billingLabel}>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={!yearly}
-                  className={`ss-plan-option${yearly ? "" : " is-selected"}`}
-                  data-shipsite-plan-option
-                  data-product="studio"
-                  onClick={() => setBilling("monthly")}
-                >
-                  <span className="ss-option-size">120 separations a month</span>
-                  <span className="ss-option-price">$24 a month</span>
-                  <span className="ss-option-unit">$0.20 a separation</span>
-                </button>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={yearly}
-                  className={`ss-plan-option${yearly ? " is-selected" : ""}`}
-                  data-shipsite-plan-option
-                  data-product="studio-annual"
-                  onClick={() => setBilling("yearly")}
-                >
-                  <span className="ss-option-size">120 separations a month</span>
-                  <span className="ss-option-price">$20 a month · billed $240 yearly</span>
-                  <span className="ss-option-unit">$0.20 a separation · 17% saved</span>
-                </button>
-              </div>
-              <p>{renderCopy((yearly ? studioYear : studio)?.body ?? "")}</p>
-              <a
-                className="ss-plan-cta"
-                href={yearly ? "/api/pay/checkout?plan=studio-annual" : "/api/pay/checkout?plan=studio"}
-                data-shipsite-checkout="true"
-                data-shipsite-cta="true"
-                data-shipsite-moment="pricing"
-                data-product={yearly ? "studio-annual" : "studio"}
-                aria-disabled={salesReady === false ? true : undefined}
-                data-sales-off={salesReady === false ? true : undefined}
-              >
-                {yearly ? "Start Studio — $240 a year" : "Start Studio — $24 a month"}
-              </a>
+              <p className="ss-plan-terms">
+                {yearly
+                  ? "$90 billed yearly · cancel anytime · 14-day money-back"
+                  : "$9/month after the first month, first month $1 · cancel anytime · 14-day money-back"}
+              </p>
             </article>
           </div>
           {pack ? (
@@ -242,26 +205,28 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   role="radio"
                   aria-checked="true"
                   data-shipsite-plan-option
-                  data-product="separation-pack"
+                  data-product="creator-pack"
+                data-shipsite-offer="creator-pack"
                 >
-                  <span className="ss-option-size">10 separations, never expire</span>
-                  <span className="ss-option-price">$8 one-time purchase</span>
-                  <span className="ss-option-unit">$0.80 a separation</span>
+                  <span className="ss-option-size">5 separations, never expire</span>
+                  <span className="ss-option-price">$15 one-time purchase</span>
+                  <span className="ss-option-unit">$3.00 a separation</span>
                 </div>
               </div>
               <p>{renderCopy(pack.body ?? "")}</p>
               <a
                 className="ss-plan-cta"
-                href="/api/pay/checkout?plan=separation-pack"
+                href="/api/pay/checkout?plan=creator-pack"
                 data-shipsite-checkout="true"
                 data-shipsite-cta="true"
                 data-shipsite-moment="pricing"
-                data-product="separation-pack"
+                data-product="creator-pack"
                 aria-disabled={salesReady === false ? true : undefined}
                 data-sales-off={salesReady === false ? true : undefined}
               >
-                Buy the Separation Pack — $8
+                Buy the Creator Pack — $15
               </a>
+              <p className="ss-plan-terms">One-time purchase · 14-day money-back</p>
             </article>
           ) : null}
           <p className="ss-lede ss-manage">

@@ -193,6 +193,26 @@ input[type="range"]:focus-visible { outline: 3px solid var(--secondary); outline
 .ss-vol label { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
 .ss-vol output { font-weight: 700; font-size: 0.85rem; min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
 .ss-hint { font-size: 0.85rem; color: var(--text-muted); }
+
+/* The signed-in plan badge and Pro's stem-separation surface. */
+.ss-planbadge {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: right;
+}
+.ss-sep { margin-top: 16px; display: grid; gap: 10px; justify-items: start; }
+.ss-sep-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.ss-sep-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ss-sepbtn { min-height: 44px; }
+.ss-sepbtn:disabled,
+.ss-sepbtn:disabled:hover {
+  opacity: 0.45;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
 .ss-error {
   border: 2px solid #A84314; background: #FBEFE8; color: #7A2E0C;
   border-radius: var(--radius-control); padding: 10px 14px; font-size: 0.95rem;

@@ -52,6 +52,77 @@ const entryOffer = (t: UiStrings): PaywallOffer => ({
 const MAX_FREE_BYTES = 50 * 1024 * 1024;
 const fmtMB = (bytes: number): string => `${Math.round(bytes / (1024 * 1024))} MB`;
 
+// What GET /api/pay/plan answers for a signed-in visitor.
+type PlanInfo = { plan: string; separations_remaining: number; separations_limit: number };
+
+// The one-time add-on the pricing contract sells beside Pro's monthly credits.
+const packOffer = (t: UiStrings): PaywallOffer => ({
+  id: "creator-pack",
+  tierId: "creator-pack",
+  button: t.packButton,
+  terms: t.packTerms,
+  href: "/api/pay/checkout?plan=creator-pack",
+});
+
+// The visitor's own last input files, kept on this device (IndexedDB), so a
+// checkout round trip or an accidental reload brings both songs back. Nothing
+// is uploaded; the store expires after 6 hours.
+type SavedLanes = { a?: File; b?: File; at: number };
+const LANES_DB = "mashup-maker";
+const LANES_STORE = "lanes";
+const LANES_KEY = "picked";
+const LANES_TTL_MS = 6 * 60 * 60 * 1000;
+
+function lanesDb(): Promise<IDBDatabase | null> {
+  return new Promise((resolve) => {
+    try {
+      const open = indexedDB.open(LANES_DB, 1);
+      open.onupgradeneeded = () => {
+        if (!open.result.objectStoreNames.contains(LANES_STORE)) open.result.createObjectStore(LANES_STORE);
+      };
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function lanesSave(files: { a?: File; b?: File }): Promise<void> {
+  const db = await lanesDb();
+  if (!db) return;
+  await new Promise<void>((resolve) => {
+    try {
+      const tx = db.transaction(LANES_STORE, "readwrite");
+      tx.objectStore(LANES_STORE).put({ a: files.a, b: files.b, at: Date.now() }, LANES_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+      tx.onabort = () => resolve();
+    } catch {
+      resolve();
+    }
+  });
+  db.close();
+}
+
+async function lanesLoad(): Promise<SavedLanes | null> {
+  const db = await lanesDb();
+  if (!db) return null;
+  const saved = await new Promise<SavedLanes | null>((resolve) => {
+    try {
+      const req = db.transaction(LANES_STORE, "readonly").objectStore(LANES_STORE).get(LANES_KEY);
+      req.onsuccess = () => resolve((req.result as SavedLanes | undefined) ?? null);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+  db.close();
+  if (!saved || (!saved.a && !saved.b)) return null;
+  if (Date.now() - (saved.at ?? 0) > LANES_TTL_MS) return null;
+  return saved;
+}
+
 export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const [a, setA] = useState<Lane | null>(null);
   const [b, setB] = useState<Lane | null>(null);
@@ -69,6 +140,10 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const [quality, setQuality] = useState(192);
   const [exportPct, setExportPct] = useState<number | null>(null);
   const [exportDone, setExportDone] = useState<string | null>(null);
+  const [planInfo, setPlanInfo] = useState<PlanInfo | null>(null);
+  const [sepSlot, setSepSlot] = useState<Slot | null>(null);
+  const [sepStems, setSepStems] = useState<{ name: string; vocals: string; backing: string; remaining?: number } | null>(null);
+  const [sepError, setSepError] = useState<"not_connected" | "credits" | "plan" | "generic" | null>(null);
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(0);
   const [dur, setDur] = useState(0);
@@ -82,6 +157,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const rearm = useRef<Phase>("idle");
 
   const ready = Boolean(a?.analysis && b?.analysis);
+  const paidPlan = planInfo && planInfo.plan !== "free" ? planInfo : null;
   const shown = phase === "ready" || phase === "playing";
   const state = shown && playing ? "playing" : phase;
 
@@ -314,6 +390,84 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
     }
   };
 
+  // The signed-in visitor's plan and remaining credits: the badge and the stem
+  // controls both read it. Anonymous visitors keep the free tool exactly as it
+  // was — no fetch succeeds, no paid surface appears.
+  useEffect(() => {
+    let dead = false;
+    fetch("/api/pay/plan")
+      .then((r) => (r.ok ? (r.json() as Promise<PlanInfo>) : null))
+      .then((plan) => {
+        if (!dead && plan && typeof plan.plan === "string") setPlanInfo(plan);
+      })
+      .catch(() => {});
+    return () => {
+      dead = true;
+    };
+  }, []);
+
+  // Bring the visitor's own files back after a reload or a checkout round
+  // trip; keep the store current whenever a lane changes.
+  const restoredRef = useRef(false);
+  useEffect(() => {
+    if (restoredRef.current) return;
+    restoredRef.current = true;
+    void lanesLoad().then((saved) => {
+      if (saved?.a) void analyze("a", saved.a);
+      if (saved?.b) void analyze("b", saved.b);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    const firstFile = a?.file;
+    const secondFile = b?.file;
+    if (firstFile || secondFile) void lanesSave({ a: firstFile, b: secondFile });
+  }, [a?.file, b?.file]);
+
+  // Pro's paid channel: one song in, its stems back as lossless WAVs. A failed
+  // call keeps everything on screen and spends no credit — the server counts
+  // only completed separations.
+  const runSeparation = async (slot: Slot) => {
+    if (sepSlot) return;
+    const file = (slot === "a" ? a : b)?.file;
+    if (!file) return;
+    setSepSlot(slot);
+    setSepStems(null);
+    setSepError(null);
+    try {
+      const form = new FormData();
+      form.append("audio", file);
+      const res = await fetch("/api/separate", { method: "POST", body: form });
+      const data = (await res.json().catch(() => null)) as
+        | { vocals_url?: string; accompaniment_url?: string; remaining?: number; error?: string }
+        | null;
+      if (data && typeof data.remaining === "number" && planInfo) {
+        setPlanInfo({ ...planInfo, separations_remaining: data.remaining });
+      }
+      if (!res.ok) {
+        setSepError(
+          data?.error === "replicate_not_connected"
+            ? "not_connected"
+            : res.status === 402
+              ? "plan"
+              : res.status === 429
+                ? "credits"
+                : "generic",
+        );
+        return;
+      }
+      if (!data?.vocals_url || !data?.accompaniment_url) {
+        setSepError("generic");
+        return;
+      }
+      setSepStems({ name: file.name, vocals: data.vocals_url, backing: data.accompaniment_url, remaining: data.remaining });
+    } catch {
+      setSepError("generic");
+    } finally {
+      setSepSlot(null);
+    }
+  };
+
   const stage = !done.read ? "read" : !done.detect ? "detect" : !done.align ? "align" : "render";
   const stageText = stage === "read" ? t.stageRead : stage === "detect" ? t.stageDetect : stage === "align" ? t.stageAlign : t.stageRender;
 
@@ -337,9 +491,16 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
       data-capability="mashup-maker"
       data-operation="align-and-play"
       data-state={state}
-      aria-busy={phase === "working" || exportPct !== null ? true : undefined}
+      aria-busy={phase === "working" || exportPct !== null || sepSlot !== null ? true : undefined}
       {...(reason && error ? { "data-task-reason": reason } : {})}
     >
+      {paidPlan ? (
+        <p className="ss-planbadge" data-shipsite-plan>
+          {paidPlan.plan === "creator-pack"
+            ? formatMessage(t.planBadgePack, { n: paidPlan.separations_remaining })
+            : formatMessage(t.planBadgePro, { n: paidPlan.separations_remaining })}
+        </p>
+      ) : null}
       <div className="ss-lanes">
         <LaneColumn
           slot="a"
@@ -577,6 +738,64 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             </button>
             {exportDone ? <span className="ss-exportdone">{exportDone}</span> : null}
           </div>
+          {paidPlan ? (
+            <div className="ss-sep">
+              <p className="ss-sep-title">{t.sepTitle}</p>
+              <div className="ss-sep-actions">
+                {(["a", "b"] as Slot[]).map((slot) => (
+                  <button
+                    key={slot}
+                    type="button"
+                    className="ss-secondary ss-sepbtn"
+                    onClick={() => void runSeparation(slot)}
+                    aria-busy={sepSlot === slot || undefined}
+                    disabled={sepSlot !== null || paidPlan.separations_remaining <= 0}
+                  >
+                    {slot === "a" ? t.sepFirst : t.sepSecond}
+                  </button>
+                ))}
+              </div>
+              {sepSlot ? (
+                <p className="ss-hint" role="status">
+                  {formatMessage(t.sepWorking, { name: (sepSlot === "a" ? a : b)?.file.name ?? "" })}
+                </p>
+              ) : null}
+              {sepStems ? (
+                <p className="ss-hint">
+                  {formatMessage(t.sepDone, { name: sepStems.name })}{" "}
+                  <a href={sepStems.vocals} target="_blank" rel="noreferrer">
+                    {t.sepVocals}
+                  </a>{" · "}
+                  <a href={sepStems.backing} target="_blank" rel="noreferrer">
+                    {t.sepBacking}
+                  </a>
+                  {typeof sepStems.remaining === "number" ? ` — ${formatMessage(t.sepCreditsLeft, { n: sepStems.remaining })}` : ""}
+                </p>
+              ) : null}
+              {sepError ? (
+                <p className="ss-error" role="alert">
+                  {sepError === "not_connected"
+                    ? t.sepNotConnected
+                    : sepError === "credits"
+                      ? t.sepCreditsOut
+                      : sepError === "plan"
+                        ? t.sepNeedPlan
+                        : t.sepFailed}
+                </p>
+              ) : null}
+              {paidPlan && (paidPlan.separations_remaining <= 0 || sepError === "credits") ? (
+                <LimitCard
+                  offer={packOffer(t)}
+                  title={formatMessage(t.creditsOutTitle, { n: paidPlan.separations_limit })}
+                  limit={{ free: 0, paid: paidPlan.separations_limit, unit: "credit" }}
+                  freeLabel={t.limitFree}
+                  paidLabel={t.limitPaid}
+                  workaround={t.creditsOutReset}
+                  lang="en"
+                />
+              ) : null}
+            </div>
+          ) : null}
           <details className="ss-moreoptions">
             <summary>{t.moreOptions}</summary>
             <div className="ss-moreoptions-body">
@@ -592,13 +811,15 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             </div>
           </details>
           <div className="ss-afterresult">
-            <OfferCard
-              moment="result"
-              offer={entryOffer(t)}
-              title={t.upgradeTitle}
-              bullets={[t.offer1, t.offer2, t.offer3]}
-              workaround={t.offerFree}
-            />
+            {!paidPlan ? (
+              <OfferCard
+                moment="result"
+                offer={entryOffer(t)}
+                title={t.upgradeTitle}
+                bullets={[t.offer1, t.offer2, t.offer3]}
+                workaround={t.offerFree}
+              />
+            ) : null}
             <SampleAudioDemo t={t} />
           </div>
         </div>

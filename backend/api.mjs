@@ -21,17 +21,15 @@ const SESSION_DAYS = 30;
 
 // Plan allowances from the pricing contract (separations per calendar month;
 // separation-pack is a one-time bucket that never expires).
-const PLAN_LIMITS = { free: 0, pro: 30, studio: 120 };
-const PACK_TIER = "separation-pack";
-const PACK_ALLOWANCE = 10;
+const PLAN_LIMITS = { free: 0, pro: 10 };
+const PACK_TIER = "creator-pack";
+const PACK_ALLOWANCE = 5;
 
 // Canonical checkout tier ids, as the pricing contract names them.
 const CHECKOUT_TIERS = {
   "pro": { tier: "pro", period: "monthly", priceVar: "STRIPE_PRICE_PRO", mode: "subscription" },
   "pro-annual": { tier: "pro", period: "annual", priceVar: "STRIPE_PRICE_PRO_ANNUAL", mode: "subscription" },
-  "studio": { tier: "studio", period: "monthly", priceVar: "STRIPE_PRICE_STUDIO", mode: "subscription" },
-  "studio-annual": { tier: "studio", period: "annual", priceVar: "STRIPE_PRICE_STUDIO_ANNUAL", mode: "subscription" },
-  [PACK_TIER]: { tier: PACK_TIER, period: "one-time", priceVar: "STRIPE_PRICE_PACK", mode: "payment" },
+  [PACK_TIER]: { tier: PACK_TIER, period: "one-time", priceVar: "STRIPE_PRICE_CREATOR_PACK", mode: "payment" },
 };
 
 // Accept the contract's sample spelling (`pro_monthly`) and `-yearly` too.
@@ -311,7 +309,7 @@ async function separate(request, env, ctx) {
   try { form = await request.formData(); } catch { return json({ error: "bad_request" }, 400); }
   const file = form.get("audio");
   if (!(file instanceof File)) return json({ error: "bad_request", detail: "audio file required" }, 400);
-  if (file.size > 50 * 1024 * 1024) return json({ error: "file_too_large" }, 413);
+  if (file.size > 200 * 1024 * 1024) return json({ error: "file_too_large" }, 413);
   const kind = plan === PACK_TIER ? "pack" : plan;
 
   const result = await replicateSeparate(env, file, ctx);
@@ -321,6 +319,9 @@ async function separate(request, env, ctx) {
   }
   await run(env, "INSERT INTO shipsite_separations (id, user_sub, kind, created_at) VALUES (?, ?, ?, ?)",
     randomUUID(), user.sub, kind, new Date().toISOString());
+  // The funnel's first-use event: this paid account's first completed separation.
+  const mine = await first(env, "SELECT COUNT(*) AS n FROM shipsite_separations WHERE user_sub = ?", user.sub).catch(() => null);
+  if ((mine?.n ?? 0) === 1) ctx?.waitUntil?.(recordEvent(env, ctx, "first_paid_use", "/api/separate", { kind, plan }));
   const left = plan === PACK_TIER ? await packRemaining(env, user.sub) : Math.max(0, limit - (await monthlyUsed(env, user.sub)));
   return json({ ...result, remaining: left });
 }
@@ -352,7 +353,7 @@ async function stripeApi(key, path, body) {
 // GET /api/pay/status: what the storefront gates on — keys bound, the mode the
 // checkout key charges in, whether selling is open, this project's id and the
 // price ids checkout charges with.
-const PAYMENT_PRICE_VARS = ["STRIPE_PRICE_PRO", "STRIPE_PRICE_PRO_ANNUAL", "STRIPE_PRICE_STUDIO", "STRIPE_PRICE_STUDIO_ANNUAL", "STRIPE_PRICE_PACK"];
+const PAYMENT_PRICE_VARS = ["STRIPE_PRICE_PRO", "STRIPE_PRICE_PRO_ANNUAL", "STRIPE_PRICE_CREATOR_PACK"];
 
 function payStatus(env) {
   const key = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : (env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY);
@@ -360,6 +361,58 @@ function payStatus(env) {
   const keysBound = Boolean(key && products.length === PAYMENT_PRICE_VARS.length);
   const mode = key && (key.startsWith("sk_live_") || key.startsWith("rk_live_")) ? "live" : "test";
   return json({ keysBound, mode, ready: keysBound && env.SALES_ENABLED === "1", project: projectIdOf(env), products });
+}
+
+// GET /api/pay/plans (and /api/pay/plan): every tier as the pricing contract
+// (monetization/1.3) states it — the machine answer the storefront gates on.
+function payPlans(env) {
+  const proLimits = { separations_per_month: 10, wav_export: true, max_upload_mb: 200, credit_roll_over_up_to: 10 };
+  const proEntitlements = [
+    "10 cloud separations a month, carried over once",
+    "Lossless WAV exports, not just MP3",
+    "Files up to 200 MB — four times the free limit",
+    "Priority in the separation queue",
+  ];
+  return json({
+    project: projectIdOf(env),
+    entry_offer: { id: "pro-intro", tier: "pro", price_usd: 1, label: "$1 for your first month (new customers, one time)" },
+    plans: [
+      {
+        id: "free", name: "Free", price_usd: 0, billing_period: "none", checkout: false,
+        limits: { max_upload_mb: 50, separations_per_month: 0 },
+        entitlements: ["Unlimited browser blends and MP3 exports", "Files up to 50 MB"],
+      },
+      {
+        id: "pro", name: "Pro", price_usd: 9, billing_period: "month", checkout: true, most_popular: true,
+        intro_offer: { price_usd: 1, label: "$1 for your first month (new customers, one time)" },
+        limits: proLimits, entitlements: proEntitlements,
+      },
+      {
+        id: "pro-annual", name: "Pro yearly", price_usd: 90, billing_period: "year", checkout: true,
+        monthly_equivalent_usd: 7.5, savings_percent: 17,
+        limits: proLimits,
+        entitlements: ["Everything in Pro, billed yearly", ...proEntitlements.slice(1)],
+      },
+      {
+        id: "creator-pack", name: "Creator Pack", price_usd: 15, billing_period: "one-time", checkout: true,
+        limits: { separations: 5, never_expire: true, wav_export: true, max_upload_mb: 200 },
+        entitlements: ["5 separation exports that never expire", "Lossless WAV exports", "Files up to 200 MB"],
+      },
+    ],
+  });
+}
+
+// Today's charge, the renewal and the way out, on the hosted checkout page
+// itself (contract mon-impl-2; pricing copy says it is "stated again at
+// checkout"). Stripe caps custom_text at 200 characters.
+function checkoutNoticeOf(plan) {
+  if (plan.period === "monthly") {
+    return "$1 today for your first month (new customers), then $9/month. Cancel anytime. 14-day money-back: see /refund/.";
+  }
+  if (plan.period === "annual") {
+    return "$90 today, then $90 each year (equivalent to $7.50/month). Cancel anytime. 14-day money-back: see /refund/.";
+  }
+  return "$15 today, one time — 5 separation credits, never expire. 14-day money-back: see /refund/.";
 }
 
 async function payCheckout(request, env, ctx, api = stripeApi) {
@@ -381,7 +434,7 @@ async function payCheckout(request, env, ctx, api = stripeApi) {
 
   const orderId = randomUUID();
   const origin = new URL(request.url).origin;
-  // The page's first-month intro ($2 first month): the monthly Pro checkout
+  // The page's first-month intro ($1 first month): the monthly Pro checkout
   // applies the contract's first-time coupon, and only for a customer with no
   // completed order — a returning buyer pays the page's renewal price ($9).
   const paidBefore = user?.sub
@@ -398,6 +451,11 @@ async function payCheckout(request, env, ctx, api = stripeApi) {
     // "No valid payment method types" without an explicit list; card is the
     // activated method on this account (verified against a live session).
     "allowed_payment_method_types[]": "card",
+    // The contract's checkout-page facts (mon-impl-2): what is charged today,
+    // next and how to undo it, in Stripe's own submit-button text. (The
+    // business name itself comes from the account settings — there is no
+    // per-session business_profile parameter.)
+    "custom_text[submit][message]": checkoutNoticeOf(plan),
     client_reference_id: user?.sub ?? orderId,
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
@@ -468,6 +526,13 @@ async function grantCompleted(env, ctx, session, paymentKey) {
   if (sub) await run(env, "UPDATE shipsite_users SET plan = ? WHERE sub = ?", tier, sub).catch(() => {});
   ctx?.waitUntil?.(recordEvent(env, ctx, "purchase", "/api/pay/webhook", {
     provider: "stripe", kind: "purchase", tier, period, amount_usd: amountUsd ?? 0, order_id: digest(providerOrderId),
+    test: String(session.id ?? "").startsWith("cs_test_") ? "1" : "0",
+  }));
+  // The funnel's confirmation event: fires once per granted checkout (the
+  // already-completed dedupe above keeps webhook + return retries from
+  // double-counting it).
+  ctx?.waitUntil?.(recordEvent(env, ctx, "checkout_completed", "/api/pay/webhook", {
+    provider: "stripe", tier, period, order_id: digest(providerOrderId),
     test: String(session.id ?? "").startsWith("cs_test_") ? "1" : "0",
   }));
   return { granted: true, sub, tier };
@@ -598,6 +663,9 @@ async function fulfillStripeEvent(event, env, ctx) {
     } else if (type === "checkout.session.expired") {
       await run(env, "UPDATE shipsite_orders SET status = 'expired', updated_at = ? WHERE provider_order_id = ? AND status = 'pending'",
         new Date().toISOString(), event.data?.object?.id ?? "");
+      ctx?.waitUntil?.(recordEvent(env, ctx, "checkout_expired", "/api/pay/webhook", {
+        provider: "stripe", order_id: digest(event.data?.object?.id ?? ""),
+      }));
     }
     // Everything unrelated is acknowledged without side effects.
   } catch (error) {
@@ -697,7 +765,7 @@ export async function handleApi(request, env, ctx) {
         signedIn: true,
         user: { email: user.email ?? null, name: user.name ?? null, picture: user.picture ?? null },
         plan: user.plan ?? "free",
-        subscription: user.plan === "pro" || user.plan === "studio",
+        subscription: user.plan === "pro",
       });
     }
     // Logout revokes the session row and clears every session cookie (the
@@ -723,6 +791,7 @@ export async function handleApi(request, env, ctx) {
       return separate(request, env, ctx);
     }
     if (path === "/api/pay/status" && method === "GET") return payStatus(env);
+    if ((path === "/api/pay/plans" || path === "/api/pay/plan") && method === "GET") return payPlans(env);
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env, ctx);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env, ctx);
     if (path === "/api/pay/webhook") {

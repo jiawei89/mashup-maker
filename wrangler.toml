@@ -31,12 +31,10 @@ PAYMENT_PROVIDER = "stripe"
 # them with the test-mode ids).
 STRIPE_PRICE_PRO = "price_1UpVLM8UgHCD4qofE0auSYay"
 STRIPE_PRICE_PRO_ANNUAL = "price_1UpVLM8UgHCD4qof32kXwb64"
-STRIPE_PRICE_STUDIO = "price_1UpVLN8UgHCD4qofxF5FKTsW"
-STRIPE_PRICE_STUDIO_ANNUAL = "price_1UpVLN8UgHCD4qofAvKjGwPI"
-STRIPE_PRICE_PACK = "price_1UpVLN8UgHCD4qofcuWHWxYt"
-# Pro's first-month intro: a one-time $7-off coupon the Worker applies to the
-# checkout session for a first-time Pro monthly customer.
-PAYMENT_INTRO_COUPON = "pro-first-month"
+STRIPE_PRICE_CREATOR_PACK = "price_1Urlid8UgHCD4qofVnzDyjev"
+# Pro's first-month intro: a one-time $8-off coupon ($9 -> $1 first month) the
+# Worker applies to the checkout session for a first-time Pro monthly customer.
+PAYMENT_INTRO_COUPON = "pro-first-month-800"
 
 [env.preview]
 name = "shipsite-site-prj-e19f92d1-0e3-mashup-maker-preview"
@@ -64,10 +62,8 @@ PAYMENT_PROVIDER = "stripe"
 # Stripe price ids, test mode: the preview takes test payments.
 STRIPE_PRICE_PRO = "price_1UpVLK9pX6NJBtQlYy2GVcJi"
 STRIPE_PRICE_PRO_ANNUAL = "price_1UpVLK9pX6NJBtQlNARQw1Mh"
-STRIPE_PRICE_STUDIO = "price_1UpVLL9pX6NJBtQleDMyqDnG"
-STRIPE_PRICE_STUDIO_ANNUAL = "price_1UpVLL9pX6NJBtQlRBgKgjaF"
-STRIPE_PRICE_PACK = "price_1UpVLL9pX6NJBtQlposKtzFV"
-PAYMENT_INTRO_COUPON = "pro-first-month"
+STRIPE_PRICE_CREATOR_PACK = "price_1Urlid9pX6NJBtQlEkKR8M5C"
+PAYMENT_INTRO_COUPON = "pro-first-month-800"
 
 [[env.preview.d1_databases]]
 binding = "DB"

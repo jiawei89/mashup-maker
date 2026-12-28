@@ -112,6 +112,27 @@ const primary = {
   limitFree: "Free",
   limitPaid: "Pro",
 
+  // the signed-in plan badge and Pro's stem separation (the pricing contract's
+  // paid channel: 10 cloud separations a month; the Creator Pack's 5 one-time)
+  planBadgePro: "Pro · {n} credits left this month",
+  planBadgePack: "Creator Pack · {n} credits left",
+  sepTitle: "Separate stems — vocals and backing as WAV (1 credit per song)",
+  sepFirst: "Separate the first song",
+  sepSecond: "Separate the second song",
+  sepWorking: "Separating “{name}” in the cloud — this can take a few minutes…",
+  sepDone: "Stems from “{name}” are ready:",
+  sepVocals: "Vocals (WAV)",
+  sepBacking: "Backing (WAV)",
+  sepCreditsLeft: "{n} credits left.",
+  sepNotConnected: "Stem separation is not connected yet. Your mixes and MP3 exports keep working — try again soon.",
+  sepFailed: "The separation did not finish. Your songs and mix are untouched — try again.",
+  sepNeedPlan: "Stems run on a Pro plan. Your files and mix are untouched.",
+  sepCreditsOut: "Your credits ran out — nothing was charged.",
+  creditsOutTitle: "You have used all {n} credits this month",
+  creditsOutReset: "Credits reset on the 1st of the month. The Creator Pack adds 5 more that never expire.",
+  packButton: "Add the Creator Pack — $15",
+  packTerms: "One-time purchase. 5 separations that never expire.",
+
   // contact form
   formEmail: "Your email",
   formMessage: "Your message",
