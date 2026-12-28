@@ -1,35 +1,25 @@
 {
-  "title": "Cookies Policy – Mashup Maker",
-  "description": "Mashup Maker sets only the cookies the site needs to run. No advertising cookies, no cross-site trackers. What is set, and why.",
-  "h1": "Cookies policy",
-  "heroText": "This site sets only essential cookies. There are no advertising cookies and no third-party trackers to switch off.",
+  "title": "Cookie Policy — Mashup Maker",
+  "description": "Cookie Policy for Mashup Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Mashup Maker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What is set and why",
-      "body": "A short-lived cookie keeps the site working between page loads. It carries no personal profile and is not used for advertising."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "no-tracking",
-      "title": "No advertising or tracking cookies",
-      "body": "No ad network, social platform or data broker places cookies here. Visitor analytics, where used, are aggregated and are not tied to a profile of you. Deleting cookies in your browser does not break the free tool, because the mix itself runs without cookies entirely."
-    },
-    {
-      "id": "changing-this",
-      "title": "If this changes",
-      "body": "If the site ever needs a cookie for a new feature, this page will list it here first, with what it does and how long it lasts."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies Policy – Mashup Maker",
-    "url": "https://mashup-maker.online/cookies/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Mashup Maker",
-      "url": "https://mashup-maker.online/"
-    }
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-28"
   }
 }

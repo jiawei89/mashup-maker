@@ -163,7 +163,7 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
               <div id="tool">
                 {/* In-page jump target for "do it now" links. */}
                 <div id="do-it-now" aria-hidden="true" />
-                <MashupTool strings={t} pricingHref="/pricing/" />
+                <MashupTool strings={t} />
               </div>
             ) : null}
             {s.id === "mashup-questions" && genreFaq.length ? <FaqList items={genreFaq} renderCopyFn={renderCopy} /> : null}
@@ -175,7 +175,7 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
         <section className="ss-section ss-reading ss-closing">
           <p className="ss-lede">No software to install: choose your two songs and hear them click.</p>
           <a className="ss-primary ss-closing-cta" href={cta?.href ?? "/"}>
-            ⇄ {cta?.label ?? "Start mixing free"}
+            {cta?.label ?? "Start mixing free"}
           </a>
         </section>
       </main>

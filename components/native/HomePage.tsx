@@ -54,7 +54,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const h1 = (content as { h1?: string }).h1 ?? content.title;
   const lede = (content as { heroText?: string }).heroText ?? "";
   const lastUpdated = (content as { lastUpdated?: string }).lastUpdated ?? "";
-  const last = sections.length - 1;
 
   return (
     <>
@@ -67,7 +66,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <h1>{h1}</h1>
           </div>
           <div className="ss-hero-tool" id="tool">
-            <MashupTool strings={t} pricingHref="/pricing/" />
+            <MashupTool strings={t} />
           </div>
           {lede ? (
             <div className="ss-hero-intro">
@@ -148,7 +147,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <section className="ss-section ss-reading ss-closing">
           <p className="ss-lede">{t.closingLine}</p>
           <a className="ss-primary ss-closing-cta" href="#tool">
-            ⇄ {t.closingCta}
+            {t.closingCta}
           </a>
           {lastUpdated ? (
             <p className="ss-small">Last updated: {lastUpdated}</p>

@@ -109,7 +109,7 @@ export default function MashupSongsPage({ content, config }: NativeRouteProps) {
         <section className="ss-section ss-reading ss-closing">
           <p className="ss-lede">Nothing to install: check the pair, then hear it click.</p>
           <a className="ss-primary ss-closing-cta" href={primary?.href ?? "/"}>
-            ⇄ {primary?.label ?? "Open the song mixer"}
+            {primary?.label ?? "Open the song mixer"}
           </a>
         </section>
       </main>

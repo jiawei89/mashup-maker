@@ -19,6 +19,7 @@ import {
 } from "../../lib/mashup/engine";
 import { encodeMp3 } from "../../lib/mashup/mp3";
 import SampleAudioDemo from "./SampleAudioDemo";
+import { OfferCard, LimitCard, type PaywallOffer } from "../Paywall";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 type Slot = "a" | "b";
@@ -39,12 +40,25 @@ const W = 640;
 const H = 150;
 const MID = H / 2;
 
-export default function MashupTool({ strings: t, pricingHref }: { strings: UiStrings; pricingHref: string }) {
+// The pricing contract's entry offer: Pro, $1 for the first month.
+const entryOffer = (t: UiStrings): PaywallOffer => ({
+  id: "pro-intro",
+  tierId: "pro",
+  button: t.offerButton,
+  terms: t.offerTerms,
+  href: "/api/pay/checkout?plan=pro",
+});
+
+const MAX_FREE_BYTES = 50 * 1024 * 1024;
+const fmtMB = (bytes: number): string => `${Math.round(bytes / (1024 * 1024))} MB`;
+
+export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const [a, setA] = useState<Lane | null>(null);
   const [b, setB] = useState<Lane | null>(null);
   const [over, setOver] = useState<Slot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reason, setReason] = useState<string | null>(null);
+  const [errSlot, setErrSlot] = useState<Slot | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState<Record<Step, boolean>>({ read: false, detect: false, align: false, render: false });
@@ -102,6 +116,14 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
       if (!typeOk) {
         setError(t.errUnsupported);
         setReason("unsupported_file");
+        setErrSlot(slot);
+        setLane(slot, null);
+        return;
+      }
+      if (file.size > MAX_FREE_BYTES) {
+        setError(formatMessage(t.errTooLarge, { size: fmtMB(file.size) }));
+        setReason("file_too_large");
+        setErrSlot(slot);
         setLane(slot, null);
         return;
       }
@@ -114,11 +136,13 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
         work.current[slot] = buffer;
         setLane(slot, { file, objectUrl: url, analysis });
         discardResult();
+        setErrSlot(null);
       } catch {
         URL.revokeObjectURL(url);
         setLane(slot, null);
         setError(t.errDecode);
         setReason("decode_failed");
+        setErrSlot(slot);
       }
     },
     [discardResult, setLane, t.errDecode, t.errUnsupported],
@@ -147,6 +171,7 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
     } catch {
       setError(t.errGeneric);
       setReason("example_load_failed");
+      setErrSlot(null);
     } finally {
       setExBusy(false);
     }
@@ -325,6 +350,9 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
           inputRef={inputA}
           onPick={(f) => void analyze("a", f)}
           onDragOver={(v) => setOver(v ? "a" : null)}
+          errorSlot={errSlot}
+          errorText={error}
+          errorReason={reason}
         />
         {a || b ? (
           <button type="button" className="ss-swap" onClick={swapLanes} aria-label={t.swap} title={t.swap}>
@@ -340,6 +368,9 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
           inputRef={inputB}
           onPick={(f) => void analyze("b", f)}
           onDragOver={(v) => setOver(v ? "b" : null)}
+          errorSlot={errSlot}
+          errorText={error}
+          errorReason={reason}
         />
       </div>
 
@@ -403,10 +434,12 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
       ) : null}
 
       <p className="ss-hint">{t.privacyLine}</p>
-      {error ? (
-        <p className="ss-error" role="alert">
-          {error}
-        </p>
+      {error && errSlot === null ? (
+        <div className="ss-errwrap">
+          <p className="ss-error" role="alert">
+            {error}
+          </p>
+        </div>
       ) : null}
 
       <audio
@@ -558,19 +591,16 @@ export default function MashupTool({ strings: t, pricingHref }: { strings: UiStr
               </label>
             </div>
           </details>
-          <aside className="ss-upgrade">
-            <p className="ss-upgrade-title">{t.upgradeTitle}</p>
-            <p className="ss-upgrade-body">{t.upgradeBody}</p>
+          <div className="ss-afterresult">
+            <OfferCard
+              moment="result"
+              offer={entryOffer(t)}
+              title={t.upgradeTitle}
+              bullets={[t.offer1, t.offer2, t.offer3]}
+              workaround={t.offerFree}
+            />
             <SampleAudioDemo t={t} />
-            <ul>
-              <li>{t.planSep}</li>
-              <li>{t.planWav}</li>
-              <li>{t.planSaved}</li>
-            </ul>
-            <a className="ss-upgrade-link" href={pricingHref}>
-              {t.upgradeLink}
-            </a>
-          </aside>
+          </div>
         </div>
       ) : null}
     </section>
@@ -586,6 +616,9 @@ function LaneColumn({
   inputRef,
   onPick,
   onDragOver,
+  errorSlot,
+  errorText,
+  errorReason,
 }: {
   slot: Slot;
   lane: Lane | null;
@@ -595,6 +628,9 @@ function LaneColumn({
   inputRef: RefObject<HTMLInputElement | null>;
   onPick: (file: File | undefined) => void;
   onDragOver: (over: boolean) => void;
+  errorSlot: Slot | null;
+  errorText: string | null;
+  errorReason: string | null;
 }) {
   const analysis = lane?.analysis;
   return (
@@ -622,6 +658,7 @@ function LaneColumn({
           className="ss-file"
           type="file"
           accept={AUDIO_ACCEPT}
+          data-tool-input={slot === "a" ? "g1" : "g2"}
           aria-labelledby={`lane-label-${slot}`}
           onChange={(e) => {
             onPick(e.target.files?.[0]);
@@ -638,6 +675,24 @@ function LaneColumn({
           {formatMessage(t.chipBpm, { bpm: Math.round(analysis.bpm) })} · {analysis.key.tonic}{" "}
           {analysis.key.mode === "major" ? t.keyMajor : t.keyMinor} · {fmtTime(analysis.durationSec)}
         </p>
+      ) : null}
+      {errorSlot === slot && errorText ? (
+        <div className="ss-errwrap">
+          <p className="ss-error" role="alert">
+            {errorText}
+          </p>
+          {errorReason === "file_too_large" ? (
+            <LimitCard
+              offer={entryOffer(t)}
+              title={t.limitTitle}
+              limit={{ free: 50, paid: 200, unit: "megabyte" }}
+              freeLabel={t.limitFree}
+              paidLabel={t.limitPaid}
+              workaround={t.limitWorkaround}
+              lang="en"
+            />
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

@@ -88,7 +88,7 @@ export default function SongMixerPage({ content, config }: NativeRouteProps) {
               <div id="tool">
                 {/* In-page jump target, the same anchor the guide uses. */}
                 <div id="do-it-now" aria-hidden="true" />
-                <MashupTool strings={t} pricingHref="/pricing/" />
+                <MashupTool strings={t} />
               </div>
             ) : null}
           </section>
@@ -103,7 +103,7 @@ export default function SongMixerPage({ content, config }: NativeRouteProps) {
         <section className="ss-section ss-reading ss-closing">
           {cta ? (
             <a className="ss-primary ss-closing-cta" href={cta.href ?? "/"}>
-              ⇄ {cta.label}
+              {cta.label}
             </a>
           ) : null}
         </section>

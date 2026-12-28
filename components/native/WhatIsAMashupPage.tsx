@@ -92,7 +92,7 @@ export default function WhatIsAMashupPage({ content, config }: NativeRouteProps)
         <section className="ss-section ss-reading ss-closing">
           <p className="ss-lede">No software to install: choose your two songs and hear them click.</p>
           <a className="ss-primary ss-closing-cta" href={primary?.href ?? "/"}>
-            ⇄ {primary?.label ?? "Make a mashup now"}
+            {primary?.label ?? "Make a mashup now"}
           </a>
         </section>
       </main>

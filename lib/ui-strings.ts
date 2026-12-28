@@ -29,7 +29,7 @@ const primary = {
   qualityHigh: "High (320 kbps)",
 
   // the mixer: two lanes
-  laneFirst: "First song — sings",
+  laneFirst: "First song — sings the melody",
   laneSecond: "Second song — plays the backing",
   chooseFile: "Choose file",
   noFileFirst: "No file chosen",
@@ -83,10 +83,8 @@ const primary = {
   errEmpty: "That file has no audio in it.",
   errGeneric: "Something went wrong while mixing. Your files never left the browser — try again.",
 
-  // the upgrade teaser (checkout opens with the paid launch; this links to the plans)
+  // the after-result offer card (the pricing contract's entry offer)
   upgradeTitle: "Want just the first song's vocal over the second's backing?",
-  upgradeBody: "Cloud vocal separation arrives with the paid plans — Pro from $2 for your first month.",
-  upgradeLink: "See the plans",
 
   // the upgrade card's "hear the difference" sample (a synthetic example)
   sampleTitle: "Hear the difference",
@@ -98,9 +96,21 @@ const primary = {
   sampleFailed: "This browser could not make the example.",
 
   // Pro's entitlements, the pricing contract's words
-  planSep: "30 cloud vocal separations a month",
-  planWav: "WAV 44.1kHz export",
-  planSaved: "Saved mixes",
+  // the result-moment offer: the pricing contract's entry offer (Pro intro, $1 first month)
+  offerButton: "Get Pro — $1 first month",
+  offerTerms: "Then $9/month. New customers only. Cancel anytime.",
+  offer1: "Put one song's vocal over the other's backing — 10 cloud separations a month",
+  offer2: "Lossless WAV exports, not just MP3",
+  offer3: "Files up to 200 MB — four times the free limit",
+  offerFree: "The mixer stays free — blend and export MP3s as often as you like.",
+  asideCta: "Start mixing now",
+
+  // the free file-size limit (50 MB) and the offer that meets it
+  errTooLarge: "That file is {size} — past the free 50 MB limit.",
+  limitTitle: "Free blends stop at 50 MB files",
+  limitWorkaround: "Trim the file under 50 MB and blend it free.",
+  limitFree: "Free",
+  limitPaid: "Pro",
 
   // contact form
   formEmail: "Your email",
