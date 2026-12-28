@@ -16,7 +16,7 @@
   --accent-hover: #0A544A;
   --accent-active: #083F38;
   --on-accent: #FFFFFF;
-  --secondary: #A87614;
+  --secondary: #9A6C12;
   --secondary-hover: #8F620F;
   --edge: #8FA39B;
   --line: #C7D2CB;
@@ -272,6 +272,7 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
   display: none; background: var(--surface); border: 2px solid var(--accent); color: var(--accent);
   border-radius: var(--radius-control); min-height: 44px; padding: 0 14px;
   font: inherit; font-weight: 700; cursor: pointer;
+  white-space: nowrap; flex: none;
 }
 .ss-menu:hover { background: var(--accent-hover); color: #fff; }
 .ss-menu[aria-expanded="true"] { background: var(--accent); color: #fff; }
