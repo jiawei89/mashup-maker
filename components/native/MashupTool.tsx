@@ -619,8 +619,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
         </div>
       ) : null}
 
-      {phase === "idle" || phase === "ready" || phase === "playing" ? (
-        phase === "idle" || phase === "hint" ? (
+      {phase === "idle" || phase === "hint" ? (
           <>
             <div className="ss-action capability-actions">
               <button
@@ -640,7 +639,6 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
               </div>
             ) : null}
           </>
-        ) : null
       ) : null}
 
       <p className="ss-hint">{t.privacyLine}</p>
