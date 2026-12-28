@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { Cards } from "../Layout";
+import { SectionSteps, SectionTable, type SectionStep, type SectionTableShape } from "./SectionBlocks";
 import MashupTool from "./MashupTool";
 import { renderCopy } from "./copy";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -14,13 +15,13 @@ import type { NativeRouteProps } from "./registry";
 // loaded straight into the embedded tool at "Try the example pair".
 
 type LooseItem = { title?: string; body?: string };
-type LooseTable = { headers: string[]; rows: string[][] };
 type LooseSection = {
   id: string;
   title: string;
   body?: string;
   items?: LooseItem[];
-  table?: LooseTable;
+  table?: SectionTableShape;
+  steps?: SectionStep[];
 };
 type FaqItem = { question: string; answer: string };
 type Cta = { label?: string; href?: string };
@@ -55,9 +56,9 @@ export function LockFigure({ ariaLabel, caption }: { ariaLabel: string; caption:
         {[0, 4, 8, 12, 16, 20].map((i) => (
           <line key={i} x1={25 + i * 28} x2={25 + i * 28} y1={34} y2={178} stroke="#C9D6CE" strokeWidth={2} />
         ))}
-        <text x={20} y={24} fontSize={13} fontWeight={700} fill="#0E6B5C">VOCAL</text>
+        <text x={20} y={24} fontSize={14} fontWeight={700} fill="#0E6B5C">VOCAL</text>
         <Lane y={70} heights={VOCAL} color="#0E6B5C" />
-        <text x={20} y={200} fontSize={13} fontWeight={700} fill="#A87614">GROOVE</text>
+        <text x={20} y={200} fontSize={14} fontWeight={700} fill="#A87614">GROOVE</text>
         <Lane y={160} heights={GROOVE} color="#A87614" />
       </svg>
       <figcaption>{caption}</figcaption>
@@ -119,6 +120,7 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
             {paragraphs(s.body).map((p, i) => (
               <p key={i}>{renderCopy(p)}</p>
             ))}
+            {s.steps ? <SectionSteps steps={s.steps} /> : null}
             {s.id === "what-a-mashup-is" ? (
               <LockFigure
                 ariaLabel="Diagram of a mashup: a teal vocal waveform laid over an ochre groove waveform on one shared beat grid"
@@ -131,24 +133,7 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
                 caption="When the tempos match, every beat of the vocal lands on a beat of the groove — the grid runs through both tracks."
               />
             ) : null}
-            {s.table ? (
-              <div className="ss-scroll">
-                <table className="ss-table">
-                  <thead>
-                    <tr>{s.table.headers.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
-                  </thead>
-                  <tbody>
-                    {s.table.rows.map((row, ri) => (
-                      <tr key={ri}>
-                        {row.map((cell, ci) =>
-                          ci === 0 ? <th key={ci} scope="row">{renderCopy(cell)}</th> : <td key={ci}>{renderCopy(cell)}</td>,
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
+            {s.table ? <SectionTable table={s.table} /> : null}
             {s.items?.length ? (
               <Cards>
                 {s.items.map((item, j) => (

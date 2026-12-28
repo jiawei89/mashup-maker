@@ -1,6 +1,8 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { renderCopy } from "./copy";
 import { LockFigure } from "./HowToMakeAMashupPage";
+import { Cards } from "../Layout";
+import { SectionSteps, SectionTable, type SectionStep, type SectionTableShape } from "./SectionBlocks";
 import type { NativeRouteProps } from "./registry";
 
 // What is a mashup: the P2 definition page for "what is a mashup". A reading
@@ -9,8 +11,17 @@ import type { NativeRouteProps } from "./registry";
 // kit's .ss-faqlist. Every word comes verbatim from the frozen copy in
 // content/what-is-a-mashup.json; this file only decides how it is laid out.
 
+type LooseItem = { title?: string; body?: string };
 type FaqItem = { question: string; answer: string };
 type Cta = { label?: string; href?: string; primary?: boolean };
+type LooseSection = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: LooseItem[];
+  table?: SectionTableShape;
+  steps?: SectionStep[];
+};
 
 /** Frozen copy separates its paragraphs with blank lines. */
 function paragraphs(body: string | undefined): string[] {
@@ -38,7 +49,7 @@ export default function WhatIsAMashupPage({ content, config }: NativeRouteProps)
     h1?: string;
     heroText?: string;
     ctas?: Cta[];
-    sections?: { id: string; title: string; body?: string }[];
+    sections?: LooseSection[];
     faq?: FaqItem[];
   };
   const sections = c.sections ?? [];
@@ -73,6 +84,18 @@ export default function WhatIsAMashupPage({ content, config }: NativeRouteProps)
             {paragraphs(s.body).map((p, i) => (
               <p key={i}>{renderCopy(p)}</p>
             ))}
+            {s.items?.length ? (
+              <Cards>
+                {s.items.map((item, j) => (
+                  <article className="ss-card-item" key={j}>
+                    <h3>{item.title}</h3>
+                    <p>{renderCopy(item.body ?? "")}</p>
+                  </article>
+                ))}
+              </Cards>
+            ) : null}
+            {s.table ? <SectionTable table={s.table} /> : null}
+            {s.steps ? <SectionSteps steps={s.steps} /> : null}
             {s.id === "mashup-music-definition" ? (
               <LockFigure
                 ariaLabel="Diagram of a mashup: a teal vocal waveform laid over an ochre groove waveform on one shared beat grid"

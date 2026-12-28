@@ -68,10 +68,7 @@ h1, h2, h3, h4 {
 .ss-header-nav a[aria-current="page"] { color: var(--accent); }
 .ss-header-row a:hover { color: var(--accent); }
 .ss-header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-.ss-menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 2px solid var(--accent); border-radius: var(--radius-control); background: var(--surface); color: var(--accent); cursor: pointer; font-weight: 700; font-family: inherit; font-size: 15px; }
-.ss-menu-btn:hover { background: var(--accent-hover); color: #fff; }
-@media (max-width: 640px) { .ss-header-row .ss-menu-btn { display: inline-flex; } }
-.ss-footer { background: var(--background); border-top: 1px solid var(--line); }
+.ss-footer { background: var(--surface-alt); }
 .ss-footer-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ss-group); padding: 28px 0 8px; }
 .ss-footer-groups h3 { font-family: "Hanken Grotesk", "Segoe UI", sans-serif; font-size: 0.95rem; color: var(--text-muted); margin: 0 0 10px; }
 .ss-footer-groups ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -107,7 +104,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--secondary); out
 .ss-drop {
   position: relative;
   border: 2px solid #6B8078; border-radius: var(--radius-control);
-  background: var(--surface); padding: 22px 18px;
+  background: transparent; padding: 22px 18px;
   display: flex; flex-direction: column; align-items: center; gap: 10px;
   text-align: center; min-height: 150px; justify-content: center; cursor: pointer;
 }
@@ -333,6 +330,19 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
   .ss-menu { display: inline-flex; }
   .ss-footer-groups { grid-template-columns: 1fr; gap: 18px; }
 }
+/* 320px: every header label keeps its words intact — compact sizes, and the
+   row wraps as whole boxes (never inside a word) if the last pixels run out. */
+@media (max-width: 400px) {
+  .ss-header-row { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .ss-brand { gap: 6px; font-size: 14px; padding: 5px 0; white-space: nowrap; }
+  .ss-brand svg, .ss-brand img { width: 20px; height: 20px; }
+  .ss-header-actions { gap: 6px; }
+  .ss-menu { font-size: 14px; padding: 0 10px; white-space: nowrap; }
+  .ss-header-actions [data-shipsite-account] a,
+  .ss-header-actions [data-shipsite-account] button {
+    font-size: 14px !important; padding: 6px 10px !important; min-height: 40px !important;
+  }
+}
 
 /* ---------- page sections below the first screen ---------- */
 /* The kit owns the geometry: every main child sits on the feature line
@@ -359,8 +369,6 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
 .ss-points li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 4px; border-radius: 2px; background: var(--secondary); }
 .ss-closing-cta { display: inline-block; margin-top: 10px; text-decoration: none; line-height: 48px; }
 .ss-faqlist { display: flex; flex-direction: column; gap: 10px; max-width: 72ch; }
-.ss-faqlist details { border-bottom: 1px solid var(--line); }
-.ss-faqlist-plain details { border-bottom: 0; }
 .ss-faqlist summary { cursor: pointer; font-weight: 700; padding: 14px 0; min-height: 44px; display: flex; align-items: center; }
 .ss-faqlist details[open] summary { color: var(--accent); }
 .ss-faqlist details p { margin: 0; padding: 0 0 14px; }

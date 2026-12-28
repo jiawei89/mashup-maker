@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { Cards } from "../Layout";
 import FitChecker from "./FitChecker";
+import { SectionSteps, type SectionStep } from "./SectionBlocks";
 import { renderCopy } from "./copy";
 import type { NativeRouteProps } from "./registry";
 
@@ -14,7 +15,7 @@ import type { NativeRouteProps } from "./registry";
 // this file only decides how it is laid out.
 
 type LooseItem = { title?: string; body?: string };
-type LooseSection = { id: string; title: string; body?: string; items?: LooseItem[] };
+type LooseSection = { id: string; title: string; body?: string; items?: LooseItem[]; steps?: SectionStep[] };
 type FaqItem = { question: string; answer: string };
 type Cta = { label?: string; href?: string; primary?: boolean };
 
@@ -79,6 +80,7 @@ export default function MashupSongsPage({ content, config }: NativeRouteProps) {
             {paragraphs(s.body).map((p, i) => (
               <p key={i}>{renderCopy(p)}</p>
             ))}
+            {s.steps ? <SectionSteps steps={s.steps} /> : null}
             {s.items?.length ? (
               <Cards>
                 {s.items.map((item, j) => (

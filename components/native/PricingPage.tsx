@@ -96,8 +96,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 
   const sections = ((content as { sections?: LooseSection[] }).sections ?? []) as LooseSection[];
   const plans = sections.find((s) => s.id === "plans");
-  const compare = sections.find((s) => s.id === "compare");
-  const refunds = sections.find((s) => s.id === "refunds");
+  const compare = sections.find((s) => s.id === "comparison");
+  const trust = sections.find((s) => s.id === "trust");
+  const faqSection = sections.find((s) => s.id === "faq");
   const faq = (content as { faq?: FaqItem[] }).faq ?? [];
   const h1 = (content as { h1?: string }).h1 ?? content.title;
   const lede = (content as { heroText?: string }).heroText ?? "";
@@ -274,7 +275,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         </section>
 
         {compare ? (
-          <section className="ss-section" id="compare">
+          <section className="ss-section" id="comparison">
             <h2>{compare.title}</h2>
             {compare.body ? <p className="ss-lede">{renderCopy(compare.body)}</p> : null}
             {table ? (
@@ -296,11 +297,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <tbody>
                     {table.rows.map((row, i) => (
                       <tr key={i}>
-                        <th scope="row">{row.cells[0]}</th>
-                        <td>{row.cells[1]}</td>
-                        <td>{row.cells[2]}</td>
-                        <td>{row.cells[3]}</td>
-                        <td>{i === 0 ? "10 total" : "–"}</td>
+                        {row.cells.map((cell, ci) =>
+                          ci === 0 ? (
+                            <th key={ci} scope="row">{renderCopy(cell)}</th>
+                          ) : (
+                            <td key={ci}>{renderCopy(cell)}</td>
+                          ),
+                        )}
                       </tr>
                     ))}
                   </tbody>
@@ -310,16 +313,16 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
 
-        {refunds ? (
-          <section className="ss-section ss-reading" id="refunds">
-            <h2>{refunds.title}</h2>
-            {refunds.body ? <BodyText body={refunds.body} /> : null}
+        {trust ? (
+          <section className="ss-section ss-reading" id="trust">
+            <h2>{trust.title}</h2>
+            {trust.body ? <BodyText body={trust.body} /> : null}
           </section>
         ) : null}
 
         {faq.length ? (
-          <section className="ss-section ss-reading">
-            <h2>{t.faqHeading}</h2>
+          <section className="ss-section ss-reading" id="faq">
+            <h2>{faqSection?.title ?? t.faqHeading}</h2>
             <div className="ss-faqlist ss-faqlist-plain">
               {faq.map((f) => (
                 <details key={f.question}>
