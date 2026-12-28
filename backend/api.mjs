@@ -9,6 +9,7 @@
 // lane never leaves the browser, the separation lane keeps files only for the
 // 7-day retention window on the provider's own storage.
 import { randomUUID, randomBytes, createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { recordTrialTask } from "./trial-task.mjs";
 
 const SESSION_COOKIE = "shm_session";
 // The platform sign-in module (lib/shipsite-auth.mjs) writes its own session
@@ -163,6 +164,76 @@ async function monthlyUsed(env, sub) {
   return row?.n ?? 0;
 }
 
+// ---------- trial_task settlement (server-only measurement) ----------
+// One shipsite_events row per logical job, written only from verified server
+// facts via backend/trial-task.mjs (the public events route rejects the name
+// from browsers). Only the cloud separation lane reaches this server, so only
+// that lane settles; the four-step device job makes no server call and leaves
+// no server evidence, so it is never claimed as a trial task here. Records
+// nothing outside production on the fixed project, and drops requests that
+// carry a platform probe header (QA/owner). Server-side there is no consent
+// mechanism to honor: the site runs aggregate measurement (requiresConsent
+// false, no cookies, no personal data in the clear).
+const TRIAL_PROJECT_ID = "prj_e19f92d1-0e3";
+
+const trialProbeOf = (request) =>
+  /^(1|true)$/i.test(request?.headers?.get("x-shipsite-probe") ?? "") ||
+  /^(1|true)$/i.test(request?.headers?.get("x-shipsite-qa-visit") ?? "");
+
+// One-way digest of the account and the server-known job identity: stable
+// across retries so one logical job settles into one row, never personal data
+// in the clear.
+const trialJobId = (sub, ...parts) =>
+  "j:" + createHash("sha256").update([sub, ...parts].join("\u0000")).digest("hex").slice(0, 32);
+
+// The 30-day allowance window (the policy counts calendar months).
+const trialPeriodStart = () => {
+  const from = new Date();
+  from.setUTCDate(1);
+  from.setUTCHours(0, 0, 0, 0);
+  return from.toISOString();
+};
+
+async function settleTrialTask(env, request, task) {
+  // Fixed project, production only; the preview and any probe never record.
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || projectIdOf(env) !== TRIAL_PROJECT_ID) return false;
+  return recordTrialTask(env.DB, {
+    projectId: projectIdOf(env),
+    jobId: task.jobId,
+    completedAt: new Date().toISOString(),
+    outcome: task.outcome,
+    access: task.access,
+    allowance: PLAN_LIMITS.free, // the policy's free limit per 30 days
+    hit: Boolean(task.hit), // once per account reaching the free limit, per window
+    costMicros: null, // the provider returns no per-prediction cost — null, never an estimate
+    coveredFrom: null, // continuous complete accounting starts with this policy, not retroactively
+    production: true,
+    realVisitor: true,
+    analyticsAllowed: true,
+    probe: trialProbeOf(request),
+    test: false,
+    sample: false,
+  }).catch(() => false);
+}
+
+// The deterministic event id (the same digest recordTrialTask writes under),
+// so a job that first settled as an error carries the eventual usable outcome
+// when a retry succeeds — an update of that job's one row, never a second row.
+async function promoteTrialOutcome(env, projectId, jobId) {
+  try {
+    const bytes = new TextEncoder().encode(JSON.stringify(["trial_task", projectId, jobId]));
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    const id = "evs_" + Array.from(digest.slice(0, 8), (n) => n.toString(16).padStart(2, "0")).join("");
+    const row = await first(env, "SELECT props FROM shipsite_events WHERE id = ?", id);
+    if (!row) return;
+    const props = JSON.parse(row.props ?? "{}");
+    if (props.outcome === "error") {
+      props.outcome = "ok";
+      await run(env, "UPDATE shipsite_events SET props = ? WHERE id = ?", JSON.stringify(props), id);
+    }
+  } catch { /* measurement is best-effort; the result delivery never depends on it */ }
+}
+
 // ---------- auth ----------
 
 const googleReady = (env) => Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
@@ -304,8 +375,28 @@ async function separate(request, env, ctx) {
   const plan = user.plan ?? "free";
   const limit = separationsLimitFor(user, plan === PACK_TIER ? await packRemaining(env, user.sub) : 0);
   const remaining = plan === PACK_TIER ? limit : Math.max(0, limit - (await monthlyUsed(env, user.sub)));
-  if (limit === 0) return json({ error: "upgrade_required", detail: "no separation allowance on the free tier" }, 402);
-  if (remaining <= 0) return json({ error: "allowance_exhausted" }, 429);
+  if (limit === 0) {
+    // Server-fact settlement: the account reached its free limit at first
+    // use. The period-scoped job id keeps it to one hit row per account per
+    // 30-day window (retries replay onto the same row), hit=1 only for the
+    // free limit itself.
+    ctx?.waitUntil?.(settleTrialTask(env, request, {
+      jobId: trialJobId(user.sub, "gate", trialPeriodStart(), "free-limit"),
+      access: plan === "free" ? "free" : "paid",
+      outcome: "error",
+      hit: plan === "free",
+    }));
+    return json({ error: "upgrade_required", detail: "no separation allowance on the free tier" }, 402);
+  }
+  if (remaining <= 0) {
+    ctx?.waitUntil?.(settleTrialTask(env, request, {
+      jobId: trialJobId(user.sub, "gate", trialPeriodStart(), "allowance-exhausted"),
+      access: "paid",
+      outcome: "error",
+      hit: false,
+    }));
+    return json({ error: "allowance_exhausted" }, 429);
+  }
 
   let form;
   try { form = await request.formData(); } catch { return json({ error: "bad_request" }, 400); }
@@ -313,15 +404,35 @@ async function separate(request, env, ctx) {
   if (!(file instanceof File)) return json({ error: "bad_request", detail: "audio file required" }, 400);
   if (file.size > 50 * 1024 * 1024) return json({ error: "file_too_large" }, 413);
   const kind = plan === PACK_TIER ? "pack" : plan;
+  // One logical job across retries: the account plus the file's server-known
+  // identity, its own content digest. Name and size alone would collide and
+  // client metadata (a File's lastModified) never survives a multipart
+  // upload, so the content hash is the only stable per-file identity the
+  // server sees — a retried upload settles onto the same row.
+  const content = new Uint8Array(await file.arrayBuffer());
+  const upload = new File([content], file.name, { type: file.type });
+  const jobId = trialJobId(user.sub, createHash("sha256").update(content).digest("hex").slice(0, 32));
+  const trialAccess = plan === "free" && kind !== "pack" ? "free" : "paid";
 
-  const result = await replicateSeparate(env, file, ctx);
+  const result = await replicateSeparate(env, upload, ctx);
   if (result.error) {
-    // A failed call never consumes allowance; only a completed separation is counted.
+    // A failed call never consumes allowance; only a completed separation is
+    // counted. The entitlement was reserved, so the attempt still settles —
+    // as an error, with cost left null.
+    ctx?.waitUntil?.(settleTrialTask(env, request, { jobId, access: trialAccess, outcome: "error", hit: false }));
     return json({ error: result.error }, result.error === "replicate_not_connected" ? 503 : 502);
   }
   await run(env, "INSERT INTO shipsite_separations (id, user_sub, kind, created_at) VALUES (?, ?, ?, ?)",
     randomUUID(), user.sub, kind, new Date().toISOString());
   const left = plan === PACK_TIER ? await packRemaining(env, user.sub) : Math.max(0, limit - (await monthlyUsed(env, user.sub)));
+  // Usable delivery settles as ok; if an earlier retry of the same logical
+  // job already settled as error, its one row is promoted to ok — never a
+  // second row.
+  ctx?.waitUntil?.((async () => {
+    if (await settleTrialTask(env, request, { jobId, access: trialAccess, outcome: "ok", hit: false })) {
+      await promoteTrialOutcome(env, projectIdOf(env), jobId);
+    }
+  })().catch(() => {}));
   return json({ ...result, remaining: left });
 }
 
@@ -763,4 +874,5 @@ function acceptsHtml(request) {
 // Test hooks for the offline checkout harness (scripts/offline-checkout-test.mjs):
 // the plan mapping and the checkout builder with the provider injected, so the
 // exact request is asserted with no network and no credentials.
-export { checkoutTierOf, payCheckout, fulfillStripeEvent };
+export { checkoutTierOf, payCheckout, fulfillStripeEvent,
+  separate, settleTrialTask, promoteTrialOutcome, trialJobId, trialPeriodStart };

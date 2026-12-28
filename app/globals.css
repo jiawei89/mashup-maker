@@ -271,7 +271,7 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
 .ss-menu {
   display: none; background: var(--surface); border: 2px solid var(--accent); color: var(--accent);
   border-radius: var(--radius-control); min-height: 44px; padding: 0 14px;
-  font: inherit; font-weight: 700; cursor: pointer;
+  font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; flex: none;
 }
 .ss-menu:hover { background: var(--accent-hover); color: #fff; }
 .ss-menu[aria-expanded="true"] { background: var(--accent); color: #fff; }
