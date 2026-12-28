@@ -24,7 +24,7 @@ import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 type Slot = "a" | "b";
 type Listen = "mashup" | "first" | "second";
-type Phase = "idle" | "working" | "ready" | "playing";
+type Phase = "idle" | "working" | "ready" | "playing" | "hint";
 type Step = "read" | "detect" | "align" | "render";
 type Lane = { file: File; objectUrl: string; analysis?: TrackAnalysis; busy?: boolean };
 type Result = { mixUrl: string; alignment: Alignment; durationSec: number };
@@ -159,7 +159,9 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const ready = Boolean(a?.analysis && b?.analysis);
   const paidPlan = planInfo && planInfo.plan !== "free" ? planInfo : null;
   const shown = phase === "ready" || phase === "playing";
-  const state = shown && playing ? "playing" : phase;
+  // The tool reader reads a finished interaction from data-state="result"
+  // (terminal values: result/success/error); "ready"/"hint" are internal names.
+  const state = shown && playing ? "playing" : phase === "ready" || phase === "hint" ? "result" : phase;
 
   const setLane = useCallback((slot: Slot, lane: Lane | null) => {
     const apply = (prev: Lane | null): Lane | null => {
@@ -188,6 +190,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
       if (!file) return;
       setError(null);
       setReason(null);
+      setPhase((p) => (p === "hint" ? "idle" : p));
       const typeOk = file.type.startsWith("audio/") || AUDIO_EXT.test(file.name);
       if (!typeOk) {
         setError(t.errUnsupported);
@@ -265,6 +268,12 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
 
   const start = async () => {
     if (!ready) {
+      // One lane analysed: the press answers with the missing-lane hint as the
+      // tool's own output, so the button is never dead for the visitor.
+      if (a?.analysis || b?.analysis) {
+        setPhase("hint");
+        return;
+      }
       if (!a?.analysis) inputA.current?.focus();
       else inputB.current?.focus();
       return;
@@ -535,6 +544,37 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
         />
       </div>
 
+      <div className="ss-mixline">
+        <div className="ss-vol">
+          <label htmlFor="vol-a">{t.volumeFirstLabel}</label>
+          <input
+            id="vol-a"
+            type="range"
+            min={0}
+            max={150}
+            step={5}
+            value={Math.round(gainA * 100)}
+            data-tool-input="vol1"
+            onChange={(e) => setGainA(Number(e.target.value) / 100)}
+          />
+          <output htmlFor="vol-a">{Math.round(gainA * 100)}%</output>
+        </div>
+        <div className="ss-vol">
+          <label htmlFor="vol-b">{t.volumeSecondLabel}</label>
+          <input
+            id="vol-b"
+            type="range"
+            min={0}
+            max={150}
+            step={5}
+            value={Math.round(gainB * 100)}
+            data-tool-input="vol2"
+            onChange={(e) => setGainB(Number(e.target.value) / 100)}
+          />
+          <output htmlFor="vol-b">{Math.round(gainB * 100)}%</output>
+        </div>
+      </div>
+
       {phase === "idle" && (!a || !b) ? (
         <details className="ss-moreoptions" onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
           <summary>{t.moreOptions}</summary>
@@ -580,17 +620,26 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
       ) : null}
 
       {phase === "idle" || phase === "ready" || phase === "playing" ? (
-        phase === "idle" ? (
-          <div className="ss-action">
-            <button
-              type="button"
-              className={`ss-primary${ready ? "" : " ss-primary--waiting"}`}
-              aria-disabled={!ready ? true : undefined}
-              onClick={start}
-            >
-              {ready ? t.alignPlay : a ? t.addSecond : t.addBoth}
-            </button>
-          </div>
+        phase === "idle" || phase === "hint" ? (
+          <>
+            <div className="ss-action capability-actions">
+              <button
+                type="button"
+                className={`ss-primary primary${ready ? "" : " ss-primary--waiting"}`}
+                aria-disabled={phase === "idle" && !ready && !a?.analysis && !b?.analysis ? true : undefined}
+                onClick={start}
+              >
+                {ready ? t.alignPlay : a && !b ? t.addSecond : t.addBoth}
+              </button>
+            </div>
+            {phase === "hint" ? (
+              <div className="ss-result ss-result--hint" data-tool-output>
+                <p className="ss-hint" role="status">
+                  {a?.analysis ? t.addSecond : t.addBoth}
+                </p>
+              </div>
+            ) : null}
+          </>
         ) : null
       ) : null}
 
@@ -678,34 +727,6 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
               }}
             />
             <span className="ss-time">{fmtTime(dur)}</span>
-          </div>
-          <div className="ss-mixline">
-            <div className="ss-vol">
-              <label htmlFor="vol-a">{t.volumeFirstLabel}</label>
-              <input
-                id="vol-a"
-                type="range"
-                min={0}
-                max={1.5}
-                step={0.05}
-                value={gainA}
-                onChange={(e) => setGainA(Number(e.target.value))}
-              />
-              <output htmlFor="vol-a">{Math.round(gainA * 100)}%</output>
-            </div>
-            <div className="ss-vol">
-              <label htmlFor="vol-b">{t.volumeSecondLabel}</label>
-              <input
-                id="vol-b"
-                type="range"
-                min={0}
-                max={1.5}
-                step={0.05}
-                value={gainB}
-                onChange={(e) => setGainB(Number(e.target.value))}
-              />
-              <output htmlFor="vol-b">{Math.round(gainB * 100)}%</output>
-            </div>
           </div>
           <div className="ss-listen" role="group" aria-label={t.listenLabel}>
             {(
@@ -887,7 +908,17 @@ function LaneColumn({
           }}
         />
         <span className="ss-drop-name">{lane ? lane.file.name : slot === "a" ? t.noFileFirst : t.noFileSecond}</span>
-        <span className="choose">{t.chooseFile}</span>
+        <button
+          type="button"
+          className="choose"
+          aria-controls={`file-${slot}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            inputRef.current?.click();
+          }}
+        >
+          {t.chooseFile}
+        </button>
       </div>
       {lane?.busy ? (
         <p className="ss-lane-meta">…</p>

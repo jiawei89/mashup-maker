@@ -17,7 +17,8 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-28 · QA keeps finding: real-use-run:mashup-tool: missing sample input [data-tool-input="g1"], in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_2f36fe9b-694-infra-qa)
+- 2026-12-28 · QA keeps finding: real-use-regressed:mashup-tool:run: the live version's real-use run of this tool passed and this change fails it. Put that run back. — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_2f36fe9b-694-infra-qa)
 
 ## Lessons
 - 2026-12-28 · 首屏渲染实测修复已写入契约：手机页眉必须有菜单按钮；not-ready 主按钮不降透明度（同深青填充白字+aria-disabled+提示行）；Dropzone 边框用 #6B8078（#D6DCD2 只有 1.3:1）；结果入场动画绑 html[data-state="done"]；全站最小字号 14px（无 12.5px）；error 时刻消息贴出错字段下方。 — why: render_draft 首屏实测（本 run）返回的 findings，重建时照 visual_recipe.css 与 Components 节执行。 (from run_b4912842-bd0-design)

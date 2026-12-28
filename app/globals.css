@@ -229,9 +229,9 @@ input[type="range"]:focus-visible { outline: 3px solid var(--secondary); outline
 .ss-steps li[data-now="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .ss-result { border-top: 2px solid var(--line); margin-top: 22px; padding-top: 18px; display: flex; flex-direction: column; gap: 14px; }
 /* The result enters when its moment's data-state is set (recipe: result-in) */
-[data-state="ready"] .ss-result, [data-state="playing"] .ss-result { animation: result-in 240ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+[data-state="result"] .ss-result, [data-state="playing"] .ss-result { animation: result-in 240ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 @keyframes result-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { [data-state="ready"] .ss-result, [data-state="playing"] .ss-result { animation: none; opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [data-state="result"] .ss-result, [data-state="playing"] .ss-result { animation: none; opacity: 1; transform: none; } }
 .ss-wave { width: 100%; height: auto; display: block; background: #FDFEFB; border: 1.5px solid var(--line); border-radius: var(--radius-inner); }
 .ss-gapline { font-size: 0.9rem; color: var(--text-muted); }
 .ss-gapline strong { color: var(--text); }
