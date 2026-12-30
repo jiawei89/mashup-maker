@@ -24,8 +24,8 @@ type LooseSection = {
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const sections = (content.sections ?? []) as LooseSection[];
-  const h1 = (content as { h1?: string }).h1 ?? content.title;
-  const lede = (content as { heroText?: string }).heroText ?? "";
+  const h1 = content.h1;
+  const lede = content.heroText;
   const ctas = ((content as { ctas?: PricingCta[] }).ctas ?? []) as PricingCta[];
   const plans = sections.find((s) => s.id === "plans");
 

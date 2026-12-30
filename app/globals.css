@@ -93,8 +93,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--secondary); out
 .ss-primary:active { background: var(--accent-active); }
 .ss-primary:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
 /* Not-ready stays the primary's own fill and hue (only a hint line says what is missing) */
-.ss-primary[aria-disabled="true"], .ss-primary[aria-disabled="true"]:hover { background: var(--accent); color: var(--on-accent); cursor: not-allowed; }
-.ss-primary[aria-busy="true"] { opacity: 0.85; cursor: progress; }
+.ss-primary[aria-disabled="true"], .ss-primary[aria-disabled="true"]:hover { background: var(--accent); color: var(--on-accent); opacity: 1; cursor: not-allowed; }
+.ss-primary:disabled { background: var(--accent-hover); color: var(--on-accent); opacity: 1; cursor: not-allowed; }
+.ss-primary[aria-busy="true"] { opacity: 1; cursor: progress; }
 .ss-secondary {
   background: var(--surface); border: 2px solid var(--accent); color: var(--accent);
   border-radius: var(--radius-control); height: 48px; padding: 0 24px;
@@ -419,6 +420,31 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
 .ss-facts span { color: var(--text-muted); font-size: 15px; }
 .ss-backtool { color: var(--text-muted); }
 .ss-backtool a { color: var(--accent); font-weight: 700; }
+
+/* quiet underlined text link (secondary actions) */
+.ss-textlink {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ss-textlink:hover {
+  text-decoration-thickness: 2px;
+  color: var(--accent-strong, var(--accent));
+}
+
+/* article opening: the approved links under the lede */
+.ss-ctarow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-block-start: 22px;
+}
+.ss-ctarow .ss-primary {
+  min-block-size: 48px;
+}
 @media (max-width: 880px) {
   .ss-paircards { grid-template-columns: 1fr; }
   .ss-facts { grid-template-columns: 1fr; gap: 14px; }

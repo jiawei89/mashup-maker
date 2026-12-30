@@ -51,7 +51,7 @@
         },
         {
           "title": "Stem separation",
-          "body": "Splitting a finished song back into vocals, drums and bass. It lets you mash a vocal against a song that never had an instrumental version. The separation itself is heavy work — this tool runs it entirely in your browser with no server upload, the same capability Lacuna builds its studio around ([lacuna.fm](https://www.lacuna.fm), read 2026-12-30)."
+          "body": "Splitting a finished song back into vocals, drums and bass. It lets you mash a vocal against a song that never had an instrumental version. The separation itself is heavy work, which is why it belongs to the paid cloud plans rather than the free browser mix ([lacuna.fm](https://www.lacuna.fm), read 2026-12-30)."
         },
         {
           "title": "Crossfade",

@@ -1,92 +1,96 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
+import { Cards, Points } from "../Layout";
+import { ArticleHead, FaqList, LockFigure, Paragraphs, type ArticleCta, type FaqItem } from "./ArticleBlocks";
 import { renderCopy } from "./copy";
-import { LockFigure } from "./HowToMakeAMashupPage";
-import { Cards } from "../Layout";
-import { SectionSteps, SectionTable, type SectionStep, type SectionTableShape } from "./SectionBlocks";
+import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
-// What is a mashup: the P2 definition page for "what is a mashup". A reading
-// page in the same family as /how-to-make-a-mashup/ — one .ss-page head, then
-// .ss-section ss-reading sections, the site's drawn two-track figure and the
-// kit's .ss-faqlist. Every word comes verbatim from the frozen copy in
-// content/what-is-a-mashup.json; this file only decides how it is laid out.
+// What is a mashup: the explainer. A long read in the site's system: the
+// definition opens on its bold first sentence and the drawn two-track beat
+// grid, then why some work, the four techniques as the page's one tone step
+// (cards), known examples, the questions, and one action back to the tool.
+// Every word comes verbatim from content/what-is-a-mashup.json.
 
 type LooseItem = { title?: string; body?: string };
-type FaqItem = { question: string; answer: string };
-type Cta = { label?: string; href?: string; primary?: boolean };
-type LooseSection = {
-  id: string;
-  title: string;
-  body?: string;
-  items?: LooseItem[];
-  table?: SectionTableShape;
-  steps?: SectionStep[];
-};
+type LooseSection = { id: string; title: string; body?: string; items?: LooseItem[] };
 
-/** Frozen copy separates its paragraphs with blank lines. */
-function paragraphs(body: string | undefined): string[] {
-  return (body ?? "")
+/** The definition's body, with its first sentence set bold as the comp draws it. */
+function DefinitionLead({ body }: { body?: string }) {
+  const parts = (body ?? "")
     .split("\n\n")
     .map((p) => p.trim())
     .filter(Boolean);
-}
-
-function FaqList({ items }: { items: FaqItem[] }) {
+  if (!parts.length) return null;
+  const first = parts[0];
+  const cut = first.indexOf(". ");
+  const lead = cut > 0 ? first.slice(0, cut + 1) : first;
+  const rest = cut > 0 ? first.slice(cut + 1).trimStart() : "";
   return (
-    <div className="ss-faqlist">
-      {items.map((f) => (
-        <details key={f.question}>
-          <summary>{f.question}</summary>
-          <p>{renderCopy(f.answer)}</p>
-        </details>
+    <>
+      <p>
+        <strong>{renderCopy(lead)}</strong>
+        {rest ? <> {renderCopy(rest)}</> : null}
+      </p>
+      {parts.slice(1).map((p, i) => (
+        <p key={i}>{renderCopy(p)}</p>
       ))}
-    </div>
+    </>
   );
 }
 
 export default function WhatIsAMashupPage({ content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language || "en");
   const c = content as {
     h1?: string;
     heroText?: string;
-    ctas?: Cta[];
+    ctas?: ArticleCta[];
     sections?: LooseSection[];
     faq?: FaqItem[];
   };
   const sections = c.sections ?? [];
-  const faq = c.faq ?? [];
+  const byId = (id: string) => sections.find((s) => s.id === id);
+  const definition = byId("definition");
+  const why = byId("why-some-work");
+  const techniques = byId("techniques");
+  const examples = byId("examples");
+  const primary = c.ctas?.find((x) => x.primary);
   const h1 = c.h1 ?? content.title;
-  const primary = c.ctas?.find((cta) => cta.primary) ?? c.ctas?.[0];
-  const secondary = c.ctas?.find((cta) => cta !== primary);
 
   return (
     <>
       <SkipLink />
       <SiteHeader config={config} />
       <main id="main">
-        <div className="ss-page">
-          <h1>{h1}</h1>
-          {c.heroText ? <p className="ss-doc-intro">{renderCopy(c.heroText)}</p> : null}
-          {primary ? (
-            <a className="ss-primary ss-closing-cta" href={primary.href ?? "/"}>
-              {primary.label}
-            </a>
-          ) : null}
-          {secondary ? (
-            <a className="ss-secondary ss-closing-cta" href={secondary.href ?? "/how-to-make-a-mashup/"}>
-              {secondary.label}
-            </a>
-          ) : null}
-        </div>
+        <ArticleHead h1={h1} heroText={c.heroText ?? ""} ctas={c.ctas} />
 
-        {sections.map((s) => (
-          <section className="ss-section ss-reading" key={s.id} id={s.id}>
-            <h2>{s.title}</h2>
-            {paragraphs(s.body).map((p, i) => (
-              <p key={i}>{renderCopy(p)}</p>
-            ))}
-            {s.items?.length ? (
+        {definition ? (
+          <section className="ss-section ss-reading" id={definition.id}>
+            <h2>{definition.title}</h2>
+            <DefinitionLead body={definition.body} />
+            <LockFigure
+              ariaLabel="Diagram of a mashup: a teal vocal waveform laid over an ochre groove waveform on one shared beat grid"
+              caption="One song carries the vocal, the other carries the groove: layered on one beat grid, the two read as one record."
+            />
+          </section>
+        ) : null}
+
+        {why ? (
+          <section className="ss-section ss-reading" id={why.id}>
+            <h2>{why.title}</h2>
+            <Paragraphs body={why.body} />
+            {why.items?.length ? (
+              <Points items={why.items.map((i) => ({ title: i.title ?? "", body: i.body ?? "" }))} />
+            ) : null}
+          </section>
+        ) : null}
+
+        {techniques ? (
+          <section className="ss-section ss-reading" id={techniques.id}>
+            <h2>{techniques.title}</h2>
+            <Paragraphs body={techniques.body} />
+            {techniques.items?.length ? (
               <Cards>
-                {s.items.map((item, j) => (
+                {techniques.items.map((item, j) => (
                   <article className="ss-card-item" key={j}>
                     <h3>{item.title}</h3>
                     <p>{renderCopy(item.body ?? "")}</p>
@@ -94,28 +98,29 @@ export default function WhatIsAMashupPage({ content, config }: NativeRouteProps)
                 ))}
               </Cards>
             ) : null}
-            {s.table ? <SectionTable table={s.table} /> : null}
-            {s.steps ? <SectionSteps steps={s.steps} /> : null}
-            {s.id === "mashup-music-definition" ? (
-              <LockFigure
-                ariaLabel="Diagram of a mashup: a teal vocal waveform laid over an ochre groove waveform on one shared beat grid"
-                caption="One song carries the vocal, the other carries the groove: layered on one beat grid, the two read as one record."
-              />
-            ) : null}
-          </section>
-        ))}
-
-        {faq.length ? (
-          <section className="ss-section ss-reading" id="mashup-definition-faq">
-            <h2>Questions people ask about mashups</h2>
-            <FaqList items={faq} />
           </section>
         ) : null}
 
-        <section className="ss-section ss-reading ss-closing">
-          <p className="ss-lede">No software to install: choose your two songs and hear them click.</p>
+        {examples ? (
+          <section className="ss-section ss-reading" id={examples.id}>
+            <h2>{examples.title}</h2>
+            <Paragraphs body={examples.body} />
+            {examples.items?.length ? (
+              <Points items={examples.items.map((i) => ({ title: i.title ?? "", body: i.body ?? "" }))} />
+            ) : null}
+          </section>
+        ) : null}
+
+        {c.faq?.length ? (
+          <section className="ss-section ss-reading" id="mashup-definition-faq">
+            <h2>{t.whatIsFaqHeading}</h2>
+            <FaqList items={c.faq} />
+          </section>
+        ) : null}
+
+        <section className="ss-section ss-reading ss-closing-act">
           <a className="ss-primary ss-closing-cta" href={primary?.href ?? "/"}>
-            {primary?.label ?? "Make a mashup now"}
+            {primary?.label ?? "Try making one now"}
           </a>
         </section>
       </main>

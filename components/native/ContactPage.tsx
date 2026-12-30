@@ -5,16 +5,25 @@ import { useState } from "react";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import { ArticleHead, Paragraphs } from "./ArticleBlocks";
 import { renderCopy } from "./copy";
 
-// Contact: the message form is the page's tool and sits where the eye lands;
-// "What to write about" sits beside it, "not-helped" below, and the page ends
-// back at the mixer. The form posts to the site's own Worker, which stores the
-// message and answers whether it was kept.
+// Contact: the message form is the page's tool and sits where the eye lands,
+// directly under the opening; "What to include" sits beside it on a desktop
+// and above it on a phone; "What this site cannot help with" follows below.
+// The form posts to the site's own Worker, which stores the message in its
+// D1 table and answers whether it was kept.
 
-type LooseItem = { title?: string; body?: string } | string;
-type LooseSection = { id: string; title: string; lead?: string; body?: string; items?: LooseItem[] };
+type LooseItem = { title?: string; body?: string };
+type LooseSection = { id: string; title: string; body?: string; items?: LooseItem[] };
 type Status = "idle" | "sending" | "sent" | "error";
+type ContactContent = {
+  title: string;
+  h1?: string;
+  heroText?: string;
+  ctas?: { label: string; href: string; primary?: boolean }[];
+  sections?: LooseSection[];
+};
 
 export default function ContactPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
@@ -22,17 +31,17 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
-  const sections = ((content as { sections?: LooseSection[] }).sections ?? []) as LooseSection[];
-  const write = sections.find((s) => s.id === "write-to-us");
-  const notHelped = sections.find((s) => s.id === "not-helped");
-  const h1 = (content as { h1?: string }).h1 ?? content.title;
-  const cta = (content as { ctas?: { label: string; href: string }[] }).ctas?.[0];
+  const c = content as ContactContent;
+  const sections = c.sections ?? [];
+  const write = sections.find((s) => s.id === "what-to-write");
+  const notHelped = sections.find((s) => s.id === "what-we-cannot-help-with");
+  const h1 = c.h1 ?? c.title;
 
   const statusLine =
     status === "sending"
       ? t.formSending
       : status === "sent"
-        ? t.formStored
+        ? t.formStored.replace("{email}", email)
         : status === "error"
           ? t.formFailed
           : "";
@@ -60,11 +69,9 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
       <SkipLink />
       <SiteHeader config={config} />
       <main id="main">
-        <div className="ss-page">
-          <h1>{h1}</h1>
-        </div>
+        <ArticleHead h1={h1} heroText={c.heroText ?? ""} ctas={c.ctas} />
         <section className="ss-section">
-          <article className="ss-contact-wrap">
+          <div className="ss-contact-wrap">
             <form className="ss-contact ss-contact-card" data-shipsite-contact onSubmit={submit}>
               <label>
                 {t.formEmail}
@@ -88,37 +95,24 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                 {statusLine}
               </p>
             </form>
-            <section id="write-to-us">
+            <aside className="ss-contact-aside">
               <h2>{write?.title}</h2>
-              {write?.body ? <p className="ss-lede">{renderCopy(write.body)}</p> : null}
-              <ul className="ss-items">
+              {write?.body ? <Paragraphs body={write.body} /> : null}
+              <ul className="ss-points">
                 {(write?.items ?? []).map((item, j) => (
                   <li key={j}>
-                    {typeof item === "string" ? (
-                      item
-                    ) : (
-                      <>
-                        {item.title ? <strong>{item.title}</strong> : null}
-                        {item.body ? <span>{renderCopy(item.body)}</span> : null}
-                      </>
-                    )}
+                    {item.title ? <strong>{item.title}</strong> : null}
+                    {item.body ? <span>{renderCopy(item.body)}</span> : null}
                   </li>
                 ))}
               </ul>
-            </section>
-          </article>
+            </aside>
+          </div>
         </section>
         {notHelped ? (
-          <section className="ss-section ss-reading" id="not-helped">
+          <section className="ss-section ss-reading" id="what-we-cannot-help-with">
             <h2>{notHelped.title}</h2>
-            {notHelped.body ? <p>{renderCopy(notHelped.body)}</p> : null}
-          </section>
-        ) : null}
-        {cta ? (
-          <section className="ss-section">
-            <a className="ss-primary ss-closing-cta" href={cta.href}>
-              {cta.label}
-            </a>
+            <Paragraphs body={notHelped.body} />
           </section>
         ) : null}
       </main>

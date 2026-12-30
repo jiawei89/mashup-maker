@@ -69,7 +69,7 @@ export function SectionTable({ table }: { table?: SectionTableShape }) {
       </div>
       {table.lastCheckedAt ? (
         <p className="ss-table-note">
-          Sources checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
+          Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
         </p>
       ) : null}
     </>
