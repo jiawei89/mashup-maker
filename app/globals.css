@@ -547,6 +547,20 @@ main#main, main#main > * { min-width: 0; }
 .ss-items li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 4px; border-radius: 2px; background: var(--secondary); }
 .ss-items strong { font-weight: 700; }
 
+/* ---------- one content edge on tool pages ----------
+   The kit's late rule ("Keep the plain explanations below a tool on one
+   reading edge", frame.css) narrows a pure-reading section's container to
+   64rem and centres it, which put three /join-2-mp3-songs-online/ sections
+   88px right of the edge every other block on the page shares (x=208 vs
+   x=120 at 1440). Keep the narrowed reading column but pin it to the edge. */
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
+  .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
+  .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
+  > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
+)):has(> .ss-head > h2 + .ss-lead) {
+  margin-inline: 0;
+}
+
 /* ---------- checkout return: feedback invite (records only which reason was picked) ---------- */
 .ss-feedback-invite {
   position: relative;
