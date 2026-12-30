@@ -39,6 +39,7 @@ export default function MashupSongsPage({ content, config }: NativeRouteProps) {
       <SkipLink />
       <SiteHeader config={config} />
       <main id="main">
+        <article className="ss-article">
         <ArticleHead h1={h1} heroText={c.heroText ?? ""} ctas={c.ctas} />
 
         {sections.map((s) => (
@@ -62,6 +63,7 @@ export default function MashupSongsPage({ content, config }: NativeRouteProps) {
             {primary?.label ?? "Test a pair now"}
           </a>
         </section>
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

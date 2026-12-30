@@ -2,7 +2,7 @@
   "title": "Join 2 MP3 Songs Online Free – No Sign-Up, No Upload",
   "description": "Join two MP3 songs online, free, with no sign-up and nothing uploaded. The tool matches their tempo, plays them as one mix and saves the result as an MP3 in your browser.",
   "h1": "Join 2 MP3 songs online free",
-  "heroText": "Yes, you can join two MP3 songs right here, free, with no account: add the files, and the tool lines up their tempos so the two songs play as one continuous mix, then saves the join as a single MP3. Everything happens in your browser — the files are never uploaded to any server, and the finished MP3 comes straight off your own device.",
+  "heroText": "Yes, you can join two MP3 songs right here, free, with no account: add the files, and the tool lines up their tempos so the two songs play as one continuous mix, then saves the join as a single MP3. Everything happens in your browser: the files are never uploaded to any server, and the finished MP3 comes straight off your own device.",
   "ctas": [
     {
       "label": "Join my two songs now",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Let the tool match them",
-          "body": "It detects each song's tempo and key, and one tap brings both to the same speed — so the second song enters in time instead of stumbling in."
+          "body": "It detects each song's tempo and key, and one tap brings both to the same speed, so the second song enters in time instead of stumbling in."
         },
         {
           "title": "Set the handover and save",
@@ -46,11 +46,11 @@
         },
         {
           "title": "Online means in your browser",
-          "body": "Nothing is installed and nothing is uploaded — the work happens on the page you opened."
+          "body": "Nothing is installed, nothing is uploaded, and the work happens on the page you opened."
         },
         {
           "title": "The result is an MP3",
-          "body": "The joined file downloads as an MP3. A WAV export and cloud rendering on a stronger model are part of the paid plans — the same split Song Mashup Maker draws between its free preview and its paid WAV exports ([its pricing page](https://song-mashup-maker.com/pricing/), read 2026-12-30)."
+          "body": "The joined file downloads as an MP3. A WAV export and cloud rendering on a stronger model are part of the paid plans, the same split Song Mashup Maker draws between its free preview and its paid WAV exports ([its pricing page](https://song-mashup-maker.com/pricing/), read 2026-12-30)."
         },
         {
           "title": "Two songs, not a playlist",
@@ -89,11 +89,11 @@
     },
     {
       "question": "What formats can I join?",
-      "answer": "Add common audio files — MP3 is the usual one. The joined result is saved as an MP3. A WAV export belongs to the paid cloud plans."
+      "answer": "Add common audio files: MP3 is the usual one. The joined result is saved as an MP3. A WAV export belongs to the paid cloud plans."
     },
     {
       "question": "Can I join more than two songs?",
-      "answer": "The tool works with two tracks — that is what a mashup join is. For longer sequences, join in pairs and assemble the pairs in an editor."
+      "answer": "The tool works with two tracks; that is what a mashup join is. For longer sequences, join in pairs and assemble the pairs in an editor."
     },
     {
       "question": "Why do my joined songs sound out of sync?",

@@ -40,6 +40,7 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
       <SkipLink />
       <SiteHeader config={config} />
       <main id="main">
+        <article className="ss-article">
         <ArticleHead h1={h1} heroText={c.heroText ?? ""} ctas={c.ctas} />
 
         {need ? (
@@ -113,6 +114,7 @@ export default function HowToMakeAMashupPage({ content, config }: NativeRoutePro
             {primary?.label ?? "Make a mashup now"}
           </a>
         </section>
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

@@ -95,7 +95,7 @@ export function LockFigure({ ariaLabel, caption }: { ariaLabel: string; caption:
           VOCAL
         </text>
         <Lane y={70} heights={VOCAL} color="#0E6B5C" />
-        <text x={20} y={200} fontSize={14} fontWeight={700} fill="#A87614">
+        <text x={20} y={200} fontSize={14} fontWeight={700} fill="#875C08">
           GROOVE
         </text>
         <Lane y={160} heights={GROOVE} color="#A87614" />

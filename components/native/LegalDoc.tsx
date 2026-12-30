@@ -61,6 +61,7 @@ export default function LegalDoc({ content, config }: NativeRouteProps) {
       <SkipLink />
       <SiteHeader config={config} />
       <main id="main">
+        <article className="ss-article">
         <div className="ss-page ss-reading">
           <h1>{h1}</h1>
           {intro ? <p className="ss-doc-intro">{intro}</p> : null}
@@ -73,6 +74,7 @@ export default function LegalDoc({ content, config }: NativeRouteProps) {
             </a>
           </div>
         ) : null}
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

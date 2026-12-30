@@ -22,7 +22,7 @@ const primary = {
   navAccount: "Account",
   navContact: "Contact",
   closingCta: "Mix two songs now",
-  closingLine: "That's the whole picture — the mixer is at the top of this page, ready when you are.",
+  closingLine: "That's the whole picture: the mixer is at the top of this page, ready when you are.",
   faqHeading: "Questions about mixing two songs",
   howToFaqHeading: "Questions about making a mashup",
   songsFaqHeading: "Questions about picking mashup songs",
@@ -32,8 +32,8 @@ const primary = {
   qualityHigh: "High (320 kbps)",
 
   // the mixer: two lanes
-  laneFirst: "First song — sings the melody",
-  laneSecond: "Second song — plays the backing",
+  laneFirst: "First song: sings the melody",
+  laneSecond: "Second song: plays the backing",
   chooseFile: "Choose file",
   noFileFirst: "No file chosen",
   noFileSecond: "No second song yet",
@@ -42,7 +42,7 @@ const primary = {
   // the guide's checked example pair (CC BY 3.0; the licence link follows in JSX)
   exampleBtn: "Load the example pair",
   exampleLoading: "Loading the example pair…",
-  exampleCredit: "“Somewhere Sunny” + “Basic Implosion” — Kevin MacLeod (incompetech.com), licensed",
+  exampleCredit: "“Somewhere Sunny” + “Basic Implosion”; Kevin MacLeod (incompetech.com), licensed",
   swap: "Swap songs",
   volume: "Volume",
   volumeFirstLabel: "First song volume",
@@ -82,7 +82,7 @@ const primary = {
   exportDone: "MP3 saved",
   moreOptions: "More options",
   exportQuality: "Export quality",
-  privacyLine: "Both songs stay on your device — the mixing, the detection and the MP3 export all run in this tab.",
+  privacyLine: "Both songs stay on your device: the mixing, the detection and the MP3 export all run in this tab.",
   errUnsupported: "That file is not audio this browser can read. Use an MP3, WAV, M4A or FLAC file.",
   errDecode: "This file could not be decoded. If it plays in your music app, try exporting it again as MP3 or WAV.",
   errEmpty: "That file has no audio in it.",
@@ -93,11 +93,11 @@ const primary = {
 
   // the upgrade card's "hear the difference" sample (a synthetic example)
   sampleTitle: "Hear the difference",
-  samplePro: "Pro — WAV export",
-  sampleFree: "Free — MP3",
+  samplePro: "Pro: WAV export",
+  sampleFree: "Free: MP3",
   samplePreparing: "Making the example…",
   sampleNote:
-    "A synthetic example made in this tab — not your songs. It shows what a Pro WAV export keeps that the free MP3's compression smooths away (a simplified simulation).",
+    "A synthetic example made in this tab, not your songs. It shows what a Pro WAV export keeps that the free MP3's compression smooths away (a simplified simulation).",
   sampleFailed: "This browser could not make the example.",
 
   // Pro's entitlements, the pricing contract's words

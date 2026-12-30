@@ -69,6 +69,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
       <SkipLink />
       <SiteHeader config={config} />
       <main id="main">
+        <article className="ss-article">
         <ArticleHead h1={h1} heroText={c.heroText ?? ""} ctas={c.ctas} />
         <section className="ss-section">
           <div className="ss-contact-wrap">
@@ -95,7 +96,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                 {statusLine}
               </p>
             </form>
-            <aside className="ss-contact-aside">
+            <aside className="ss-contact-aside" id="what-to-write">
               <h2>{write?.title}</h2>
               {write?.body ? <Paragraphs body={write.body} /> : null}
               <ul className="ss-points">
@@ -115,6 +116,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             <Paragraphs body={notHelped.body} />
           </section>
         ) : null}
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

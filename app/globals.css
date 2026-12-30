@@ -79,7 +79,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--secondary); out
 
 /* ── Tool deck (approved recipe + states) ────────────────────────────────── */
 .ss-tool {
-  background: var(--surface); border: 2px solid var(--accent);
+  background: var(--surface); border: none;
   border-radius: var(--radius-panel); padding: 24px;
 }
 .ss-tool-body { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: stretch; }
@@ -392,11 +392,30 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
   background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
   display: flex; align-items: center; justify-content: center;
 }
-.ss-points { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 10px; max-width: 72ch; }
-.ss-points li { padding-left: 22px; position: relative; }
-.ss-points li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 4px; border-radius: 2px; background: var(--secondary); }
+/* Points ride the kit's marker grid (frame.css owns it): the bullet owns
+   track 1; the site's point wrapper and any bare strong take the content
+   track. Without this they land in the 1.25em marker track and squeeze to
+   one word a line. Lists that flow as one column keep a reading measure. */
+.ss-points > li > :is(div, strong) { grid-column: 2; min-inline-size: 0; }
+.ss-points:not([data-columns="2"], [data-columns="3"]) { max-width: 62ch; }
+
+/* The article head is a main-level container exactly like a section's:
+   it reads from the page's shared feature edge. The kit's bare .ss-container
+   centres itself inside the feature column, one gutter further in. */
+.ss-arthead.ss-container { inline-size: auto; margin-inline: 0; }
+/* Reading pages wrap in one article (semantic-article): the kit's page-head
+   rules hang off main's direct children, so restate them one level down. */
+main > article.ss-article > .ss-container > .ss-page-head:first-child:has(> h1:first-child + p) { padding-block-start: var(--space-l); }
+main > article.ss-article > .ss-container > .ss-page-head > h1:first-child + .ss-lede { margin-block-start: var(--space-s); max-inline-size: 68ch; line-height: 1.55; text-wrap: pretty; }
 .ss-closing-cta { display: inline-block; margin-top: 10px; text-decoration: none; line-height: 48px; }
 .ss-faqlist { display: flex; flex-direction: column; gap: 10px; max-width: 72ch; }
+/* FAQ rows separate by space, not hairlines (the kit's detail rules off) */
+div.ss-faq { border-block-start: 0; gap: var(--space-s); }
+.ss-faq-item, main details:not([class], .ss-tool details) { border-block-end: 0; }
+/* One reading edge below the tool: the kit's 80ch FAQ column joins the prose sections' 64rem edge */
+@container ss-reading (min-width: 60rem) {
+  main:has(> .ss-hero .ss-tool) .ss-section[data-reading]:not([data-brief]) > .ss-container { inline-size: min(100%, 64rem); }
+}
 .ss-faqlist summary { cursor: pointer; font-weight: 700; padding: 14px 0; min-height: 44px; display: flex; align-items: center; }
 .ss-faqlist details[open] summary { color: var(--accent); }
 .ss-faqlist details p { margin: 0; padding: 0 0 14px; }
