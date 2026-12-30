@@ -412,9 +412,11 @@ main > article.ss-article > .ss-container > .ss-page-head > h1:first-child + .ss
 /* FAQ rows separate by space, not hairlines (the kit's detail rules off) */
 div.ss-faq { border-block-start: 0; gap: var(--space-s); }
 .ss-faq-item, main details:not([class], .ss-tool details) { border-block-end: 0; }
-/* One reading edge below the tool: the kit's 80ch FAQ column joins the prose sections' 64rem edge */
+/* One reading edge below the tool: the narrowed reading column (kit's
+   64rem prose column, the FAQ column) pins to the page's shared content
+   edge (x=120 at 1440) instead of the kit's centred default. */
 @container ss-reading (min-width: 60rem) {
-  main:has(> .ss-hero .ss-tool) .ss-section[data-reading]:not([data-brief]) > .ss-container { inline-size: min(100%, 64rem); }
+  main:has(> .ss-hero .ss-tool) .ss-section[data-reading]:not([data-brief]) > .ss-container { inline-size: min(100%, 64rem); margin-inline: 0; }
 }
 .ss-faqlist summary { cursor: pointer; font-weight: 700; padding: 14px 0; min-height: 44px; display: flex; align-items: center; }
 .ss-faqlist details[open] summary { color: var(--accent); }
