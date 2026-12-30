@@ -324,6 +324,17 @@
       "copyContractRef": "copy:a1d9078e7c38ebd4d095afd488b14a32ec3c5227eacbdee8d0b3fedfa84abe33",
       "verdict": "not_applicable",
       "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/join-2-mp3-songs-online/",
+      "contentKey": "join-2-mp3-songs-online",
+      "role": "tool_adjacent",
+      "title": "Join 2 MP3 Songs Online Free – Combine Two Tracks",
+      "description": "Combine two MP3 files into one track in your browser. No upload, no sign-up: automatic tempo and key detection, one-tap beat matching, and a single MP3 download.",
+      "index": true,
+      "navLabel": "Join MP3s",
+      "lastModified": "2026-12-30",
+      "canonical": "/join-2-mp3-songs-online/"
     }
   ],
   "nav": [
@@ -334,6 +345,10 @@
     {
       "label": "How to make a mashup",
       "href": "/how-to-make-a-mashup/"
+    },
+    {
+      "label": "Join MP3s",
+      "href": "/join-2-mp3-songs-online/"
     }
   ],
   "navGroups": [],

@@ -101,6 +101,10 @@ export default function SongMixerPage({ content, config }: NativeRouteProps) {
         ) : null}
 
         <section className="ss-section ss-reading ss-closing">
+          <p>
+            Need the two songs joined in sequence, one file after the other?{" "}
+            <a href="/join-2-mp3-songs-online/">Join 2 MP3 songs online</a>.
+          </p>
           {cta ? (
             <a className="ss-primary ss-closing-cta" href={cta.href ?? "/"}>
               {cta.label}

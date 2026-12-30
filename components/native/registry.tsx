@@ -15,6 +15,7 @@ import HowToMakeAMashupPage from "./HowToMakeAMashupPage";
 import WhatIsAMashupPage from "./WhatIsAMashupPage";
 import SongMixerPage from "./SongMixerPage";
 import MashupSongsPage from "./MashupSongsPage";
+import JoinTwoSongsPage from "./JoinTwoSongsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/what-is-a-mashup/": WhatIsAMashupPage,
   "/song-mixer/": SongMixerPage,
   "/mashup-songs/": MashupSongsPage,
+  "/join-2-mp3-songs-online/": JoinTwoSongsPage,
 };
 
