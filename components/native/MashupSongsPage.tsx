@@ -110,6 +110,10 @@ export default function MashupSongsPage({ content, config }: NativeRouteProps) {
 
         <section className="ss-section ss-reading ss-closing">
           <p className="ss-lede">Nothing to install: check the pair, then hear it click.</p>
+          <p>
+            Want the two songs one after the other instead of blended?{" "}
+            <a href="/join-2-mp3-songs-online/">Join 2 MP3 songs online</a> on its own page.
+          </p>
           <a className="ss-primary ss-closing-cta" href={primary?.href ?? "/"}>
             {primary?.label ?? "Open the song mixer"}
           </a>
