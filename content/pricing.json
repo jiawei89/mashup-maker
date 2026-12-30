@@ -126,10 +126,12 @@
         "@type": "Product",
         "name": "Mashup Maker Pro",
         "description": "10 cloud separation exports a month.",
+        "image": "https://mashup-maker.online/images/derived/share/brand/logo.7916a1b7.1200x630.png",
         "offers": {
           "@type": "Offer",
           "price": "9.00",
           "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
           "url": "https://mashup-maker.online/pricing/"
         }
       },
@@ -137,10 +139,12 @@
         "@type": "Product",
         "name": "Mashup Maker Pro yearly",
         "description": "10 cloud separation exports a month, billed yearly.",
+        "image": "https://mashup-maker.online/images/derived/share/brand/logo.7916a1b7.1200x630.png",
         "offers": {
           "@type": "Offer",
           "price": "90.00",
           "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
           "url": "https://mashup-maker.online/pricing/"
         }
       },
@@ -148,10 +152,12 @@
         "@type": "Product",
         "name": "Mashup Maker Creator Pack",
         "description": "5 cloud separation exports, one-time purchase, never expire.",
+        "image": "https://mashup-maker.online/images/derived/share/brand/logo.7916a1b7.1200x630.png",
         "offers": {
           "@type": "Offer",
           "price": "15.00",
           "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
           "url": "https://mashup-maker.online/pricing/"
         }
       }
