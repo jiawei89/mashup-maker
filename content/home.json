@@ -1,16 +1,16 @@
 {
-  "title": "Mashup Maker – Mix Two Songs Online Free, No Sign-Up",
-  "description": "Free mashup maker that runs in your browser. Upload two songs, get automatic tempo and key alignment, adjust the balance and download an MP3. Nothing is uploaded.",
-  "h1": "Mashup Maker – Mix Two Songs Online Free",
-  "heroText": "Mashup Maker mixes two songs into one downloadable MP3, right on this page. Pick two audio files, and the tool works out each song's tempo and key, lines up their speed with one tap, and lets you set the balance before you export. It is free with no sign-up, and your songs stay on your device: nothing is uploaded. New to this? [How to make a mashup](/how-to-make-a-mashup/) walks through your first one.",
+  "title": "Mashup Maker – Mix Two Songs Online Free",
+  "description": "Free mashup maker that runs in your browser: automatic BPM and key detection, one-tap tempo alignment and an MP3 download. No sign-up, no upload.",
+  "h1": "Mashup Maker: mix two songs online free",
+  "heroText": "Drop in two audio files and Mashup Maker reads each song's BPM and key, lines the tempos up with one tap, and exports your song mashup as an MP3 you can download. It is free, needs no account, and runs entirely in your browser: your files never leave your device.",
   "ctas": [
     {
-      "label": "Download my mashup",
+      "label": "Mix my two songs",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See what Pro adds",
+      "label": "See what the paid plan adds",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,136 +18,142 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Four steps, no timeline to learn. The whole job happens on this one screen.",
+      "title": "Four steps, no timeline to learn",
+      "body": "The whole job happens on one screen. Here is what the tool does between the moment you pick your files and the moment the MP3 lands in your downloads.",
       "steps": [
         {
           "title": "Add two tracks",
-          "body": "Choose the two songs you want to combine. The tool reads both files directly in your browser, so the first result is ready in seconds even on a slow connection."
+          "body": "Pick the two songs you want to combine. Each file is decoded on your device, and the second one starts the mix."
         },
         {
           "title": "We read both songs",
-          "body": "The tool detects each song's tempo in beats per minute and its musical key automatically. Tempo is read at the right octave, so a 70 BPM ballad is never mistaken for a 140 BPM dance track."
+          "body": "BPM detection measures each song's speed in beats per minute, and key detection names the musical key of each track, so you can see how well the pair fits before you commit."
         },
         {
-          "title": "Beat matching, one tap",
-          "body": "One button slows or speeds the second song until its beat matching lines up with the first. You then set each track's volume and listen to the two songs together before you commit."
+          "title": "One tap lines them up",
+          "body": "Press once and the slower song is brought to the faster song's tempo. Adjust each track's volume until one sits comfortably over the other, then listen to the result."
         },
         {
-          "title": "Export the MP3",
-          "body": "Happy with the balance? Download the finished mix as a single MP3 and keep it. The file is yours to share, post or play at a party."
+          "title": "Download the MP3",
+          "body": "Happy with the mix? Export it as an MP3 file straight from the page. No watermark, no email required, no waiting in a queue."
         }
       ]
     },
     {
-      "id": "what-makes-it-work",
-      "title": "What makes a mashup work",
-      "body": "Two things decide whether a mashup sounds like one song or a collision: speed and key. This section explains what the tool measures and why.",
+      "id": "pairing",
+      "title": "What makes a pair work",
+      "body": "A song mashup works when the two tracks agree on speed and key. The tool measures both for you, so choosing a pair stops being guesswork.",
       "items": [
         {
-          "title": "Tempo sync first",
-          "body": "If one song runs at 120 BPM and the other at 128, the drums drift apart within seconds. The tool shows both tempos and aligns them, which is the single change that makes most pairs listenable."
+          "title": "Keys that share notes",
+          "body": "Two songs in the same key, or in keys close on the circle of fifths, blend more cleanly. This is the idea behind harmonic mixing; an [open-source audio analysis guide](https://mtg.github.io/essentia.js/) documents the key-detection method behind the readout you see. Key detection gives you the answer for both tracks in seconds."
         },
         {
-          "title": "Key detection, in cents",
-          "body": "Pitch is measured in cents, not just a key name, so a song sitting 30 cents sharp of its neighbour is caught too. When the keys clash, you will hear it in the preview rather than in the export."
+          "title": "A worked example",
+          "body": "A 96 BPM verse over a 128 BPM beat will not sit together. After one-tap tempo alignment both songs run at 128 BPM, and the vocal rides the drums instead of fighting them."
         },
         {
-          "title": "Bar lines, not just beats",
-          "body": "Strong pairs line up at the bar, not only on each beat. Start the second track on a downbeat of the first and the two songs lock together instead of straddling the phrase."
+          "title": "Whole songs, not snippets",
+          "body": "Each file plays through in full, so nothing is cut to fit. A long verse keeps its length; the mix simply plays both songs, aligned and balanced."
+        },
+        {
+          "title": "Pair ideas ready to try",
+          "body": "Short on ideas? Browse tested pair suggestions on the [mashup songs](/mashup-songs/) page, or read what a mashup actually is on [what is a mashup](/what-is-a-mashup/)."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "What the first screen will not do",
-      "body": "The free tool on this page is honest about its edges, so you know what you are getting before you start.",
+      "title": "What this page will not do",
+      "body": "The free tool is honest about its edges. Everything below is a choice, not a missing feature.",
       "items": [
         {
-          "title": "No vocal extraction for free",
-          "body": "This tool blends whole songs. Pulling a bare vocal, an acapella, out of track A to lay over track B's instrumental needs a cloud model, and that is sold on the paid plans. See [Mashup Maker pricing](/pricing/) for what those exports cost."
+          "title": "No streaming-service search",
+          "body": "You bring two files you have the rights to use from your own computer. The tool never pulls songs from a streaming platform, because those platforms forbid it. Nor does it charge you just to hear your own mix: the [rival tool in this space](https://song-mashup-maker.com/pricing/) (read 30 Dec 2026) reserves exports for paying users and leaves tempo matching manual — both are free here."
         },
         {
-          "title": "No streaming links",
-          "body": "Bring your own audio files. Pasting a link from a streaming service is not supported, and the tool never touches your accounts."
+          "title": "MP3 is the free export",
+          "body": "The free result is a finished MP3, made on your device. A studio-quality WAV render needs a server, so it is part of the paid plan on the [pricing page](/pricing/)."
         },
         {
-          "title": "Both songs stay whole",
-          "body": "There is no multitrack editing here. You get tempo sync, key readouts, per-track volume and an export, not a full studio. [What is a mashup](/what-is-a-mashup/) explains the craft the tool automates."
+          "title": "A modern browser is the only requirement",
+          "body": "All the analysis and encoding happen in your browser. Nothing to install, and it works on a laptop, a desktop or a recent phone."
+        },
+        {
+          "title": "Not a full studio",
+          "body": "No multi-track editing, no effects rack, no automation. This is a tool for one job: two songs in, one beat-matched song mashup out."
         }
       ]
     },
     {
-      "id": "start-mixing",
-      "title": "Start mixing",
-      "body": "Two songs are all it takes. Scroll up, drop in your files and hear them together in under a minute."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Is my music uploaded to a server?",
-      "answer": "No. Both files are read and mixed on your own device, inside this page. Your audio never leaves your browser, which is why the tool works without an account and why nothing appears in any queue. The one exception is a paid separation export, which sends your file to the site's server to run the vocal and instrumental split."
+      "id": "make-yours",
+      "title": "Hear your pair in a minute",
+      "body": "Pick two songs, drop them in, and press the tempo button. One minute from now you are listening to the answer.",
+      "steps": [
+        {
+          "title": "Make your first song mashup",
+          "body": "The tool is at the top of this page. If you want a walkthrough first, the [how to make a mashup](/how-to-make-a-mashup/) guide takes the same four steps with more detail."
+        }
+      ]
     },
     {
-      "question": "What audio formats can I use and what do I get back?",
-      "answer": "Drop in the audio files your music player handles and the finished mix comes back in the MP3 audio format, ready for phones, video editors and DJ software. If a particular file refuses to load, a different export of the same song usually works. [Contact Mashup Maker](/contact/) and describe the file if one keeps failing."
-    },
-    {
-      "question": "What does beat matching actually change?",
-      "answer": "It aligns the two songs' speed so their drum beats land at the same moments. Without it, a mashup falls apart within a few seconds as one song drifts ahead of the other. Mashup Maker detects each song's tempo in BPM and moves the second track to match the first with one tap, then you confirm by ear."
-    },
-    {
-      "question": "Can I get an acapella from a song?",
-      "answer": "Not on the free tool, which mixes the two complete songs you give it. Separating a vocal from its backing track runs on a server, so it is sold as a paid export: Pro gives 10 separation exports a month for $9, and the Creator Pack is $15 once for 5 exports that never expire. Details are on the pricing page."
-    },
-    {
-      "question": "Which songs work well together?",
-      "answer": "Pairs that already share a tempo range or a related key need the least adjusting, and a vocal over an instrumental of a different song is the classic shape. Start with songs you know by heart, because your ear is the final check. [Mashup songs](/mashup-songs/) breaks down famous examples and the tricks behind them."
-    },
-    {
-      "question": "Do I need to install anything or sign up?",
-      "answer": "No. Mashup Maker runs entirely in your browser on this page, with no install, no account and no usage counter. Open the site, load two songs and export. If you later want the paid vocal and instrumental separation, buying a plan signs you in; the free tool never asks."
+      "id": "faq",
+      "title": "Questions people ask before their first mix",
+      "body": "Short, quotable answers. Each question below is one no section above answers.",
+      "items": [
+        {
+          "title": "Is Mashup Maker really free to use?",
+          "body": "Yes. The complete job is free: two files in, automatic BPM and key detection, one-tap tempo alignment, per-track volume control and an MP3 export. No account, no trial clock, no daily count. The only paid part is cloud rendering, which adds vocal and instrumental separation plus a WAV file, sold on the plans page."
+        },
+        {
+          "title": "Do my songs get uploaded anywhere?",
+          "body": "No. Decoding, beat detection, the mix and the MP3 encoding happen in your browser, so the free result is made on your own device. A cloud render, sold on the paid plans, is the one case where audio goes to a server: it exists to separate vocals from instrumentals, which a phone or laptop cannot do well."
+        },
+        {
+          "title": "What if my two songs are in different keys?",
+          "body": "The tool names each song's key, so you know before you mix. Songs in the same key, or in neighbouring keys on the circle of fifths, usually sound clean together; distant pairs sound tense. You can still export any mix, and the pair ideas page shows combinations that are known to work."
+        },
+        {
+          "title": "Does it work on a phone?",
+          "body": "Yes. The page runs in any modern browser, and the layout is the same on a phone as on a desk: two file wells, one tempo button, one download. Long tracks analyse faster on a laptop, so save big files for a bigger screen if the phone feels slow."
+        },
+        {
+          "title": "Where do I learn the craft behind a good mix?",
+          "body": "The [how to make a mashup](/how-to-make-a-mashup/) guide walks through choosing a pair, reading the BPM and key readouts and balancing volumes. For the background, [what is a mashup](/what-is-a-mashup/) explains the form with examples you can load here."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "name": "Mashup Maker",
-        "url": "https://mashup-maker.online/"
-      },
-      {
-        "@type": "Organization",
-        "name": "Mashup Maker",
-        "url": "https://mashup-maker.online/"
-      },
-      {
         "@type": "SoftwareApplication",
         "name": "Mashup Maker",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
+        "operatingSystem": "Web browser",
         "url": "https://mashup-maker.online/",
+        "description": "Mix two songs in the browser with automatic BPM and key detection, one-tap tempo alignment and free MP3 export.",
         "offers": [
           {
             "@type": "Offer",
+            "name": "Free",
             "price": "0",
-            "priceCurrency": "USD",
-            "description": "Free in-browser two-song mixing"
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Pro",
+            "name": "Maker",
             "price": "9.00",
             "priceCurrency": "USD",
-            "description": "Monthly plan with 10 cloud separation exports per month"
+            "description": "30 cloud renders a month"
           },
           {
             "@type": "Offer",
-            "name": "Creator Pack",
-            "price": "15.00",
+            "name": "Studio",
+            "price": "19.00",
             "priceCurrency": "USD",
-            "description": "One-time purchase of 5 separation exports"
+            "description": "70 cloud renders a month"
           }
         ]
       },
@@ -156,50 +162,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is my music uploaded to a server?",
+            "name": "Is Mashup Maker really free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Both files are read and mixed on your own device, inside this page. Your audio never leaves your browser, which is why the tool works without an account and why nothing appears in any queue. The one exception is a paid separation export, which sends your file to the site's server to run the vocal and instrumental split."
+              "text": "Yes. The complete job is free: upload two files, get automatic BPM and key detection, one-tap tempo alignment, per-track volume control and an MP3 export. No account and no daily count. The only paid part is cloud rendering, which adds vocal and instrumental separation plus a WAV file."
             }
           },
           {
             "@type": "Question",
-            "name": "What audio formats can I use and what do I get back?",
+            "name": "Do my songs get uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Drop in the audio files your music player handles and the finished mix comes back in the MP3 audio format, ready for phones, video editors and DJ software. If a particular file refuses to load, a different export of the same song usually works. Contact Mashup Maker and describe the file if one keeps failing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does beat matching actually change?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It aligns the two songs' speed so their drum beats land at the same moments. Without it, a mashup falls apart within a few seconds as one song drifts ahead of the other. Mashup Maker detects each song's tempo in BPM and moves the second track to match the first with one tap, then you confirm by ear."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get an acapella from a song?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not on the free tool, which mixes the two complete songs you give it. Separating a vocal from its backing track runs on a server, so it is sold as a paid export: Pro gives 10 separation exports a month for $9, and the Creator Pack is $15 once for 5 exports that never expire. Details are on the pricing page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which songs work well together?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Pairs that already share a tempo range or a related key need the least adjusting, and a vocal over an instrumental of a different song is the classic shape. Start with songs you know by heart, because your ear is the final check. Mashup songs breaks down famous examples and the tricks behind them."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to install anything or sign up?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Mashup Maker runs entirely in your browser on this page, with no install, no account and no usage counter. Open the site, load two songs and export. If you later want the paid vocal and instrumental separation, buying a plan signs you in; the free tool never asks."
+              "text": "No. Decoding, beat detection, the mix and the MP3 encoding happen in your browser, so the free result is made on your own device. A cloud render, sold on the paid plans, is the one case where audio goes to a server."
             }
           }
         ]

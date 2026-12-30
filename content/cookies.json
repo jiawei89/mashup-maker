@@ -1,25 +1,50 @@
 {
-  "title": "Cookie Policy — Mashup Maker",
-  "description": "Cookie Policy for Mashup Maker: data practices, commitments, and how to reach the operator.",
+  "title": "Mashup Maker Cookie Policy",
+  "description": "Which cookies mashup-maker.online sets, what each one does, and how to control them. No advertising or cross-site tracking cookies.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Mashup Maker. Practices change only after this page is updated.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-set",
+      "title": "Cookies we set",
+      "body": "Mashup Maker sets as few cookies as the site needs. Free mixing needs none: the tool runs in your browser and stores nothing about you. Cookies appear only after you buy a plan, to keep you signed in and remember your cart through checkout."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "the-cookies",
+      "title": "What each cookie does",
+      "body": "Session cookie: keeps you signed in after you buy a plan, so your allowance follows you between visits. Checkout cookie: remembers your plan selection while Stripe processes a payment. Both are first-party, set by this site alone, and cleared when you sign out or when they expire."
+    },
+    {
+      "id": "no-tracking",
+      "title": "What we do not set",
+      "body": "We set no advertising cookies and no cross-site tracking cookies. We do not run ad networks on the site, and no third party follows you from mashup-maker.online to other sites."
+    },
+    {
+      "id": "control",
+      "title": "How to control cookies",
+      "body": "You can block or delete cookies in your browser settings at any time. The free tool keeps working with all cookies blocked; only sign-in and checkout need them. Questions about this policy go through the form on the [contact page](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to accept cookies to mix two songs?",
+      "answer": "No. Mixing runs on your own device and sets no cookie at all. Cookies are only needed to keep you signed in to a paid plan and to carry you through checkout."
+    },
+    {
+      "question": "Do you track me across other websites?",
+      "answer": "No. The only cookies here are first-party session and checkout cookies. There are no advertising or cross-site tracking cookies on mashup-maker.online."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-28"
+    "url": "https://mashup-maker.online/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker",
+      "url": "https://mashup-maker.online/"
+    }
   }
 }

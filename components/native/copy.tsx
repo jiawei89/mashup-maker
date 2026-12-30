@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 
 // The pages' shared copy renderer. Approved prose may carry [label](href)
-// links and **bold** spans; every page prints its copy through this helper,
-// which turns each into real markup and keeps everything else verbatim.
+// links, **bold** spans and ~~struck-through~~ prices; every page prints its
+// copy through this helper, which turns each into real markup and keeps
+// everything else verbatim.
 export function renderCopy(text: string): ReactNode {
   const parts: ReactNode[] = [];
-  const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|~~([^~]+)~~/g;
   let last = 0;
   let key = 0;
   let m: RegExpExecArray | null;
@@ -18,6 +19,8 @@ export function renderCopy(text: string): ReactNode {
           {m[1]}
         </a>,
       );
+    } else if (m[4] !== undefined) {
+      parts.push(<s key={key++}>{m[4]}</s>);
     } else {
       parts.push(<strong key={key++}>{m[3]}</strong>);
     }

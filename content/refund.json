@@ -1,30 +1,59 @@
 {
-  "title": "Refund Policy – Mashup Maker",
-  "description": "Mashup Maker's refund policy: how to request a refund for a Pro plan or a Creator Pack, what qualifies, and how long it takes.",
-  "h1": "Refund policy",
-  "heroText": "If a plan is not what you expected, tell us within 14 days of the purchase and we will refund it.",
+  "title": "Mashup Maker Refund & Cancellation Policy",
+  "description": "How refunds and cancellations work on Mashup Maker: 14 days to change your mind on a subscription, how to cancel, and when Cloud Pack credits are refundable.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "how-to-request",
-      "title": "How to request a refund",
-      "body": "Send the request through the [contact form](/contact/) within 14 days of the purchase. Include the date and the amount of the charge and the email address you paid with. The refund goes back to the same payment method; the payment provider usually shows it within a few working days."
-    },
-    {
-      "id": "what-qualifies",
-      "title": "What qualifies",
-      "body": "A Pro subscription purchased within the last 14 days can be refunded, and the plan is cancelled so it does not renew. A Creator Pack can be refunded within 14 days if none of its separation exports have been used. A subscription renewed a second month is refunded for the unused period on request."
+      "id": "promise",
+      "title": "14 days to change your mind",
+      "body": "If a paid plan is not what you expected, write to us within 14 days of the charge and we refund it in full. You do not need a reason. One refund per customer keeps this simple promise affordable."
     },
     {
       "id": "cancelling",
-      "title": "Cancelling instead of refunding",
-      "body": "A Pro subscription can be cancelled at any time without a refund request; cancelling stops the next charge and keeps access until the paid period ends. Refunds are for purchases that did not deliver what the page promised, not a substitute for cancelling."
+      "title": "How to cancel",
+      "body": "Cancel any time and your plan simply stops renewing: you keep every feature, including your remaining monthly cloud renders, until the end of the period you paid for, then it ends. To cancel, write through the form on the [contact page](/contact/) from the email address you paid with, or cancel through Stripe's customer portal link in your receipt."
+    },
+    {
+      "id": "what-cloud-renders-are",
+      "title": "What you are paying for",
+      "body": "A cloud render sends your two tracks to our server, where a stronger cloud model runs stem separation, splits each song into vocals, drums, bass and other instruments, then renders a clean, higher-quality mix of the beat-matched pair. The free browser tool, with its automatic BPM detection, tempo alignment and crossfade mixing, stays free and needs no plan."
+    },
+    {
+      "id": "packs",
+      "title": "Cloud Pack credits",
+      "body": "Cloud Pack credits never expire, so there is no deadline pressing you to use them. An unused pack is refundable within 14 days of purchase. A partially used pack is refunded pro rata: each render already made is charged at the pack's per-render price, and the rest comes back to you."
+    },
+    {
+      "id": "renewals",
+      "title": "Renewal charges",
+      "body": "A plan renews automatically on the schedule you chose. We do not refund renewals charged more than 14 days ago, so cancel before your renewal date if you plan to stop. Unused renders in a month you cancel are lost with the month; they do not roll over and are not paid out."
+    },
+    {
+      "id": "how-fast",
+      "title": "How fast refunds arrive",
+      "body": "Approved refunds go back to your original payment method through Stripe. Banks and cards usually post them within 5 to 10 business days. We confirm every refund by email; if a refund seems stuck after ten business days, write again and we will chase the payment provider."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a refund after I have used some cloud renders?",
+      "answer": "Yes, within the first 14 days. The 14-day promise applies to the whole charge; we do not deduct for renders used in that first fortnight. After 14 days a month you have used is not refundable."
+    },
+    {
+      "question": "What happens to my remaining renders when I cancel?",
+      "answer": "You keep them until the end of the period you paid for, and you can use them there. After that period ends they expire. They do not roll into a future plan and are not paid out."
+    },
+    {
+      "question": "How do I ask for a refund?",
+      "answer": "Write through the form on the contact page within 14 days of the charge, from the email address you paid with, and name the plan and the date of the charge. We confirm and process the refund through Stripe, usually within two business days."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy – Mashup Maker",
+    "name": "Refund & Cancellation Policy",
     "url": "https://mashup-maker.online/refund/",
     "publisher": {
       "@type": "Organization",

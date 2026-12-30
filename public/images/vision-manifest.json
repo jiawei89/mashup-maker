@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30T17:23:59.192Z",
+  "assets": {
+    "/images/mashup-dancefloor.png": {
+      "path": "/images/mashup-dancefloor.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A close-up of a hand moving a fader on a DJ mixer with illuminated pads, channel meters, and a small display, shot with shallow depth of field in a bright room.",
+      "subjectTags": [
+        "dj",
+        "mixer",
+        "fader",
+        "audio equipment",
+        "music",
+        "hands"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-30T17:23:59.192Z",
+      "sourceEtag": "0c350c165a280dccf15d51efc2cfce6b"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-30T17:23:59.192Z"
+  }
+}

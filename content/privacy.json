@@ -1,47 +1,64 @@
 {
   "title": "Privacy Policy – Mashup Maker",
-  "description": "What Mashup Maker keeps and what it never sees: your files stay on your device when you mix, and nothing is uploaded unless you buy a cloud separation export.",
-  "h1": "Mashup Maker privacy policy",
-  "heroText": "The short version: the free mix never leaves your browser. Only a paid cloud separation export sends anything to our server, and messages you send through the contact form are kept so we can reply.",
+  "description": "What Mashup Maker collects: the free mix runs on your device and uploads nothing; a paid cloud render uploads your input to our server to process it. Payments via Stripe.",
+  "h1": "Privacy policy",
+  "heroText": "This policy states what Mashup Maker collects and keeps, in plain words. The short version: the free tool runs on your device and uploads nothing; a paid cloud render uploads your input to our server to process it; payments are handled by Stripe and we do not see your card details.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-never-leaves-your-device",
-      "title": "What never leaves your device",
-      "body": "When you mix two songs with the free tool, the files are read, analysed and mixed entirely in your browser. Nothing is uploaded, no account is created, and no mix history exists to keep. Closing the tab ends the session."
+      "id": "free-lane",
+      "title": "The free tool: nothing is uploaded",
+      "body": "When you mix two songs on the free path, your files are decoded, matched and rendered entirely in your browser. No audio file, no result and no account exists on our side, because no account is created and nothing is sent to any server."
     },
     {
-      "id": "cloud-separation-exports",
-      "title": "Cloud separation exports",
-      "body": "The paid plans sell stem separation exports, which run on our server. An export sends the audio file you choose to that server, processes it, and returns the separated stems. The input is used to produce your result and is not shared with anyone else."
-    },
-    {
-      "id": "messages-you-send",
-      "title": "Messages you send",
-      "body": "The contact form keeps your message and reply address in this site's own storage so the owner can read and answer it. Nothing from it is published, sold or passed to another service."
-    },
-    {
-      "id": "cookies-and-analytics",
-      "title": "Cookies and analytics",
-      "body": "The site sets only the cookies it needs to run. There are no advertising cookies and no cross-site trackers. The cookies policy lists what is set."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights and requests",
-      "body": "You can ask what is held about you or ask for it to be deleted at any time through the contact form. Requests from the reply address you used are actioned; you do not need an account because the site does not use accounts for the free tool."
+      "id": "cloud-lane",
+      "title": "Paid cloud renders",
+      "body": "A paid cloud render sends your input file to our server, where it is processed to produce the result you asked for. Your input is used to render your result and is not published or shared. It is not kept longer than the job needs."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs in your browser keeps your files on your device: nothing is uploaded at all. Either way your songs are never copied, published or shared, and we do not listen to them."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Plans are bought through Stripe. Stripe processes the payment and we receive the records needed to recognise your subscription and answer billing questions — not your card details. The refund and cancellation terms are on the [refund policy](/refund/) page."
+    },
+    {
+      "id": "contact-records",
+      "title": "Messages you send us",
+      "body": "A message through the contact form is kept so we can read it and reply. It is not used for marketing and not shared. Ask via the same form to have a message deleted."
+    },
+    {
+      "id": "cookies-and-analytics",
+      "title": "Cookies",
+      "body": "The cookie categories this site uses and how to control them are described on the [cookie policy](/cookies/) page."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the policy changes, the changed version is published on this page with its date. The policy was last updated on the day shown in the footer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you see my audio files?",
+      "answer": "Not on the free path: that mix never leaves your device. A paid cloud render does send your input to our server, used only to produce your result."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "Not to use the tool. An account exists only through buying a plan, and buying is handled by Stripe."
+    },
+    {
+      "question": "How do I get my data deleted?",
+      "answer": "Write through the contact form, naming the plan email you used. Billing records are kept as long as the payment provider requires; anything else is deleted on request."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Privacy Policy – Mashup Maker",
-    "headline": "Mashup Maker privacy policy",
-    "url": "https://mashup-maker.online/privacy/",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
     "publisher": {
       "@type": "Organization",
       "name": "Mashup Maker",

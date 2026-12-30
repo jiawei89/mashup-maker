@@ -12,6 +12,8 @@ export type SectionTableShape = {
   columns?: string[];
   rows?: SectionTableRow[];
   lastCheckedAt?: string;
+  /** 1-based column to tint (a recommended plan on a pricing comparison). */
+  tintColumn?: number;
 };
 
 export type SectionStep = { title?: string; body?: string };
@@ -20,6 +22,7 @@ export function SectionTable({ table }: { table?: SectionTableShape }) {
   if (!table) return null;
   const columns = table.columns ?? [];
   const rows = table.rows ?? [];
+  const tint = table.tintColumn ?? -1;
   return (
     <>
       <div className="ss-scroll">
@@ -29,7 +32,7 @@ export function SectionTable({ table }: { table?: SectionTableShape }) {
             <thead>
               <tr>
                 {columns.map((h, i) => (
-                  <th key={i} scope="col">
+                  <th key={i} scope="col" className={i + 1 === tint ? "ss-col-tint" : undefined}>
                     {renderCopy(h)}
                   </th>
                 ))}
@@ -47,7 +50,7 @@ export function SectionTable({ table }: { table?: SectionTableShape }) {
                         {renderCopy(cell)}
                       </th>
                     ) : (
-                      <td key={ci}>
+                      <td key={ci} className={ci + 1 === tint ? "ss-col-tint" : undefined}>
                         {row.sourceUrl && ci === 1 ? (
                           <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer">
                             {renderCopy(cell)}

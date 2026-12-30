@@ -1,46 +1,49 @@
 {
   "title": "Contact Mashup Maker",
-  "description": "Write to Mashup Maker about a wrong-looking result, a billing question, or deleting your data. The message form on this page reaches the site's owner.",
+  "description": "Write to Mashup Maker through the message form: report a wrong result, ask about a plan or billing, or request deletion of your data. Independent site, run by its owner.",
   "h1": "Contact Mashup Maker",
-  "heroText": "The message form on this page reaches the site's owner directly. Tell us what you were doing in the tool and what you expected, and you will get a reply.",
-  "ctas": [],
+  "heroText": "Use the message form below. It goes to the site's owner, who reads every message and answers the ones that need an answer. Tell us what you were doing, what you expected and what you got, and the reply is usually useful on the first exchange.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Three kinds of messages are useful, and each has a different home. Pick the one that fits and your message can be answered without a follow-up.",
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "Each kind of message is answered fastest with a specific set of details.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "If a mix sounds off tempo, off key, or the export fails, say which two files you used (format and length is enough), what the tool detected, and what you expected to hear."
+          "body": "Say what you added (two songs, roughly what tempos), what the tool reported, and what you expected instead. The report is checked against the same inputs."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Questions about the Pro plan, the Creator Pack, an export allowance or a charge go here. If a charge looks wrong, say the date and the amount on it."
+          "title": "A plan or billing question",
+          "body": "Name the plan and roughly when you paid. Questions about a charge are answered from the payment record."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "To ask what data is kept or to have it deleted, read the [privacy policy](/privacy/) first, then send the request with the email address you used."
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and the email address used at purchase, if you have one. See what the site keeps on the [privacy policy](/privacy/) page."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say the job you were trying to finish. Feature requests are read against the tool's job: mixing two songs in the browser, free."
         }
       ]
     },
     {
-      "id": "what-to-include",
-      "title": "What to include",
-      "body": "For a result question, the two audio files' names, lengths and formats, plus what you expected, are what makes the problem reproducible. For anything about a payment, include the date and amount. Without these details a reply usually has to ask for them first."
-    },
-    {
       "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "Mashup Maker is a tool, not a rights service. It cannot clear a song for commercial release, settle a copyright dispute, or advise whether your mix counts as fair use. Mixing music you do not hold the rights to is your own decision; the terms of use say so in plain words."
+      "title": "What this site cannot help with",
+      "body": "Said once, plainly: we cannot tell you whether you hold the rights to a song, clear rights for you, or advise on releasing a mashup commercially. We also cannot recover files from your device — the free mix never leaves it, so if a download is lost, run the mix again."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "WebPage",
     "name": "Contact Mashup Maker",
-    "headline": "Contact Mashup Maker",
-    "url": "https://mashup-maker.online/contact/",
     "publisher": {
       "@type": "Organization",
       "name": "Mashup Maker",

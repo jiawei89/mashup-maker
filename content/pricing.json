@@ -1,159 +1,308 @@
 {
-  "title": "Mashup Maker Pricing – Free Tool and Pro Plans",
-  "description": "Mashup Maker pricing: the two-song mixer is free in your browser with no sign-up. Pro and Creator Pack plans sell cloud stem separation exports, from $9 a month.",
+  "title": "Mashup Maker Pricing & Plans",
+  "description": "Mashup Maker plans: the browser tool is free, cloud renders start at $9 a month with a first month at $4, or buy a one-time pack. Cancel anytime.",
   "h1": "Mashup Maker pricing",
-  "heroText": "The mixer is free: beat-match two songs in your browser, no sign-up, no count. The plans below are for the one thing that needs the site's server: separating a track into vocal and instrumental files.",
+  "heroText": "The browser tool on the home page stays free. Plans are for people who want a stronger cloud model: it separates the vocal from the instrumental and renders the mix as a studio-quality WAV. Pick a monthly plan, a yearly one, or a one-time pack.",
   "ctas": [
     {
-      "label": "Start mixing free",
+      "label": "Use the free tool",
       "href": "/",
-      "primary": true
+      "primary": false
+    },
+    {
+      "label": "Get Maker — first month $4",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "maker",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Maker yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "maker-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the Cloud Pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "cloud-pack",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick the plan that matches how often you separate tracks. The mixer itself is free on every one of them.",
+      "body": "Every plan below buys cloud renders. One render takes your two songs, separates them with a stronger cloud model and returns a WAV mix.",
       "items": [
         {
-          "title": "Free – the mixer, at $0",
-          "body": "The full two-song mixer: auto BPM and key detection, beat-matching, volume balance and an MP3 export of your mix. Runs on your own device, no account, no daily count."
+          "title": "Free — $0",
+          "body": "The full browser job: automatic BPM and key detection, one-tap tempo alignment, per-track volume and an MP3 export on your own device. No account, no count, and no charge. [Start free](/)."
         },
         {
-          "title": "Pro – for anyone separating tracks regularly",
-          "body": "$1 for your first month (new customers, one time), then $9 a month. Includes 10 separation exports a month."
+          "title": "Maker — $4 first month, then $9/mo",
+          "body": "~~$9~~ **$4** for your first month, then $9/mo for new customers. 30 cloud renders a month, each returning a separated, WAV-rendered mix."
         },
         {
-          "title": "Pro yearly – best value",
-          "body": "$7.50 a month, save 17% against monthly. Billed $90 yearly. Includes 10 separation exports a month, same as monthly Pro."
+          "title": "Maker, billed yearly — $7.50/mo",
+          "body": "Save 17% against paying monthly. Billed $90 yearly, 30 cloud renders a month."
         },
         {
-          "title": "Creator Pack – for one project",
-          "body": "$15 once. Includes 5 separation exports that never expire, so they wait until you need them."
+          "title": "Studio — $19/mo",
+          "body": "Billed monthly, cancel before renewal. 70 cloud renders a month for someone who keeps several mixes going."
+        },
+        {
+          "title": "Studio, billed yearly — $15.83/mo",
+          "body": "Save 17% against paying monthly. Billed $190 yearly, 70 cloud renders a month."
+        },
+        {
+          "title": "Cloud Pack — $12 once",
+          "body": "10 cloud renders that never expire, with no plan attached and nothing renews."
         }
-      ]
-    },
-    {
-      "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One table, the rows that actually differ.",
+      ],
       "table": {
-        "caption": "Free, Pro and Creator Pack side by side",
+        "caption": "Paid checkouts run through Stripe, with card and wallet payments.",
         "columns": [
-          "Free",
-          "Pro",
-          "Creator Pack"
+          "Plan",
+          "Pay today",
+          "Cloud renders",
+          "Renews"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$9/month, $1 first month"
+              "Maker monthly",
+              "$4 first month, then $9/mo",
+              "30 a month",
+              "Monthly"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "maker-monthly",
+            "observedAt": "2026-12-30"
           },
           {
             "cells": [
-              "Separation exports",
-              "None",
-              "10 a month"
+              "Maker yearly",
+              "$90",
+              "30 a month",
+              "Yearly"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "maker-yearly",
+            "observedAt": "2026-12-30"
           },
           {
             "cells": [
-              "Two-song mixer and MP3 export",
-              "Included, on your device",
-              "Included"
+              "Studio monthly",
+              "$19/mo",
+              "70 a month",
+              "Monthly"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "studio-monthly",
+            "observedAt": "2026-12-30"
           },
           {
             "cells": [
-              "Sign-in",
-              "Not needed",
-              "At purchase"
+              "Studio yearly",
+              "$190",
+              "70 a month",
+              "Yearly"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "studio-yearly",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Cloud Pack",
+              "$12",
+              "10 in total",
+              "Never"
+            ],
+            "status": "working",
+            "recordKey": "cloud-pack",
+            "observedAt": "2026-12-30"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-30"
       }
     },
     {
-      "id": "trust",
-      "title": "Payment and guarantees",
-      "body": "Payments run through Stripe with verified payment methods. [Refund and cancellation details](/refund/) and the [terms of use](/terms/) apply to every paid plan; questions before you buy go through the [contact form](/contact/)."
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Prices sit on the cards above. These rows are the differences.",
+      "table": {
+        "caption": "Free, Maker, Studio and the Cloud Pack",
+        "columns": [
+          "What",
+          "Free",
+          "Maker",
+          "Studio",
+          "Cloud Pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cloud renders",
+              "None",
+              "30 a month",
+              "70 a month",
+              "10, never expire"
+            ],
+            "status": "working",
+            "recordKey": "cmp-renders",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Vocal and instrumental separation",
+              "No",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-separation",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "WAV export",
+              "No",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-wav",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Where the result is made",
+              "Your device",
+              "Our server",
+              "Our server",
+              "Our server"
+            ],
+            "status": "working",
+            "recordKey": "cmp-where",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Needs an account",
+              "No",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-account",
+            "observedAt": "2026-12-30"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers to what buyers ask before checkout. Anything about how the tool itself works lives on the guide page."
-    }
-  ],
-  "faq": [
-    {
-      "question": "What exactly do I pay for?",
-      "answer": "Cloud stem separation: splitting a track into vocal and instrumental files on the site's server. You only pay when you need separated stems."
-    },
-    {
-      "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime. Cancelling stops the next charge and keeps your plan active until the end of the period you have paid for. Details are on the refund policy page."
-    },
-    {
-      "question": "What is the refund policy?",
-      "answer": "There is a time-limited money-back guarantee on paid plans, stated on the refund policy page and again at checkout. Write through the contact form with your purchase details and it gets handled."
-    },
-    {
-      "question": "Do Creator Pack exports expire?",
-      "answer": "No. The Creator Pack is a one-time $15 purchase with 5 separation exports that never expire, unlike Pro's 10 monthly exports, which reset each month."
-    },
-    {
-      "question": "Do unused monthly exports carry over?",
-      "answer": "No. Pro includes 10 separation exports a month, resetting at the start of each billing month. If you need exports spread across months, the Creator Pack never expires."
+      "body": "Answers to what buyers ask about money, not about the mix.",
+      "items": [
+        {
+          "title": "What exactly is one cloud render?",
+          "body": "One render takes the two songs you lined up, separates each into vocal and instrumental parts with a stronger cloud model, mixes them in tempo and returns a WAV file. It is the quality a device cannot reach on its own. Free MP3 exports never use a render, and there is no free cloud trial: renders are sold, never given away."
+        },
+        {
+          "title": "What happens when my monthly renders are used up?",
+          "body": "The tool tells you plainly that this month's allowance is used and offers the next step: a larger plan, or the free device path, which keeps working exactly as before. Renders reset at the start of each billing cycle."
+        },
+        {
+          "title": "How do I cancel a subscription?",
+          "body": "Cancel in the billing portal linked from your account, and access continues to the end of the period you already paid. Cancelling does not delete anything you have already exported. Details live on the [refund and cancellation policy](/refund/) page."
+        },
+        {
+          "title": "Can I get a refund?",
+          "body": "Yes, within the window and conditions the [refund policy](/refund/) states. If a charge went through that you did not intend, write to us through the form on the [contact page](/contact/) with the date and amount, and we will sort it out."
+        },
+        {
+          "title": "Do Cloud Pack credits expire?",
+          "body": "No. A pack is a one-time purchase of 10 renders with no plan attached, and the renders stay valid until you use them. The refund policy applies to a pack like any other purchase."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "Mashup Maker Pricing",
-        "url": "https://mashup-maker.online/pricing/"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Mashup Maker",
+            "item": "https://mashup-maker.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://mashup-maker.online/pricing/"
+          }
+        ]
       },
       {
-        "@type": "Product",
-        "name": "Mashup Maker Pro",
-        "description": "10 cloud separation exports a month.",
-        "offers": {
-          "@type": "Offer",
-          "price": "9.00",
-          "priceCurrency": "USD",
-          "url": "https://mashup-maker.online/pricing/"
-        }
-      },
-      {
-        "@type": "Product",
-        "name": "Mashup Maker Pro yearly",
-        "description": "10 cloud separation exports a month, billed yearly.",
-        "offers": {
-          "@type": "Offer",
-          "price": "90.00",
-          "priceCurrency": "USD",
-          "url": "https://mashup-maker.online/pricing/"
-        }
-      },
-      {
-        "@type": "Product",
-        "name": "Mashup Maker Creator Pack",
-        "description": "5 cloud separation exports, one-time purchase, never expire.",
-        "offers": {
-          "@type": "Offer",
-          "price": "15.00",
-          "priceCurrency": "USD",
-          "url": "https://mashup-maker.online/pricing/"
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What exactly is one cloud render?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One render takes the two songs you lined up, separates each into vocal and instrumental parts with a stronger cloud model, mixes them in tempo and returns a WAV file. Free MP3 exports never use a render, and renders are sold, never given away."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when my monthly renders are used up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool tells you plainly that this month's allowance is used and offers the next step: a larger plan, or the free device path. Renders reset at the start of each billing cycle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel in the billing portal linked from your account, and access continues to the end of the period you already paid. Details live on the refund and cancellation policy page."
+            }
+          }
+        ]
       }
     ]
   }

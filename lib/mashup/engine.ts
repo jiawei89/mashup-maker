@@ -378,9 +378,17 @@ export function wavBlobOf(buffer: AudioBuffer): Blob {
 }
 
 /** Offline mixdown at the current fader positions — the MP3 export's source. */
-export async function renderMix(a: AudioBuffer, b: AudioBuffer, gainA: number, gainB: number): Promise<AudioBuffer> {
+export async function renderMix(
+  a: AudioBuffer,
+  b: AudioBuffer,
+  gainA: number,
+  gainB: number,
+  offsetSec = 0,
+): Promise<AudioBuffer> {
   const sr = a.sampleRate;
-  const len = Math.ceil(Math.max(a.duration, b.duration) * sr);
+  // The fine offset places the second song: positive starts it later against
+  // the first song's downbeat, negative pulls it earlier under the first song.
+  const len = Math.max(1, Math.ceil(Math.max(a.duration, b.duration + offsetSec) * sr));
   const ctx = new OfflineAudioContext(2, len, sr);
   const ga = ctx.createGain();
   ga.gain.value = gainA;
@@ -393,7 +401,8 @@ export async function renderMix(a: AudioBuffer, b: AudioBuffer, gainA: number, g
   sb.buffer = b;
   sb.connect(gb).connect(ctx.destination);
   sa.start(0);
-  sb.start(0);
+  if (offsetSec >= 0) sb.start(offsetSec);
+  else sb.start(0, -offsetSec);
   return ctx.startRendering();
 }
 

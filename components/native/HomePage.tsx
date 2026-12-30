@@ -1,20 +1,20 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import MashupTool from "./MashupTool";
-import { LockFigure } from "./HowToMakeAMashupPage";
 import { renderCopy } from "./copy";
 import { SectionTable, type SectionTableShape } from "./SectionBlocks";
 import { FeedbackInvite } from "./FeedbackInvite";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
-// The home page: the first screen is the comp the design approved — one
-// compact headline line, then the alignment deck filling the screen, one lede
-// line under it. The sections below follow the copy's own order.
+// The home page, composed the way the design approved it: the first screen is
+// one compact headline line and the alignment deck, then a single lede line
+// under the tool. Below, each section takes the shape its job needs — steps
+// as numbered prose, pairs as two wide cards, limits as a quiet fact strip,
+// the action block ending back at the deck — while the sections keep the
+// copy's own order, so the Studio can reorder them without touching code.
 
-type FaqItem = { question: string; answer: string };
 type LooseItem = { title?: string; body?: string };
 
-type LooseFigure = { kind: "lock" | "faders"; caption: string };
 type LooseSection = {
   id: string;
   title: string;
@@ -23,38 +23,13 @@ type LooseSection = {
   items?: LooseItem[];
   steps?: LooseItem[];
   table?: SectionTableShape;
-  figure?: LooseFigure;
 };
-
-// Two per-track volume faders, drawn in code (teal / ochre — the palette's
-// two accents), beside "listen and adjust".
-function FadersFigure({ caption }: { caption: string }) {
-  return (
-    <figure
-      className="ss-figure"
-      role="img"
-      aria-label="Diagram of two per-track volume faders, one teal and one ochre, each with a handle part-way along its track"
-    >
-      <svg className="ss-wave" viewBox="0 0 720 170" aria-hidden="true" focusable="false">
-        <text x={20} y={30} fontSize={14} fontWeight={700} fill="#0E6B5C">TRACK 1</text>
-        <line x1={20} y1={62} x2={700} y2={62} stroke="#C7D2CB" strokeWidth={6} strokeLinecap="round" />
-        <rect x={430} y={44} width={18} height={36} rx={6} fill="#0E6B5C" />
-        <text x={20} y={110} fontSize={14} fontWeight={700} fill="#A87614">TRACK 2</text>
-        <line x1={20} y1={142} x2={700} y2={142} stroke="#C7D2CB" strokeWidth={6} strokeLinecap="round" />
-        <rect x={250} y={124} width={18} height={36} rx={6} fill="#A87614" />
-      </svg>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const sections = (content.sections ?? []) as LooseSection[];
-  const faq = (content as { faq?: FaqItem[] }).faq ?? [];
   const h1 = (content as { h1?: string }).h1 ?? content.title;
   const lede = (content as { heroText?: string }).heroText ?? "";
-  const lastUpdated = (content as { lastUpdated?: string }).lastUpdated ?? "";
 
   return (
     <>
@@ -76,66 +51,112 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           ) : null}
         </section>
 
-        {sections.map((s, i) => (
-          <section className="ss-section ss-reading" key={s.id} id={s.id}>
-            <h2>{s.title}</h2>
-            {s.lead ? <p className="ss-lede">{renderCopy(s.lead)}</p> : null}
-            {s.body ? <p>{renderCopy(s.body)}</p> : null}
-            {s.table ? <SectionTable table={s.table} /> : null}
-            {s.steps?.length ? (
-              <ol className="ss-stepsdoc">
-                {s.steps.map((step, j) => (
-                  <li key={j}>
-                    <strong>{step.title}</strong> {renderCopy(step.body ?? "")}
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {s.steps?.length ? (
-              <p>
-                Each of these steps is explained in detail in the beginner guide,{" "}
-                <a href="/how-to-make-a-mashup/">how to make a mashup</a>.
-              </p>
-            ) : null}
-            {s.items?.length ? (
-              <ul className="ss-points">
-                {s.items.map((item, j) => (
-                  <li key={j}>
-                    <strong>{item.title}</strong> {renderCopy(item.body ?? "")}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {s.figure?.kind === "lock" ? (
-              <LockFigure ariaLabel={s.figure.caption} caption={s.figure.caption} />
-            ) : null}
-            {s.figure?.kind === "faders" ? <FadersFigure caption={s.figure.caption} /> : null}
-          </section>
-        ))}
-
-        {faq.length ? (
-          <section className="ss-section ss-reading">
-            <h2>{t.faqHeading}</h2>
-            <div className="ss-faqlist">
-              {faq.map((f) => (
-                <details key={f.question}>
-                  <summary>{f.question}</summary>
-                  <p>{renderCopy(f.answer)}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        <section className="ss-section ss-reading ss-closing">
-          <p className="ss-lede">{t.closingLine}</p>
-          <a className="ss-primary ss-closing-cta" href="#tool">
-            {t.closingCta}
-          </a>
-          {lastUpdated ? (
-            <p className="ss-small">Last updated: {lastUpdated}</p>
-          ) : null}
-        </section>
+        {sections.map((s) => {
+          if (s.id === "pairing") {
+            // Two wide pair-shape cards, each carrying two of the items.
+            const items = s.items ?? [];
+            const pairs: LooseItem[][] = [];
+            for (let k = 0; k < items.length; k += 2) pairs.push(items.slice(k, k + 2));
+            return (
+              <section className="ss-section ss-reading" key={s.id} id={s.id}>
+                <h2>{s.title}</h2>
+                {s.body ? <p className="ss-lede">{renderCopy(s.body)}</p> : null}
+                <div className="ss-paircards">
+                  {pairs.map((pair, k) => (
+                    <div className="ss-paircard" key={k}>
+                      {pair.map((item) => (
+                        <div key={item.title}>
+                          <h3>{item.title}</h3>
+                          <p>{renderCopy(item.body ?? "")}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          }
+          if (s.id === "limits") {
+            // The quiet fact strip: what the page will not do — no counters.
+            return (
+              <section className="ss-section ss-reading" key={s.id} id={s.id}>
+                <h2>{s.title}</h2>
+                {s.body ? <p className="ss-lede">{renderCopy(s.body)}</p> : null}
+                <div className="ss-strip">
+                  <ul className="ss-facts">
+                    {(s.items ?? []).map((item) => (
+                      <li key={item.title}>
+                        <strong>{item.title}</strong>
+                        <span>{renderCopy(item.body ?? "")}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            );
+          }
+          if (s.id === "make-yours") {
+            // The action block: one teal button with the tool's own verb,
+            // linking back to the deck at #tool.
+            const step = s.steps?.[0];
+            return (
+              <section className="ss-section ss-closing" key={s.id} id={s.id}>
+                <h2>{s.title}</h2>
+                {s.body ? <p className="ss-lede">{renderCopy(s.body)}</p> : null}
+                <a className="ss-primary ss-closing-cta" href="#tool">
+                  {step?.title ?? t.closingCta}
+                </a>
+                {step?.body ? <p className="ss-small">{renderCopy(step.body)}</p> : null}
+              </section>
+            );
+          }
+          if (s.id === "faq") {
+            return (
+              <section className="ss-section ss-reading" key={s.id} id={s.id}>
+                <h2>{s.title}</h2>
+                {s.body ? <p className="ss-lede">{renderCopy(s.body)}</p> : null}
+                <div className="ss-faqlist">
+                  {(s.items ?? []).map((item) => (
+                    <details key={item.title}>
+                      <summary>{item.title}</summary>
+                      <p>{renderCopy(item.body ?? "")}</p>
+                    </details>
+                  ))}
+                </div>
+                <p className="ss-small ss-backtool">
+                  {t.closingLine} <a href="#tool">{t.closingCta}</a>
+                </p>
+              </section>
+            );
+          }
+          // Any section without a home-specific shape: the plain reading form.
+          return (
+            <section className="ss-section ss-reading" key={s.id} id={s.id}>
+              <h2>{s.title}</h2>
+              {s.lead ? <p className="ss-lede">{renderCopy(s.lead)}</p> : null}
+              {s.body ? <p>{renderCopy(s.body)}</p> : null}
+              {s.table ? <SectionTable table={s.table} /> : null}
+              {s.steps?.length ? (
+                <ol className="ss-stepsdoc">
+                  {s.steps.map((step, j) => (
+                    <li key={j}>
+                      <strong>{step.title}</strong> {renderCopy(step.body ?? "")}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {s.items?.length ? (
+                <ul className="ss-points">
+                  {s.items.map((item, j) => (
+                    <li key={j}>
+                      <strong>{item.title}</strong> {renderCopy(item.body ?? "")}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          );
+        })}
       </main>
       <SiteFooter config={config} />
     </>

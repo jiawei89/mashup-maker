@@ -1,36 +1,65 @@
 {
-  "title": "Terms of Use – Mashup Maker",
-  "description": "The rules for using Mashup Maker: you must hold the rights to the music you mix, the tool is provided as-is, and paid plans are sold under these terms.",
-  "h1": "Mashup Maker terms of use",
-  "heroText": "Using Mashup Maker means agreeing to three things: mix only music you have the rights to, treat the tool as provided without warranty, and accept the plan terms when you buy one.",
+  "title": "Mashup Maker Terms of Use",
+  "description": "The terms that govern your use of Mashup Maker: free browser mixing, paid cloud renders, your rights over the audio you upload, and our responsibilities.",
+  "h1": "Terms of Use",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "your-music-and-your-rights",
-      "title": "Your music and your rights",
-      "body": "You keep ownership of everything you upload or mix. You confirm that you hold the rights needed to process the files you give the tool. A mashup you release publicly, sell or monetise may require licences from the owners of the original recordings, and clearing those is your responsibility."
+      "id": "agreement",
+      "title": "The agreement",
+      "body": "These terms govern your use of mashup-maker.online. By using the site you accept them. If you do not accept them, do not use the site."
     },
     {
-      "id": "the-service-as-is",
-      "title": "The service is provided as-is",
-      "body": "Mashup Maker detects tempo and key automatically, but detection on unusual recordings can be wrong. The tool is offered without any warranty of fitness for a particular purpose, and the site is not liable for losses arising from your use of it or its results."
+      "id": "service",
+      "title": "What the service does",
+      "body": "Mashup Maker lets you mix two songs in your browser. It detects each track's BPM, aligns the two tempos, matches their beats, and blends them with a crossfade you can adjust, then exports the result as an MP3. This free mixing runs entirely on your own device. A paid plan adds cloud renders: a stronger cloud model separates the stems of each track and renders a higher-quality mix, delivered as a download."
     },
     {
-      "id": "plans-and-payments",
-      "title": "Paid plans and payments",
-      "body": "The free tool runs on your device with no sign-in. The paid plans add cloud separation exports and are described with their exact prices and allowances on the [pricing page](/pricing/). Buying a plan means paying the listed price for the listed period. Refunds follow the [refund policy](/refund/)."
+      "id": "your-audio",
+      "title": "Your audio and your rights",
+      "body": "You keep all rights to the files you load into the tool. You confirm you own the files or have permission to use them, and that your use of any mashup you make complies with the copyright law that applies to you. We claim no ownership of your audio or your results, and we do not listen to the files you mix on your device."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Do not use the site to process recordings you have no right to process, to break any law, or to attack the service itself. The owner can suspend access for abuse of the paid allowance or of the service."
+      "body": "Do not use the service to process audio you have no right to use, to infringe anyone's rights, or to attempt to disrupt, overload or reverse-engineer the site. Accounts and paid allowances are for one person and may not be shared or resold."
+    },
+    {
+      "id": "payments",
+      "title": "Payments and allowances",
+      "body": "Paid plans are billed through Stripe. A monthly plan renews each month and a yearly plan renews each year until you cancel; cancelling stops the next renewal and keeps your access to the end of the paid period. Monthly cloud render allowances reset at the start of each billing cycle and do not roll over. Cloud Pack credits are bought once and never expire. Refunds follow the Refund & Cancellation Policy."
+    },
+    {
+      "id": "availability",
+      "title": "Availability and changes",
+      "body": "We work to keep the tool available, but we offer it as is, without a promise that it will be uninterrupted or error-free. We may change or discontinue any part of the service, and we may update these terms; continued use after an update means you accept the updated terms."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the extent the law allows, Mashup Maker is not liable for indirect or consequential losses, or for how you use the audio you process. Our total liability for any claim connected to the service is limited to what you paid us in the twelve months before the claim."
+    },
+    {
+      "id": "contact-clause",
+      "title": "Questions",
+      "body": "Write to us through the form on the [contact page](/contact/) and include the email address you paid with if your question is about a plan."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the free tool have any limits I am agreeing to?",
+      "answer": "Yes. Free mixing runs on your own device and needs no account, and your files are never uploaded. The paid plans are only for cloud renders, which send your input to our server. These terms apply to both ways of using the site."
+    },
+    {
+      "question": "Can I publish the mashups I make?",
+      "answer": "That depends on the rights you hold over the songs you mixed, not on us. We give you the file; clearing the rights to release or monetise a mashup is your responsibility under the copyright law that applies to you."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Terms of Use – Mashup Maker",
-    "headline": "Mashup Maker terms of use",
+    "@type": "WebPage",
+    "name": "Terms of Use",
     "url": "https://mashup-maker.online/terms/",
     "publisher": {
       "@type": "Organization",

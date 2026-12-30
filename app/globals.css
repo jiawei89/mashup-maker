@@ -189,10 +189,15 @@ input[type="range"]:focus-visible { outline: 3px solid var(--secondary); outline
   padding: 4px 12px; font-size: 0.85rem; font-weight: 700; color: var(--text); white-space: nowrap;
 }
 .ss-chip.is-key { border-color: var(--secondary); color: var(--secondary); }
+.ss-mixline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
 .ss-vol { display: flex; align-items: center; gap: 10px; }
 .ss-vol label { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
 .ss-vol output { font-weight: 700; font-size: 0.85rem; min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
 .ss-hint { font-size: 0.85rem; color: var(--text-muted); }
+.ss-offset { display: flex; align-items: center; gap: 8px; }
+.ss-offset label { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
+.ss-offset input { inline-size: 84px; height: 40px; padding: 4px 10px; font-size: 0.9rem; text-align: right; font-variant-numeric: tabular-nums; }
+.ss-offset .ss-unit { font-size: 0.85rem; color: var(--text-muted); }
 
 /* The signed-in plan badge and Pro's stem-separation surface. */
 .ss-planbadge {
@@ -239,6 +244,7 @@ input[type="range"]:focus-visible { outline: 3px solid var(--secondary); outline
 .ss-seek { flex: 1 1 220px; min-width: 0; }
 .ss-time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
 .ss-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ss-savesas { margin: 0; font-size: 0.9rem; color: var(--text-muted); word-break: break-word; }
 .ss-moreoptions summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
 .ss-moreoptions[open] summary { color: var(--accent-active); }
 details > summary::-webkit-details-marker { display: none; }
@@ -394,6 +400,30 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
 .ss-faqlist details[open] summary { color: var(--accent); }
 .ss-faqlist details p { margin: 0; padding: 0 0 14px; }
 
+/* Home sections: pair cards and the quiet limits strip — fill only, one
+   tone step from the page ground, no outlines or shadows. */
+.ss-paircards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 4px; }
+.ss-paircard {
+  background: var(--surface); border-radius: var(--radius-panel);
+  padding: 26px 28px; display: flex; flex-direction: column; gap: 18px; min-width: 0;
+}
+.ss-paircard h3 { font-size: 17px; margin: 0 0 6px; }
+.ss-paircard p { margin: 0; }
+.ss-strip {
+  background: var(--surface); border-radius: var(--radius-panel);
+  padding: 26px 28px; margin-top: 4px;
+}
+.ss-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+.ss-facts li { display: flex; flex-direction: column; gap: 3px; }
+.ss-facts strong { font-size: 16px; }
+.ss-facts span { color: var(--text-muted); font-size: 15px; }
+.ss-backtool { color: var(--text-muted); }
+.ss-backtool a { color: var(--accent); font-weight: 700; }
+@media (max-width: 880px) {
+  .ss-paircards { grid-template-columns: 1fr; }
+  .ss-facts { grid-template-columns: 1fr; gap: 14px; }
+}
+
 /* ---------- inner pages: page head, doc sections ---------- */
 .ss-page { inline-size: 100%; margin-inline: auto; padding: 30px 0 0; }
 .ss-page h1 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 10px; }
@@ -401,48 +431,52 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--secon
 .ss-doc-section h2 { font-size: 20px; }
 
 /* ---------- pricing ---------- */
-.ss-pricing-head { padding-bottom: 6px; }
-.ss-billing { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
-.ss-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.ss-hero-pricing { padding-top: 26px; }
+.ss-hero-row { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.ss-hero-row h1 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.15rem); }
+.ss-billing {
+  display: inline-flex; align-items: center; gap: 3px; padding: 3px;
+  border: 1.5px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
+}
+.ss-billing button {
+  appearance: none; border: none; background: transparent; color: var(--text);
+  font: inherit; font-size: 0.92rem; font-weight: 700; padding: 7px 18px; min-height: 40px;
+  border-radius: calc(var(--radius-control) - 3px); cursor: pointer;
+}
+.ss-billing button:hover { color: var(--accent); }
+.ss-billing button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.ss-billing button[aria-pressed="true"]:hover { color: var(--on-accent); }
+.ss-billing button:focus-visible { outline: 3px solid var(--secondary); outline-offset: 1px; }
+.ss-pricing-lede { color: var(--text-muted); max-width: 62ch; margin: 10px 0 0; text-wrap: pretty; }
+.ss-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; align-items: stretch; }
 .ss-plan {
-  background: #F8FBF9; border: 1.5px solid transparent;
-  border-radius: var(--radius-panel); padding: 20px;
+  background: var(--surface); border: 1.5px solid transparent;
+  border-radius: var(--radius-panel); padding: 20px 20px 22px;
   display: flex; flex-direction: column; gap: 10px; min-width: 0;
 }
-.ss-plan.is-recommended { background: #FFFFFF; border-color: var(--accent); }
-/* Each column's billing sizes as selectable rows; the buy button below
-   follows the selected row. */
-.ss-plan-options { display: flex; flex-direction: column; gap: 8px; margin: 2px 0; }
-.ss-plan-option {
-  display: flex; flex-direction: column; gap: 2px; text-align: left;
-  border: 1.5px solid var(--line); border-radius: var(--radius-control);
-  background: var(--surface); padding: 10px 12px; cursor: pointer;
-  font-family: inherit; font-size: 0.9rem; color: var(--text);
-}
-.ss-plan-option.is-selected { border-color: var(--accent); background: #FFFFFF; }
-.ss-option-size { font-weight: 700; }
-.ss-option-price { font-weight: 600; }
-.ss-option-unit { color: var(--text-muted); font-size: 0.85rem; }
-/* Filled surfaces, not outlined boxes: one tone step from the page ground; the
-   recommended card carries the single accent outline. */
-.ss-plan-badge { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+.ss-plan-rec { background: #FFFFFF; border-color: var(--accent); }
+.ss-plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ss-plan-badge { font-size: 0.78rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
 /* Phone overflow safety: let every main-lane child shrink below its content. */
 main#main, main#main > * { min-width: 0; }
 .ss-section { min-width: 0; max-width: 100%; }
+/* ---------- pricing cards ---------- */
 .ss-plan h3 { margin: 0; font-size: 1.05rem; }
-.ss-plan-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.ss-plan-price .num { font-family: "Unbounded", Verdana, sans-serif; font-size: 2rem; color: var(--text); }
-.ss-plan-price .per { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
-.ss-plan p { margin: 0; color: var(--text); max-width: none; font-size: 0.95rem; }
-.ss-plan-cta {
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--accent); color: var(--on-accent); border: none;
-  border-radius: var(--radius-control); min-height: 44px; padding: 8px 24px;
-  font-weight: 700; font-family: inherit; font-size: 16px; text-decoration: none; cursor: pointer;
-}
-.ss-plan-cta:hover { background: var(--accent-hover); }
-.ss-plan-cta:active { background: var(--accent-active); }
-.ss-plan-cta[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.ss-plan-figure { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0; }
+.ss-plan-price { font-family: "Unbounded", Verdana, sans-serif; font-size: 2rem; font-weight: 700; color: var(--text); }
+.ss-plan-per { color: var(--text-muted); font-size: 0.95rem; font-weight: 600; }
+.ss-plan-figure s { color: var(--text-muted); font-size: 1.05rem; }
+.ss-plan-then { margin: 0; color: var(--text-muted); font-size: 0.92rem; font-weight: 600; }
+.ss-plan-body { color: var(--text); font-size: 0.95rem; }
+.ss-plan-body p { margin: 0; max-width: none; font-size: 0.95rem; color: var(--text); }
+.ss-plan-body a { color: var(--accent); font-weight: 600; }
+.ss-plan-save { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+.ss-plan-cta { display: inline-flex; align-items: center; justify-content: center; width: 100%; margin-top: auto; }
+@media (max-width: 1080px) { .ss-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ss-plans { grid-template-columns: 1fr; } }
+/* Comparison: the recommended plan's column carries one tint. */
+.ss-table .ss-col-tint { background: #E9F1EC; }
+.ss-table thead th.ss-col-tint { background: #DFECE5; }
 .ss-pack { margin-top: 18px; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); display: grid; align-items: center; gap: 20px; }
 .ss-pack h3 { margin: 0 0 8px; }
 .ss-table { width: 100%; border-collapse: collapse; background: var(--surface); }
@@ -501,7 +535,6 @@ main#main, main#main > * { min-width: 0; }
 .ss-feedback-dismiss:hover { color: var(--text); }
 
 @media (max-width: 900px) {
-  .ss-plans { grid-template-columns: 1fr; }
   .ss-pack { grid-template-columns: 1fr; }
   .ss-contact-wrap { grid-template-columns: 1fr; }
 }

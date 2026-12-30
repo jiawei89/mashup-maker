@@ -44,6 +44,8 @@ const primary = {
   volume: "Volume",
   volumeFirstLabel: "First song volume",
   volumeSecondLabel: "Second song volume",
+  offsetFineLabel: "Fine offset",
+  savesAs: "Saves as {name}",
 
   // the one primary action through its states
   addBoth: "Add both songs",
@@ -145,6 +147,8 @@ const primary = {
   billingYearly: "Yearly",
   planRecommended: "Recommended",
   planFeatureCol: "Feature",
+  planSaveYearly: "Saves {usd} a year against paying monthly",
+  packNoRenew: "One-time purchase — nothing renews.",
 
   // account page (no content file; the page's own words)
   accountIntro:

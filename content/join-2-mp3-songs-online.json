@@ -1,94 +1,120 @@
 {
-  "title": "Join 2 MP3 Songs Online Free – Combine Two Tracks",
-  "description": "Combine two MP3 files into one track in your browser. No upload, no sign-up: automatic tempo and key detection, one-tap beat matching, and a single MP3 download.",
-  "h1": "Join 2 MP3 Songs Online",
-  "heroText": "Two MP3 files in, one MP3 file out. This page joins two songs into a single track, and it runs on the same engine as the Mashup Maker homepage: the work happens on your own device, so nothing is uploaded and there is no account to make. Load both songs, line up their beats with one tap, set how loud each one sits, and download the combined file.",
+  "title": "Join 2 MP3 Songs Online Free – No Sign-Up, No Upload",
+  "description": "Join two MP3 songs online, free, with no sign-up and nothing uploaded. The tool matches their tempo, plays them as one mix and saves the result as an MP3 in your browser.",
+  "h1": "Join 2 MP3 songs online free",
+  "heroText": "Yes, you can join two MP3 songs right here, free, with no account: add the files, and the tool lines up their tempos so the two songs play as one continuous mix, then saves the join as a single MP3. Everything happens in your browser — the files are never uploaded to any server, and the finished MP3 comes straight off your own device.",
   "ctas": [
     {
-      "label": "Learn to blend them into a mashup",
-      "href": "/how-to-make-a-mashup/"
+      "label": "Join my two songs now",
+      "href": "/",
+      "primary": true
     },
     {
-      "label": "Browse mashup examples",
-      "href": "/mashup-songs/"
+      "label": "See the paid plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "load-and-detect",
-      "title": "Load both songs, read the numbers",
-      "body": "The page has two separate file inputs, one per song. Drop an MP3 into each and both waveforms render on screen, so you can see the shape and length of each track before doing anything. As soon as both files have loaded, the engine analyses them and shows the facts it found: no guessing, and no values on this page before your files are in.",
-      "items": [
+      "id": "how-it-works",
+      "title": "What happens when you join two songs here",
+      "body": "A join that just butts two files together sounds like two files. This one makes the pair agree first.",
+      "steps": [
         {
-          "title": "Tempo in BPM, per track",
-          "body": "Each song's tempo is detected automatically and shown as its BPM number, so you know going in how far apart the two songs sit and how much stretching the second one will need."
+          "title": "Add the two MP3s",
+          "body": "Drop both files into the tool on the home page. Each loads as its own track, decoded on your device."
         },
         {
-          "title": "Musical key, with the pitch offset",
-          "body": "Each track's key is detected too, shown together with its pitch measured in cents, so a song that sits slightly off a clean key still reads as a precise value rather than a rounded guess."
+          "title": "Let the tool match them",
+          "body": "It detects each song's tempo and key, and one tap brings both to the same speed — so the second song enters in time instead of stumbling in."
+        },
+        {
+          "title": "Set the handover and save",
+          "body": "Adjust each track's volume so the first song eases out as the second comes in, then export the joined mix as one MP3 file."
         }
       ]
     },
     {
-      "id": "beat-match",
-      "title": "Beat matching, one tap",
-      "body": "With both songs loaded, one tap on the beat-match button does the alignment: the second song is slowed or sped up until its beats line up with the first. It is the same control the homepage tool uses, and it replaces the manual stretch-and-check loop you would do by hand. Preview the result straight away and you will hear the two drum patterns lock instead of drifting."
-    },
-    {
-      "id": "volume-balance",
-      "title": "Set how the two sit together",
-      "body": "Each of the two songs has its own volume slider, adjusted before export. Pull one down when you want the other to carry the section, or keep them even for a straight back-to-back join. Every move is audible in the preview, so you set the balance by ear rather than by numbers, and whatever you settled on is what gets exported."
-    },
-    {
-      "id": "export",
-      "title": "One MP3, yours to keep",
-      "body": "The finished join is exported as a single MP3 file that downloads to your device and is yours to keep, share or cut up further. Rendering runs on your device, so longer files take a little longer to process while the page stays open. Two songs in, two inputs, two sliders: the tool is built around exactly one pair of tracks, which is what this job needs."
-    },
-    {
-      "id": "checklist",
-      "title": "Check the join works, step by step",
-      "body": "These are the checks that confirm the join end to end, and they double as a quick walkthrough if you want to see what the tool does before you commit to a track pair. Run them in order on any two MP3s:",
+      "id": "the-promise-and-its-edge",
+      "title": "The promise, and where it ends honestly",
+      "body": "This page's search promises free, online, no sign-up. Here is exactly what that buys and what it does not.",
       "items": [
         {
-          "title": "Load both files",
-          "body": "Drop one MP3 into each of the two inputs. Confirm that both waveforms render and that a tempo and key value appears for each track."
+          "title": "Free and account-free, truly",
+          "body": "No sign-up, no daily count, no watermark. Joining runs on your own device and costs nothing."
         },
         {
-          "title": "Tap the beat-match button",
-          "body": "Confirm that the second track's tempo changes to line up with the first, and that the preview no longer drifts out of time."
+          "title": "Online means in your browser",
+          "body": "Nothing is installed and nothing is uploaded — the work happens on the page you opened."
         },
         {
-          "title": "Move each volume slider",
-          "body": "Adjust each track's volume in turn and hear the difference in the preview, confirming the balance is under your control before export."
+          "title": "The result is an MP3",
+          "body": "The joined file downloads as an MP3. A WAV export and cloud rendering on a stronger model are part of the paid plans — the same split Song Mashup Maker draws between its free preview and its paid WAV exports ([its pricing page](https://song-mashup-maker.com/pricing/), read 2026-12-30)."
         },
         {
-          "title": "Export the MP3",
-          "body": "Run the export and confirm the download completes and the file contains both songs joined in order."
+          "title": "Two songs, not a playlist",
+          "body": "The tool joins two tracks into one mix. Stitching a ten-song set is a DJ playlist job, not this tool's."
         }
       ]
     },
     {
-      "id": "beyond-joining",
-      "title": "From a joined track to a full mashup",
-      "body": "Joining puts two songs together in sequence with their beats aligned. A mashup goes one step further and blends the two songs playing at the same time, so one song's vocal rides over the other's instrumental. The same tool that joins your two MP3s on this page does that too: load the pair, beat-match, balance the volumes with a crossfade, and export. The [step-by-step guide](/how-to-make-a-mashup/) walks through the full blend, [famous examples](/mashup-songs/) give you pairing ideas, and the [track mixer page](/song-mixer/) explains what a simple mixer does differently from a mashup. When you are ready, the button below takes you back to the tool on this page to join your two songs."
+      "id": "good-uses",
+      "title": "Where a two-song join is the right tool",
+      "body": "Plenty of real jobs are exactly two files.",
+      "items": [
+        {
+          "title": "A demo or audition cut",
+          "body": "Two pieces into one file you can send, with the tempo already matched so the seam does not show."
+        },
+        {
+          "title": "A practice backing",
+          "body": "A drum loop joined under a song for rehearsal, the two locked to one tempo."
+        },
+        {
+          "title": "A quick social clip",
+          "body": "A short intro song flowing into the main track for a video, exported as one MP3 you hand to your editor."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "What do the cents next to the key mean?",
-      "answer": "A cent is a unit of pitch: 100 cents make up one semitone. The tool shows each track's detected pitch offset in cents rather than snapping it to the nearest key name, so you can see when a song sits slightly sharp or flat of a clean key before you decide how the pair fits together."
+      "question": "Is it really free to join two MP3 songs here?",
+      "answer": "Yes. The join runs in your browser on your own device, with no sign-up, no usage count and no cost, and the joined file downloads as a single MP3."
+    },
+    {
+      "question": "Are my MP3 files uploaded anywhere?",
+      "answer": "No. Joining happens entirely on your device. Only a paid cloud render sends a file to a server, and that is a separate, clearly labelled option."
+    },
+    {
+      "question": "What formats can I join?",
+      "answer": "Add common audio files — MP3 is the usual one. The joined result is saved as an MP3. A WAV export belongs to the paid cloud plans."
     },
     {
       "question": "Can I join more than two songs?",
-      "answer": "No. The tool takes exactly two tracks, one into each input, and that is what this job needs: two songs joined into one file. If you want to layer or blend the same two songs on top of each other instead of joining them, that is the same tool's mashup mode."
+      "answer": "The tool works with two tracks — that is what a mashup join is. For longer sequences, join in pairs and assemble the pairs in an editor."
     },
     {
-      "question": "Does the join extract or separate vocals?",
-      "answer": "No. Vocal or stem separation is not part of this tool. Joining keeps both songs whole and lines up their beats; nothing is pulled apart or removed from either track."
-    },
-    {
-      "question": "Is joining two songs the same as making a mashup?",
-      "answer": "Not quite. A join places the two tracks together in sequence, with the second one's beats matched to the first so the handover is clean. A mashup plays both songs at the same time as one blended track. The tool on this page does the join, and the same engine handles the full blend when you want it."
+      "question": "Why do my joined songs sound out of sync?",
+      "answer": "Almost always a tempo gap: the second song entered at its own speed. Run the tempo alignment tap before the join, and the two stay in step."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Mashup Maker",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker",
+      "url": "https://mashup-maker.online/"
+    }
+  }
 }

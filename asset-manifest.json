@@ -1,13 +1,22 @@
 {
   "available": [
-    "/images/entities/price.svg",
-    "/images/entities/separation-exports.svg",
-    "/images/entities/two-song-mixer-and-mp3-export.svg",
-    "/images/entities/sign-in.svg",
-    "/images/entities/club-house-1983.svg",
-    "/images/entities/beats-international-1990.svg",
-    "/images/entities/ecc-1994.svg",
-    "/images/entities/bootleg-scene-2000s.svg"
+    "/images/mashup-dancefloor.png",
+    "/images/vision-manifest.json",
+    "/images/entities/maker-monthly.svg",
+    "/images/entities/maker-yearly.svg",
+    "/images/entities/studio-monthly.svg",
+    "/images/entities/studio-yearly.svg",
+    "/images/entities/cloud-pack.svg",
+    "/images/entities/cmp-renders.svg",
+    "/images/entities/cmp-separation.svg",
+    "/images/entities/cmp-wav.svg",
+    "/images/entities/cmp-where.svg",
+    "/images/entities/cmp-account.svg",
+    "/images/entities/vocal-over-official-instrumental.svg",
+    "/images/entities/same-tempo-cousins.svg",
+    "/images/entities/genre-swap.svg",
+    "/images/entities/chorus-over-verse.svg",
+    "/images/entities/a-cappella-over-anything.svg"
   ],
   "missing": []
 }

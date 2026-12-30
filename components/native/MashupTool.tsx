@@ -137,6 +137,8 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const [listen, setListen] = useState<Listen>("mashup");
   const [gainA, setGainA] = useState(1);
   const [gainB, setGainB] = useState(1);
+  // Fine offset in seconds: positive starts the second song later.
+  const [offsetFine, setOffsetFine] = useState(0);
   const [quality, setQuality] = useState(192);
   const [exportPct, setExportPct] = useState<number | null>(null);
   const [exportDone, setExportDone] = useState<string | null>(null);
@@ -162,6 +164,12 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   // The tool reader reads a finished interaction from data-state="result"
   // (terminal values: result/success/error); "ready"/"hint" are internal names.
   const state = shown && playing ? "playing" : phase === "ready" || phase === "hint" ? "result" : phase;
+
+  // The export's file name, shown before the run so the visitor knows what arrives.
+  const exportName = useMemo(() => {
+    const slug = (n: string) => n.replace(/\.[^.]+$/, "").replace(/[^\w.-]+/g, "-").slice(0, 40);
+    return `${slug(a?.analysis?.name ?? "song")}-x-${slug(b?.analysis?.name ?? "song")}-mashup.mp3`;
+  }, [a, b]);
 
   const setLane = useCallback((slot: Slot, lane: Lane | null) => {
     const apply = (prev: Lane | null): Lane | null => {
@@ -297,7 +305,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
       setDone({ read: true, detect: true, align: true, render: false });
       setProgress(65);
       await new Promise((r) => setTimeout(r, 30));
-      const mix = await renderMix(bufA, al.buffer, gainA, gainB);
+      const mix = await renderMix(bufA, al.buffer, gainA, gainB, offsetFine);
       const url = URL.createObjectURL(wavBlobOf(mix));
       setResult({ mixUrl: url, alignment: al, durationSec: mix.duration });
       setDone({ read: true, detect: true, align: true, render: true });
@@ -318,7 +326,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
     if (!bufA || !bufB) return;
     pendingSeek.current = audioRef.current?.currentTime ?? null;
     try {
-      const mix = await renderMix(bufA, bufB, gainA, gainB);
+      const mix = await renderMix(bufA, bufB, gainA, gainB, offsetFine);
       const url = URL.createObjectURL(wavBlobOf(mix));
       setResult((r) => {
         if (r) URL.revokeObjectURL(r.mixUrl);
@@ -327,7 +335,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
     } catch {
       /* keep the last good result */
     }
-  }, [gainA, gainB]);
+  }, [gainA, gainB, offsetFine]);
 
   useEffect(() => {
     if (!result) return;
@@ -338,7 +346,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
     const h = window.setTimeout(() => void remix(), 350);
     return () => window.clearTimeout(h);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gainA, gainB]);
+  }, [gainA, gainB, offsetFine]);
 
   // Source follows the listen toggle.
   const srcUrl =
@@ -377,11 +385,9 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
     setError(null);
     setReason(null);
     try {
-      const mix = await renderMix(bufA, bufB, gainA, gainB);
+      const mix = await renderMix(bufA, bufB, gainA, gainB, offsetFine);
       const blob = await encodeMp3(mix, quality, (f) => setExportPct(Math.round(f * 100)));
-      const base = (a?.analysis?.name ?? "song").replace(/\.[^.]+$/, "").replace(/[^\w.-]+/g, "-").slice(0, 40);
-      const second = (b?.analysis?.name ?? "song").replace(/\.[^.]+$/, "").replace(/[^\w.-]+/g, "-").slice(0, 40);
-      const name = `${base}-x-${second}-mashup.mp3`;
+      const name = exportName;
       const href = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = href;
@@ -554,7 +560,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             max={150}
             step={5}
             value={Math.round(gainA * 100)}
-            data-tool-input="vol1"
+            data-tool-input="volume-a"
             onChange={(e) => setGainA(Number(e.target.value) / 100)}
           />
           <output htmlFor="vol-a">{Math.round(gainA * 100)}%</output>
@@ -568,10 +574,26 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             max={150}
             step={5}
             value={Math.round(gainB * 100)}
-            data-tool-input="vol2"
+            data-tool-input="volume-b"
             onChange={(e) => setGainB(Number(e.target.value) / 100)}
           />
           <output htmlFor="vol-b">{Math.round(gainB * 100)}%</output>
+        </div>
+        <div className="ss-offset">
+          <label htmlFor="offset-fine">{t.offsetFineLabel}</label>
+          <input
+            id="offset-fine"
+            type="number"
+            min={-2}
+            max={2}
+            step={0.05}
+            value={offsetFine}
+            data-tool-input="offset-fine"
+            onChange={(e) => setOffsetFine(Math.max(-2, Math.min(2, Number(e.target.value) || 0)))}
+          />
+          <span className="ss-unit" aria-hidden="true">
+            s
+          </span>
         </div>
       </div>
 
@@ -757,6 +779,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             </button>
             {exportDone ? <span className="ss-exportdone">{exportDone}</span> : null}
           </div>
+          <p className="ss-savesas">{formatMessage(t.savesAs, { name: exportName })}</p>
           {paidPlan ? (
             <div className="ss-sep">
               <p className="ss-sep-title">{t.sepTitle}</p>
@@ -898,7 +921,7 @@ function LaneColumn({
           className="ss-file"
           type="file"
           accept={AUDIO_ACCEPT}
-          data-tool-input={slot === "a" ? "g1" : "g2"}
+          data-tool-input={slot === "a" ? "track-a" : "track-b"}
           aria-labelledby={`lane-label-${slot}`}
           onChange={(e) => {
             onPick(e.target.files?.[0]);

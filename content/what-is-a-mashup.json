@@ -1,16 +1,16 @@
 {
-  "title": "Mashup Maker – What Is a Mashup Song? Definition and Examples",
-  "description": "A mashup song blends two tracks into one: one song's vocal track over another's instrumental. See how it works, famous examples, and make your own free in your browser.",
-  "h1": "What Is a Mashup Song?",
-  "heroText": "A mashup song takes two existing recordings and plays them at the same time as one new track: usually the vocal track of one song over the instrumental of another, with the tempo and key lined up so they fit. The form grew out of club and internet culture in the late 1990s and 2000s, and it is one of the few remix styles where you use the original recordings untouched instead of re-recording them.",
+  "title": "What Is a Mashup? Meaning, How It Works, Examples",
+  "description": "A mashup blends two songs into one: the vocals of one over the music of another, matched in tempo and key. What makes one work, with examples and techniques.",
+  "h1": "What is a mashup? Meaning and examples",
+  "heroText": "A mashup is one new track made from two existing songs: the voice of one laid over the music of the other, with the two matched in speed and key so they sound written for each other. Done well, the listener hears one song that never existed. Done badly, they hear two songs arguing.",
   "ctas": [
     {
-      "label": "Make a mashup now",
+      "label": "Try making one now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Read the step-by-step guide",
+      "label": "How to make a mashup",
       "href": "/how-to-make-a-mashup/",
       "primary": false
     }
@@ -18,181 +18,101 @@
   "sections": [
     {
       "id": "definition",
-      "title": "The definition",
-      "body": "The word covers any track built by blending two or more pre-recorded songs. Writers also call it a blend, a bootleg or bastard pop. What separates it from a normal remix is the source material: a mashup keeps both originals intact and simply layers them.",
-      "items": [
-        {
-          "title": "One vocal, one instrumental",
-          "body": "The classic recipe lifts the vocal track from one song and lays it over the instrumental track of another. Because both parts come from finished, professional recordings, the result can sound like a real release."
-        },
-        {
-          "title": "Tempo and key have to match",
-          "body": "Two songs recorded at different speeds clash within seconds. A mashup changes the tempo of one song and, where needed, shifts its key so the two lock together. This is the step most of the work goes into."
-        },
-        {
-          "title": "Both originals stay whole",
-          "body": "Nothing is re-played or re-sung. That is why a mashup can be made in minutes from two MP3 files, and why the craft is in the pairing: picking two songs that were never recorded together but sound like they were."
-        },
-        {
-          "title": "Other names you will see",
-          "body": "Blend, bootleg, bastard pop, mesh and mash-up all describe the same idea. Producers also say A-capella-versus-instrumental, or A vs B, when one full vocal sits on one full instrumental."
-        }
-      ],
-      "table": {
-        "caption": "Milestones in mashup history",
-        "columns": [
-          "Year",
-          "Track",
-          "Why it matters"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "1983",
-              "Club House – Do It Again Medley with Billie Jean",
-              "Steely Dan's tune under Michael Jackson's vocals; one of the first mashups released commercially, reaching number 11 in the UK"
-            ],
-            "status": "working",
-            "recordKey": "club-house-1983",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Mashup_(music)"
-          },
-          {
-            "cells": [
-              "1990",
-              "Beats International – Dub Be Good to Me",
-              "Re-recorded SOS Band vocals over The Clash's bassline; the first mashup with real mainstream success, a UK number one"
-            ],
-            "status": "working",
-            "recordKey": "beats-international-1990",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Mashup_(music)"
-          },
-          {
-            "cells": [
-              "1994",
-              "Evolution Control Committee – Whipped Cream Mixes",
-              "Public Enemy vocals over Herb Alpert; widely called the first modern mashup tracks"
-            ],
-            "status": "working",
-            "recordKey": "ecc-1994",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Mashup_(music)"
-          },
-          {
-            "cells": [
-              "2000s",
-              "The internet bootleg scene",
-              "File sharing and forums turned the form into a global hobby genre, with clubs in London, New York and Berlin staging mashup nights"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "bootleg-scene-2000s",
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Mashup_(music)"
-          }
-        ],
-        "lastCheckedAt": "2026-12-28"
-      }
+      "title": "The short definition",
+      "body": "Two songs in, one song out. Usually the vocal of track A rides the instrumental of track B; sometimes the two full songs trade verses. Mashups spread through DJ culture and became a mainstream format in the 2000s, when producers began releasing album-length collages of pop hits cut against each other."
     },
     {
-      "id": "how-one-is-made",
-      "title": "How a mashup is made",
-      "body": "Every mashup goes through the same four moves, whether it is built in a full studio or in a browser. Mashup Maker automates the two hardest ones.",
-      "steps": [
+      "id": "why-some-work",
+      "title": "Why some mashups work and most don't",
+      "body": "Two technical conditions decide almost everything, and both are measurable.",
+      "items": [
         {
-          "title": "Pick the pair",
-          "body": "Look for two songs whose melodies sit in compatible keys and whose moods fit. Opposites can work, but the closer the harmonic distance, the easier the rest is."
+          "title": "Tempo matching",
+          "body": "The two songs must run at the same speed. A difference of a few beats per minute is enough to make a pair unlistenable, so every mashup starts by aligning tempos."
         },
         {
-          "title": "Match the tempo",
-          "body": "One song is stretched or compressed until both run at the same speed. Mashup Maker detects the BPM of both files automatically and aligns them with one tap."
+          "title": "Harmonic mixing",
+          "body": "The songs must agree on key. When the vocal sits in C major and the backing in E minor, every note collides. DJs pick pairs whose keys are related, a practice called harmonic mixing."
         },
         {
-          "title": "Match the key",
-          "body": "If the vocal track and the instrumental sit in different keys, one is transposed. The tool detects the key of each file for you, so you can see the mismatch before you commit to it."
-        },
-        {
-          "title": "Blend and level",
-          "body": "Adjust the volume of each track so one carries the other, and use a crossfade to bring songs in and out instead of cutting between them. Then export the finished mix as an MP3."
+          "title": "Arrangement",
+          "body": "Beyond the numbers, the songs must take turns sensibly. A chorus over a chorus fights for attention; a chorus over a verse leaves each room to be heard."
         }
       ]
     },
     {
-      "id": "legal",
-      "title": "Are mashups legal?",
-      "body": "In the United States, mashups are considered transformative works and may find protection from copyright claims under the fair use doctrine. That protection is a legal argument, not a guarantee: rights holders can still object, and rules differ by country. Most people making mashups for fun share them for free rather than selling them.",
+      "id": "techniques",
+      "title": "The techniques behind the sound",
+      "body": "Four words cover most of the craft, and each is something the numbers decide first.",
       "items": [
         {
-          "title": "Two copyrights, two owners",
-          "body": "A mashup uses one song's recording and often a second songwriter's composition, so clearance can involve more than one rights holder."
+          "title": "Pitch shift",
+          "body": "Changing a song's speed changes its pitch: speed up a track and its voice rises. Small shifts stay musical; large ones sound like a cartoon. That is why mashup makers prefer pairs already close in tempo."
         },
         {
-          "title": "Fair use is a defence, not a permit",
-          "body": "Courts weigh purpose, amount used and market effect case by case. Non-commercial sharing is the safest posture, and it is how nearly all famous mashups circulate."
+          "title": "Stem separation",
+          "body": "Splitting a finished song back into vocals, drums and bass. It lets you mash a vocal against a song that never had an instrumental version. The separation itself is heavy work — this tool runs it entirely in your browser with no server upload, the same capability Lacuna builds its studio around ([lacuna.fm](https://www.lacuna.fm), read 2026-12-30)."
+        },
+        {
+          "title": "Crossfade",
+          "body": "Sliding from one song into the other by lowering the first as the second rises, instead of cutting hard between them."
+        },
+        {
+          "title": "Layering",
+          "body": "Playing both songs at once for a whole section, each holding its own frequency range: one voice up front, one bassline underneath."
         }
       ]
     },
     {
-      "id": "start",
-      "title": "Make your first one today",
-      "body": "You do not need a studio or paid software to understand a mashup by making one. Mashup Maker runs in your browser, takes two audio files, handles the tempo and key detection for you, and exports an MP3. Nothing is uploaded: the mix is built on your own device.",
+      "id": "examples",
+      "title": "Kinds of mashup you will recognise",
+      "body": "A few formats account for most of what gets shared.",
       "items": [
         {
-          "title": "Free, no sign-up",
-          "body": "The core tool is free to use on the first screen, with no account needed."
+          "title": "Vocal over instrumental",
+          "body": "The classic: one singer's voice on another act's backing track. This is what the tool on the home page builds fastest, because the two full songs carry their own parts."
         },
         {
-          "title": "Where to go next",
-          "body": "Follow the [step-by-step guide](/how-to-make-a-mashup/) for your first mix, browse [famous examples](/mashup-songs/) for pairing ideas, or see how a mashup differs from what a [simple track mixer](/song-mixer/) does."
+          "title": "The medley",
+          "body": "Many songs cut into one continuous mix, each appearing for a few bars. More an edit than a mashup, but it shares the same tempo-matching spine."
+        },
+        {
+          "title": "Genre swap",
+          "body": "A pop vocal set over a rock backing, or a rap verse over a dance beat. Works when the tempos can meet; the key match carries the rest."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "What makes two songs work well together in a mashup?",
-      "answer": "The two songs need to sit in compatible musical keys and at tempos close enough to align without sounding stretched. Songs sharing a key, or keys a short distance apart, blend cleanly; the vocal of one should also leave space in the other's instrumental. Tools that detect BPM and key, like Mashup Maker, show you the match before you commit."
+      "question": "What does mashup mean in music?",
+      "answer": "A mashup is a track created by combining two existing songs so they play as one — most often the vocal of one song over the instrumental of another, matched in tempo and key."
     },
     {
-      "question": "Is a mashup the same as a remix?",
-      "answer": "No. A remix rebuilds a single song with new production, edits or added parts. A mashup keeps two finished recordings intact and plays them together, changing only tempo and key where needed. That is why a mashup can be made from two MP3 files in minutes, while a remix usually starts from stems or a session."
+      "question": "Is making a mashup legal?",
+      "answer": "The recordings usually belong to someone, and releasing a mashup commercially needs permission from the rights holders. Making one for private practice with files you have rights to use is a normal way to learn."
     },
     {
-      "question": "Can I sell a mashup I make?",
-      "answer": "Selling one is risky. Both original recordings are copyrighted, and fair use in the United States is a defence argued case by case, not a licence. Nearly all well-known mashups circulate free. If you want to release one commercially, you need clearance from the rights holders of both songs first."
+      "question": "Do mashups have to keep the original key?",
+      "answer": "No, but the two songs must agree with each other. Producers either pick songs in related keys or accept the small pitch change that comes with tempo changes."
     },
     {
-      "question": "Do I need software to make a mashup?",
-      "answer": "No. Mashup Maker runs entirely in your browser: you drop in two audio files, it detects the BPM and key of each, aligns the tempo with one tap, and exports the mix as an MP3. There is nothing to install, no account to create, and your files stay on your device."
+      "question": "What software do I need to make a mashup?",
+      "answer": "For a first mashup, a browser tool is enough: Mashup Maker detects tempo and key, aligns the songs and exports the mix without installing anything. Full production suites exist for deeper editing."
     },
     {
-      "question": "Where can I hear famous mashup songs?",
-      "answer": "Start with the classics listed above, then browse the site's examples of mashup songs for the pairings producers still reference. Hearing how a vocal track sits on a foreign instrumental is the fastest way to understand what the form can do."
+      "question": "Why do mashups go out of tune sometimes?",
+      "answer": "Because the pair's keys were never checked. Speeding a song up also shifts its pitch, so an aggressive tempo change can push a song out of tune with its partner."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "What Is a Mashup Song? Definition and Examples",
-    "description": "A mashup song blends two existing recordings into one track, usually a vocal track over another song's instrumental.",
-    "author": {
-      "@type": "Organization",
-      "name": "Mashup Maker"
-    },
+    "headline": "What is a mashup? Meaning and examples",
     "publisher": {
       "@type": "Organization",
       "name": "Mashup Maker",
       "url": "https://mashup-maker.online/"
-    },
-    "mainEntityOfPage": "https://mashup-maker.online/what-is-a-mashup/"
+    }
   }
 }

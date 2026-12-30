@@ -17,6 +17,8 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-30 · Home first-screen draft (four states: empty/ready/working/done, light-field tool card) is written and source-checks clean but still unrendered; render it first when the Cloudflare browser returns, then pixel QA. — why: run (2026-12-30 design): render_draft again returned owner_browser_unavailable; self_check_draft passed on the stored draft. (from run_fd634d6c-46b)
+- 2026-12-30 · 本站 render_draft 在设计阶段不可用（owner_browser_unavailable/cloud_browser_held）：首屏图未渲染，仅源级 self_check_draft 通过；恢复后须先补渲染首屏四态（empty/ready/working/done）再做像素级 QA。 — why: 两次调用均返回 owner_browser_unavailable（业主本月 Cloudflare 浏览器额度用尽）；草稿已存档，后续编辑走 edits。 (from run_dd56c725-0fa-design)
 - 2026-12-28 · QA keeps finding: real-use-run:mashup-tool: missing sample input [data-tool-input="g1"], in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_2f36fe9b-694-infra-qa)
 - 2026-12-28 · QA keeps finding: real-use-regressed:mashup-tool:run: the live version's real-use run of this tool passed and this change fails it. Put that run back. — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_2f36fe9b-694-infra-qa)
 
