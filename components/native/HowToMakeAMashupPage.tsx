@@ -17,8 +17,10 @@ type LooseSection = { id: string; title: string; body?: string; items?: LooseIte
 
 export default function HowToMakeAMashupPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
+  // This component renders content/how-to-make-a-mashup.json, whose h1 is
+  // part of the page's contract, so the cast keeps it required.
   const c = content as {
-    h1?: string;
+    h1: string;
     heroText?: string;
     ctas?: ArticleCta[];
     sections?: LooseSection[];
