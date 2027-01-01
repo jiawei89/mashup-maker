@@ -46,6 +46,11 @@
       ]
     },
     {
+      "id": "mashup-vs-multitrack",
+      "title": "Song mashup vs. multi-track mixing",
+      "body": "A mashup blends two complete finished songs: the tool detects each track's key and tempo and aligns them automatically, so the two recordings lock together as they are. Multi-track mixing is a different workflow entirely: a studio or DAW session with dozens of separate tracks, plugins and a timeline, where an engineer balances and edits each part by hand. Mashup Maker deliberately does the former, not the latter — it takes whole songs as input and does the alignment for you, with no timeline to learn and no plugins to install."
+    },
+    {
       "id": "what-makes-one-good",
       "title": "What separates a good mashup from a mess",
       "body": "Technique is table stakes. The mashups people remember make a claim: two songs that nobody would have put together turn out to belong together. That is a taste decision, not a technical one, which is why the tool handles the technical part and leaves the choice of songs to you."
@@ -73,6 +78,14 @@
     {
       "question": "Can I make a mashup without music software skills?",
       "answer": "Yes, if the tool does the technical moves for you. The hard parts are key matching and tempo sync, and Mashup Maker detects both automatically, then aligns the tracks with one tap. Choosing which two songs to combine stays your creative decision."
+    },
+    {
+      "question": "Is a mashup the same as a remix?",
+      "answer": "No. A mashup combines two existing finished songs — one track's vocal over another track's instrumental — without changing either song at its source. A remix reworks one single track, usually from the artist's own stems, rearranging or re-producing it into a new version. Two songs combined versus one song reworked is the difference."
+    },
+    {
+      "question": "Do I need multi-track mixing software like a DAW to make a mashup?",
+      "answer": "No. Two whole songs plus automatic tempo and key alignment is enough. Mashup Maker detects each track's key and BPM and does the beat matching in the browser, so you never touch a timeline, a plugin or a mixer channel. A DAW only becomes necessary when you want to edit individual parts by hand."
     },
     {
       "question": "Can I post my mashup on YouTube or Spotify?",
@@ -122,6 +135,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes, if the tool does the technical moves for you. The hard parts are key matching and tempo sync, and Mashup Maker detects both automatically, then aligns the tracks with one tap. Choosing which two songs to combine stays your creative decision."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a mashup the same as a remix?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A mashup combines two existing finished songs — one track's vocal over another track's instrumental — without changing either song at its source. A remix reworks one single track, usually from the artist's own stems, rearranging or re-producing it into a new version. Two songs combined versus one song reworked is the difference."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need multi-track mixing software like a DAW to make a mashup?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Two whole songs plus automatic tempo and key alignment is enough. Mashup Maker detects each track's key and BPM and does the beat matching in the browser, so you never touch a timeline, a plugin or a mixer channel. A DAW only becomes necessary when you want to edit individual parts by hand."
             }
           },
           {
