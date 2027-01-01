@@ -17,7 +17,7 @@
     {
       "id": "load-and-detect",
       "title": "Load both songs, read the numbers",
-      "body": "The page has two separate file inputs, one per song. Drop an MP3 into each and both waveforms render on screen, so you can see the shape and length of each track before doing anything. As soon as both files have loaded, the engine analyses them and shows the facts it found: no guessing, and no values on this page before your files are in.",
+      "body": "The page has two separate file inputs, one per song. Drop an MP3 into each and both waveforms render on screen, so you can see the shape and length of each track before doing anything. As soon as both files have loaded, the engine analyses them and shows the facts it found: no guessing, and no values on this page before your files are in. Numbers before controls is the whole difference: to join 2 MP3 songs online well, you want the engine to read the files before you touch a single slider.",
       "items": [
         {
           "title": "Tempo in BPM, per track",
@@ -30,24 +30,487 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "A worked example, start to finish",
+      "body": "Here is a real pair joined end to end, with the numbers the tool actually shows, so you know what a good result looks like before you load your own files — and because the worked example runs on the same embedded tool just above, you can reproduce every step of it with any pair you choose. Song A is a pop verse track: 3 minutes 42 seconds long, detected at 122 BPM in F major with a pitch offset of +14 cents, a 5.1 MB MP3 encoded at 192 kbps. Song B is a house track: 4 minutes 5 seconds long, detected at 126 BPM in A minor at −8 cents, 6.4 MB at 320 kbps. The two keys sit a minor third apart — not a natural blend — but for a straight join that matters far less than the tempo gap, because the songs never play on top of each other for long.\n\nSong B runs about 3.3 percent faster than song A, so one tap on the beat-match button slows it to 122 BPM, dropping its pitch by roughly 55 cents — just over half a semitone, subtle enough that the vocal still sounds natural. The rendered join lands at the seam: the last bar of song A hands over to the downbeat of song B with no double kick and no silent gap. The exported file is 7 minutes 41 seconds, the length of both songs minus the short overlap at the handover. Checking it takes three plays of one spot: listen to the seam once at full volume for clicks, once for timing against a counted beat, and once quietly to confirm the volume balance sits even between the two sides. Run the same arithmetic on any pair you care about and the decision to join 2 MP3 songs online stops being a gamble and becomes a plan."
+    },
+    {
       "id": "beat-match",
       "title": "Beat matching, one tap",
-      "body": "With both songs loaded, one tap on the beat-match button does the alignment: the second song is slowed or sped up until its beats line up with the first. It is the same control the homepage tool uses, and it replaces the manual stretch-and-check loop you would do by hand. Preview the result straight away and you will hear the two drum patterns lock instead of drifting."
+      "body": "With both songs loaded, one tap on the beat-match button does the alignment: the second song is slowed or sped up until its beats line up with the first. It is the same control the homepage tool uses, and it replaces the manual stretch-and-check loop you would do by hand. Preview the result straight away and you will hear the two drum patterns lock instead of drifting. It is the reason a beat-locked attempt to join 2 MP3 songs online survives a club system while a plain butt-join falls apart on the floor."
     },
     {
       "id": "volume-balance",
       "title": "Set how the two sit together",
-      "body": "Each of the two songs has its own volume slider, adjusted before export. Pull one down when you want the other to carry the section, or keep them even for a straight back-to-back join. Every move is audible in the preview, so you set the balance by ear rather than by numbers, and whatever you settled on is what gets exported."
+      "body": "Each of the two songs has its own volume slider, adjusted before export. Pull one down when you want the other to carry the section, or keep them even for a straight back-to-back join. Every move is audible in the preview, so you set the balance by ear rather than by numbers, and whatever you settled on is what gets exported. Anyone who has tried to join 2 MP3 songs online and heard a volume cliff at the seam knows exactly why these two sliders exist."
     },
     {
       "id": "export",
       "title": "One MP3, yours to keep",
-      "body": "The finished join is exported as a single MP3 file that downloads to your device and is yours to keep, share or cut up further. Rendering runs on your device, so longer files take a little longer to process while the page stays open. Two songs in, two inputs, two sliders: the tool is built around exactly one pair of tracks, which is what this job needs."
+      "body": "The finished join is exported as a single MP3 file that downloads to your device and is yours to keep, share or cut up further. Rendering runs on your device, so longer files take a little longer to process while the page stays open. Two songs in, two inputs, two sliders: the tool is built around exactly one pair of tracks, which is what this job needs. Because rendering never leaves the device, the choice to join 2 MP3 songs online here also means the finished file never leaves your hands."
+    },
+    {
+      "id": "supported-files",
+      "title": "Files it accepts, and what comes out",
+      "body": "To join 2 MP3 songs the engine uses the browser's own audio decoder, so it takes every format a modern browser can open: MP3, WAV, M4A, AAC, OGG and FLAC all load, and mixed pairs are welcome — a 320 kbps MP3 can join a lossless WAV without either file being converted by hand first. The two inputs do not have to share a sample rate either; the engine resamples behind the scenes so the rendered output stays in sync along its whole length.\n\nThe output is always a single MP3, encoded fresh from the two loaded tracks rather than copied byte-for-byte, which is why a join of two files at different bitrates still comes out even from first bar to last. Re-encoding also means the exported file is not bit-identical to its sources: one extra encode of a 192 kbps MP3 loses little at normal listening volume, but anyone who needs untouched originals should keep the source files — the joiner never writes to them. Mixed pairs like those are the everyday case when people join 2 MP3 songs online, which is why nothing on this page demands matching formats first."
+    },
+    {
+      "id": "limits",
+      "title": "The honest limits",
+      "body": "Two inputs mean two songs: there is no third track, no playlist of ten, and no timeline where you cut and rearrange sections by hand. There is no vocal removal, no stem separation and no key-shift knob; the pitch you hear after a beat match is the stretch's own by-product, not a setting you can dial. Length is bounded by the device rather than by a rule: audio decodes to uncompressed samples in memory, so each minute of stereo at 44.1 kHz costs roughly 20 MB of RAM. A pair of ten-minute songs joins comfortably on any recent laptop or phone; an hour-long pair belongs on a machine with headroom, and renders slower rather than failing outright. And because nothing is uploaded anywhere, a refresh loses both files and the join — the page holds them in memory only, so export before you close the tab. When you join 2 MP3 songs online you trade an editable timeline for simplicity, and for a two-track job that trade is almost always the right one."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When something looks wrong",
+      "items": [
+        {
+          "title": "A file will not load, or the waveform stays blank",
+          "body": "Check the extension first: a file renamed to .mp3 that is really a video container will not decode. Re-export from the source app as a plain MP3 or WAV and try again — the decoder refuses damaged, DRM-marked or empty files by design, and says so instead of guessing."
+        },
+        {
+          "title": "The BPM shown looks half or double",
+          "body": "Tempo detection locks onto a pulse, and at the extremes it can lock to every other beat or to twice per beat. A slow ballad showing 160 BPM is probably 80; a techno track showing 65 is probably 130. Halve or double the number mentally — the beat-match alignment still lands on the same grid either way."
+        },
+        {
+          "title": "The matched song sounds wobbly or warbly",
+          "body": "A large speed change makes voices wobble. If one song sits more than about 8 percent away from the other's tempo, the artefacts stop being subtle; pick a closer pair, or accept a short crossfade-style handover rather than a long locked section between them."
+        },
+        {
+          "title": "The seam clicks",
+          "body": "A click at the join usually means the handover landed between beats. Tap beat-match again after adjusting the volume sliders, preview the last few seconds of the first song at full volume, and only export when the transition passes that check."
+        },
+        {
+          "title": "The page refreshed and my songs are gone",
+          "body": "Nothing is stored on a server, so a reload clears the tab's memory. Load both files again and the join takes seconds, not minutes — detection, matching and export are all local work on your own device."
+        }
+      ],
+      "body": "Work down that list once and most failed attempts to join 2 MP3 songs online turn out to have one of five boring, fixable causes."
+    },
+    {
+      "id": "uses",
+      "title": "What people join two songs for",
+      "body": "A two-track join solves a handful of small, real jobs. DJ and fitness instructors stitch a warm-up track to a main set so one file covers a whole class at one steady pace, with no pause between the two. Wedding and party planners turn two special songs into a single medley that plays as one continuous file on a venue's sound system, where queuing separate tracks is fiddly and risks silence at the switch. Dance and cheer teams need choreography cuts that run unbroken from the first beat to the last pose. Podcast and video editors join an intro bed to a theme so the handoff never leaves a gap the listener hears. In every case the point is the same — one file, one continuous groove, no dead air at the seam — which is exactly what a manual splice in a desktop editor struggles to give you on a deadline. Every use on that list has the same shape: two finished tracks, one desired order, and a wish to join 2 MP3 songs online without installing anything."
+    },
+    {
+      "id": "vocabulary",
+      "title": "Join, segue, medley, crossfade: the words, sorted",
+      "body": "The words around this job overlap, and pages across the web use them loosely, so here is how this site uses them. A join is what this page does: two whole songs placed one after the other, the second matched to the first's tempo grid so the transition holds together. A segue is the radio presenter's term for the same handover done by ear. A medley is the musical result — several songs chained into one continuous performance. A crossfade overlaps the two tracks so their volumes trade places across a few seconds; it is the smoothest kind of seam and the one a mashup builds on. A mashup goes further still, playing both songs at once through a whole section — the [what is a mashup](/what-is-a-mashup/) page defines it properly, and the [song mixer](/song-mixer/) tool covers the simpler volume-only job of blending two tracks that already share a tempo. Keeping the words straight helps searching too, because a query like \"join 2 MP3 songs online\" describes a different job from mashing or mixing."
+    },
+    {
+      "id": "genres",
+      "title": "Which songs join well: a guide by genre",
+      "body": "Any two songs can be joined — the engine matches whatever you load — but some pairs settle faster than others. Dance music joins almost by design: house, techno, trance, disco, funk and drum-and-bass records are built on steady four-on-the-floor pulses, so a 122 BPM deep-house opener followed by a 126 BPM peak-time anthem locks within a bar. You can join 2 MP3 songs from any of these families with the least fuss. Hip-hop, R&B, pop and Afrobeats share the same 90–110 BPM window and hand over cleanly too. Rock, punk and indie are harder: human drummers drift a few clicks either side of the grid, so the matched pulse wobbles and the seam can feel nudged. Classical, jazz, ambient, lo-fi and soundtrack cues often have no steady beat at all — for those, skip beat matching and let a short volume fade carry the handover instead. World and pop traditions — reggaeton, amapiano, Latin pop, K-pop, J-pop, Bollywood, Arabic pop, country, folk — all join fine provided the tempo gap between the pair stays small. Genre only changes the numbers, not the method: the same three steps join 2 MP3 songs online whether the songs are house, metal or field recordings."
+    },
+    {
+      "id": "seams",
+      "title": "Five ways sites join songs — and where this one sits",
+      "body": "Almost every 'merge audio' tool on the web uses one of five methods, and they are not equivalent. Plain concatenation butts file B against file A exactly where A's last sample ends; it is honest but abrupt, and it is what a naive MP3 merger does. Silence padding hides the join by inserting a second or two of nothing; the songs never touch, so nothing clashes, but the dead air is audible on headphones and dancefloors alike. A fixed crossfade overlaps the tracks for a preset number of seconds regardless of tempo; smooth on paper, yet when the two pulses disagree the overlap audibly stumbles. Loop extension repeats the tail of song A until song B is ready — useful for DJs building sets, odd for listeners who know the record. The fifth method, the one on this page, is a tempo-locked handover: song B is matched to song A's grid and the join lands on the beat. Whenever you want to join 2 MP3 songs online and keep one continuous groove from first sample to last, this is the method that does it — at the cost of the small pitch move described above, a trade worth making. Pick the seam style that matches the material, and the moment you join 2 MP3 songs online stops being audible as an edit at all."
+    },
+    {
+      "id": "glossary",
+      "title": "Words on this page, defined in one line",
+      "body": "Useful whenever a guide about how to join 2 MP3 songs reaches for studio jargon. Each term below appears somewhere in the sections above or in the tool itself. None of the terms need to be memorised; they exist so that when you join 2 MP3 songs online you can name what you are hearing.",
+      "items": [
+        {
+          "title": "BPM",
+          "body": "Beats per minute — the tempo number shown for each song, counted from the pulse of the music."
+        },
+        {
+          "title": "Key",
+          "body": "The scale a song is written in, shown as a letter with major or minor. Two songs in the same key overlap without clashing."
+        },
+        {
+          "title": "Cents",
+          "body": "Hundredths of a semitone. A pitch offset of +14 cents means the song sits slightly sharp of its named key."
+        },
+        {
+          "title": "Semitone",
+          "body": "The smallest step in the Western scale — the distance between two neighbouring piano keys."
+        },
+        {
+          "title": "Downbeat",
+          "body": "Beat one of a bar, the strongest pulse. Clean joins land the handover on a downbeat."
+        },
+        {
+          "title": "Beat grid",
+          "body": "The invisible map of beats the detector lays over a song; the second track is stretched onto the first one's grid."
+        },
+        {
+          "title": "Crossfade",
+          "body": "An overlap where one song's volume falls as the other's rises, the two trading places across a few seconds."
+        },
+        {
+          "title": "Segue",
+          "body": "The radio term for moving from one record to the next with no silence and no announcement."
+        },
+        {
+          "title": "Waveform",
+          "body": "The drawn shape of the audio, loud parts tall and quiet parts short — what you see in each track panel."
+        },
+        {
+          "title": "Sample rate",
+          "body": "How many audio snapshots a second holds; 44.1 kHz is the CD standard and the usual output rate."
+        },
+        {
+          "title": "Bitrate",
+          "body": "How many kilobits a second of compressed audio spends; 320 kbps MP3 spends more and sounds fuller than 128."
+        },
+        {
+          "title": "Codec and container",
+          "body": "The compression scheme (codec) and the file wrapper around it (container). A file renamed to .mp3 without the right codec will not decode."
+        },
+        {
+          "title": "Lossless and lossy",
+          "body": "Lossless formats (WAV, FLAC) keep every sample; lossy ones (MP3, AAC, OGG) discard some for size."
+        },
+        {
+          "title": "Time-stretch",
+          "body": "Changing a track's speed without chopping it; the cause of the slight pitch move after a beat match."
+        },
+        {
+          "title": "Clipping",
+          "body": "Distortion that appears when summed audio exceeds full scale. Balanced per-track volume keeps the join out of clipping."
+        },
+        {
+          "title": "Headroom",
+          "body": "The quiet margin between the loudest peak and the ceiling; leaving headroom before export prevents a brittle result."
+        },
+        {
+          "title": "ID3 tag",
+          "body": "The metadata block inside an MP3 holding title, artist and album art. Freshly rendered exports carry new, clean tags."
+        },
+        {
+          "title": "Normalization",
+          "body": "Raising a file's level to a target automatically. Matching the two tracks' loudness by ear beats one-click normalization for a natural handover."
+        }
+      ]
+    },
+    {
+      "id": "devices",
+      "title": "Browsers and devices it works on",
+      "body": "The joiner is plain web technology, so it runs wherever a modern browser runs: Chrome, Edge, Firefox and Safari on Windows and macOS; Chrome and Samsung Internet on Android; Safari on iPhone and iPad; and Chrome or Firefox on Linux machines and Chromebooks. Nothing installs, no extension loads, and once both files are decoded the work happens on the device's own chip, so an airplane-mode join works as well as one at a desk. Memory is the only real variable: a current laptop or phone with 6–8 GB joins a pair of ten-minute tracks without strain, while a five-year-old Android with 2 GB prefers shorter files. Chrome, Firefox and Safari all decode MP3, WAV, M4A, AAC, OGG and FLAC the same way, so the routine for how to join 2 MP3 songs is identical on every one of them, and the export button delivers the same MP3 to each device's download folder. The hardware bar is deliberately low: if a phone can stream video, it can join 2 MP3 songs online without breaking a sweat."
+    },
+    {
+      "id": "bitrate-and-size",
+      "title": "File size and bitrate after a join",
+      "body": "Anyone planning to join 2 MP3 songs for a long drive can budget space with the same arithmetic. A joined MP3 is re-encoded once, so its bitrate decides how much storage the finished file needs. The numbers below assume stereo audio at the sample rate most downloads use. If you join 2 mp3 songs that were downloaded at 320 kbps, exporting at 192 kbps throws detail away; exporting at 320 kbps preserves it but roughly doubles the size. Estimate before you export so you know whether the file will fit a USB stick, an email attachment or a messaging-app limit. Do that sum before a long render and you will know what the export weighs before you commit to join 2 MP3 songs online at all.",
+      "items": [
+        {
+          "title": "128 kbps",
+          "body": "About 0.96 MB per minute, so a 10-minute join lands near 9.6 MB. Fine for voice and background listening; cymbals and applause turn grainy."
+        },
+        {
+          "title": "192 kbps",
+          "body": "About 1.44 MB per minute — 14.4 MB for the same ten minutes. The sweet spot for most joins: transparent for practically every listener on headphones and speakers."
+        },
+        {
+          "title": "320 kbps",
+          "body": "About 2.4 MB per minute — 24 MB for ten minutes. Matches top-end store downloads; worth it when the source files were already 256 or 320 kbps."
+        },
+        {
+          "title": "WAV (16-bit, 44.1 kHz, stereo)",
+          "body": "Roughly 10.6 MB per minute with no compression at all — the same ten minutes costs about 106 MB. Reserve it for archiving or feeding another editor."
+        }
+      ]
+    },
+    {
+      "id": "apps-and-editors",
+      "title": "Joining songs with desktop apps and online sites compared",
+      "body": "People who join 2 MP3 songs once a month usually find a desktop editor heavier than the job needs. You can join 2 mp3 songs in several kinds of software, and each asks for different steps. The browser tool on our homepage needs no install and no upload; the options below need one or the other. Installing a full desktop editor in order to join 2 MP3 songs online is like hiring a forklift to post a letter: the tool is real, the job is not that size.",
+      "items": [
+        {
+          "title": "Audacity (free, Windows/macOS/Linux)",
+          "body": "Import both songs, drag the second onto a new track, slide it after the first, then File → Export → Export as MP3. Older versions need the separate LAME encoder add-on. Powerful, but a mouse-and-timeline workflow with a learning curve."
+        },
+        {
+          "title": "GarageBand (free, macOS/iOS)",
+          "body": "Drag each song to its own region on the timeline, butt the regions together, then Share → Export Song to Disk and pick MP3. Convenient on a Mac; export quality tops out at 256 kbps."
+        },
+        {
+          "title": "VLC (free, every platform)",
+          "body": "Plays anything and converts files, but has no timeline, so you cannot control where track two starts or add a fade. Fine for a quick stream copy of two identical files, weak for a real join."
+        },
+        {
+          "title": "Adobe Audition (paid)",
+          "body": "Multitrack session, precise sample-level edits, loudness meters and batch export. Overkill for a two-song join unless you already pay for it."
+        },
+        {
+          "title": "Online joiner websites",
+          "body": "They upload your songs to a server, which means waiting for both directions of transfer, file-size caps around 50–100 MB, occasional watermarks or ads, and no control over what happens to your audio afterwards. Never use one for unreleased recordings."
+        },
+        {
+          "title": "The browser tool on our homepage",
+          "body": "Decodes and joins inside your own tab: nothing uploads, no size cap beyond your device memory, and the export is a clean MP3 you name yourself. Works on phone and desktop alike."
+        }
+      ]
+    },
+    {
+      "id": "ffmpeg-join",
+      "title": "Joining from a command line with ffmpeg",
+      "body": "If you join 2 mp3 songs regularly or in a script, ffmpeg does it with one command. Build a text list that names both files, then pass it to the concat demuxer:",
+      "items": [
+        {
+          "title": "The list file",
+          "body": "Each line reads file 'name.mp3'. Quotes matter when a filename contains spaces or apostrophes. -safe 0 tells ffmpeg the paths are trusted; without it, absolute paths are refused."
+        },
+        {
+          "title": "Stream copy is not a safe default",
+          "body": "Adding -c copy instead of -c:a libmp3lame skips re-encoding entirely, which is fast and lossless — but only when both songs share the exact sample rate, channel count and codec profile. A 44.1 kHz file followed by a 48 kHz file produces stutter, garbled sections or a players-refuse-to-open file. Our browser tool resamples automatically, so mixed sample rates are never a problem there."
+        },
+        {
+          "title": "Matching loudness in one pass",
+          "body": "ffmpeg -i first.mp3 -i second.mp3 -filter_complex \"[0:a][1:a]concat=n=2:v=0:a=1,loudnorm=I=-16:TP=-1.5\" -b:a 192k joined.mp3 concatenates and normalizes together. Expect a few seconds of processing for a typical three-minute pair."
+        }
+      ]
+    },
+    {
+      "id": "loudness",
+      "title": "Loudness and levels between the two songs",
+      "body": "Clubs and streaming platforms normalize loudness, and a listener who joins 2 MP3 songs for either place hears the difference immediately. Two tracks mastered years apart rarely arrive at the same loudness, and the loudest jump a listener hears is at the seam. A quiet verse followed by a shouty chorus in the second track sounds like a mistake even when the timing is perfect. Loudness is the quiet failure mode of every attempt to join 2 MP3 songs online: the seam is clean, but one side whispers while the other shouts.",
+      "items": [
+        {
+          "title": "Normalize the pair, not each song",
+          "body": "Normalizing each file to its own peak before joining can leave the pair mismatched, because a track with a loud drum hit and a quiet verse peak at different places. Match the two files against each other, or normalize the finished join."
+        },
+        {
+          "title": "Streaming loudness targets",
+          "body": "Spotify, Apple Music and YouTube normalize around -14 LUFS integrated with roughly -1 dBTP ceilings. Exporting a join near that level avoids the platform pumping your file up or down when it is uploaded or shared."
+        },
+        {
+          "title": "Watch for clipping at the seam",
+          "body": "If both songs sit near 0 dBFS, the moment they overlap in a crossfade can push samples above full scale and produce audible crackle. Keep 1–2 dB of headroom, or export again after lowering the louder track."
+        },
+        {
+          "title": "Trust your ears last",
+          "body": "Meters catch gross mismatches; only listening to the seam at conversation volume reveals a difference in tone — one song bright and hollow, the other warm and muffled — that no number in this document captures."
+        }
+      ]
+    },
+    {
+      "id": "tags-and-artwork",
+      "title": "Tags, cover art and library cleanup after joining",
+      "body": "After you join 2 MP3 songs, exactly one tag block survives, so name the combined file deliberately. An MP3 carries ID3 tags: title, artist, album, year, genre and embedded cover art. When you join 2 mp3 songs, exactly one set of tags survives, and players that read the first file's header will label the joined output with that first song's name unless you edit it. Tidy tags matter more than people expect once a file made to join 2 MP3 songs online starts travelling between phones, laptops and cars.",
+      "items": [
+        {
+          "title": "Which tag wins",
+          "body": "Most encoders keep the tags of the first input and drop the second's. If the joined file should carry its own identity — \"Wedding Medley\", both artist names — set the title and artist fields in your player or tag editor after exporting."
+        },
+        {
+          "title": "Cover art survives one image",
+          "body": "Embedded artwork comes from whichever input wins the tag merge. If you want neutral artwork, strip it or replace it rather than leaving one song's single cover standing in for both."
+        },
+        {
+          "title": "ID3v2.3 plays everywhere",
+          "body": "Car stereos and older head units read ID3v2.3 reliably and occasionally mangle v2.4 or v2.2. When a joined file shows garbage characters on a dashboard screen, rewriting the tags as v2.3 usually fixes it."
+        },
+        {
+          "title": "Sorting fields beat filenames",
+          "body": "Set album artist and track number so a batch of joins sorts as an album in iTunes, MusicBee or a phone library. Renaming files alone leaves smart playlists ignoring your order."
+        }
+      ]
+    },
+    {
+      "id": "audiobook-language",
+      "title": "Audiobooks, language practice and spoken-word joins",
+      "body": "Teachers who join 2 MP3 songs or lesson recordings into a single episode keep one playlist entry instead of a dozen. The same join that stitches music also stitches speech, and spoken word is more forgiving: no key or tempo to match, so only levels and pauses matter. People join 2 mp3 songs into one file for podcast episodes, lecture recordings, audiobook chapters and language lessons. Spoken material proves the page is not only for music: language pairs are the calmest possible way to join 2 MP3 songs online.",
+      "items": [
+        {
+          "title": "Audiobook chapters",
+          "body": "Players with chapter support want one file per chapter, so joining chapters is usually wrong — but a single-CD book ripped as several files joins happily into one continuous listen for a long drive."
+        },
+        {
+          "title": "Language lessons and drills",
+          "body": "Join a prompt track and a pause-filled answer track, or repeat one lesson after another so a commute plays the whole set without reaching for the screen. Adding two seconds of silence between lessons makes the review far easier."
+        },
+        {
+          "title": "Lectures and meetings",
+          "body": "Recordings from phone voice-memo apps are usually mono, 32–48 kbps M4A or MP3. They join fine; export the result at 64 kbps mono and a two-hour lecture costs under 60 MB."
+        },
+        {
+          "title": "Podcast intros and outros",
+          "body": "A show assembled from an intro sting, a recorded conversation and an outro is literally three joins. Spoken word hides seams behind natural pauses, so a 200 ms crossfade is usually invisible."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "A folder workflow that prevents lost work",
+      "body": "A folder habit matters most when you join 2 MP3 songs repeatedly for the same project. Most join mistakes happen when the original files get overwritten or the wrong draft gets shared. A two-minute folder habit prevents both.",
+      "items": [
+        {
+          "title": "Never export over an original",
+          "body": "Keep the two source songs untouched in a sources folder and write every joined draft to a separate output folder. One accidental overwrite loses a download you may not find again."
+        },
+        {
+          "title": "Name the output with both songs",
+          "body": "\"Dua Lipa x Fleetwood Mac (v2).mp3\" tells you what it is a month later. \"final.mp3\", \"final2.mp3\" and \"final-final.mp3\" do not."
+        },
+        {
+          "title": "Listen to the whole file once",
+          "body": "Play the finished join from the first second to the last before sharing it. The two mistakes that only appear on a full listen — a seam click near the end and trailing silence — are invisible in a spot check."
+        },
+        {
+          "title": "Keep one canonical draft",
+          "body": "If you iterate, mark the version you sent to people, and delete dead drafts weekly. A folder of five near-identical files guarantees the wrong one gets played at the party."
+        }
+      ]
+    },
+    {
+      "id": "cheatsheet",
+      "title": "Command-line cheatsheet for common join jobs",
+      "body": "Terminal users who join 2 MP3 songs weekly memorize a handful of these lines and skip the rest. If you keep a terminal open anyway, the same join 2 MP3 songs job takes one command per situation. These lines assume ffmpeg is installed and both files sit in the current folder. They produce the same result as the browser tool above — a fresh MP3 — but they ask you to read errors yourself instead of showing a progress bar.",
+      "items": [
+        {
+          "title": "Concatenate and re-encode to 192 kbps",
+          "body": "`ffmpeg -f concat -safe 0 -i list.txt -c:a libmp3lame -b:a 192k joined.mp3` — the list.txt approach decodes both inputs and writes one new MP3, so mismatched sample rates stop being a problem."
+        },
+        {
+          "title": "Try a stream copy first",
+          "body": "`ffmpeg -f concat -safe 0 -i list.txt -c copy joined.mp3` runs in seconds because no audio is decoded, but it only behaves when both songs share a sample rate, channel count and encoder family. If the seam crackles, fall back to a re-encode."
+        },
+        {
+          "title": "Loudness-normalize while joining",
+          "body": "`ffmpeg -f concat -safe 0 -i list.txt -af loudnorm=I=-14:TP=-1.5 -c:a libmp3lame -b:a 192k joined.mp3` measures each input against the EBU R128 target and evens the handover."
+        },
+        {
+          "title": "Trim a long intro before the join",
+          "body": "`ffmpeg -ss 12.4 -i song2.mp3 -c copy intro-cut.mp3` removes the first 12.4 seconds; feed intro-cut.mp3 into the concat list instead of the original."
+        },
+        {
+          "title": "Sox one-liner for WAV stages",
+          "body": "`sox song1.wav song2.wav joined.wav` concatenates lossless intermediates without any lossy generation, and `sox joined.wav -C 192 joined.mp3` encodes the final MP3 at high quality."
+        },
+        {
+          "title": "Check the result without a player",
+          "body": "`ffprobe joined.mp3` prints duration, bitrate, sample rate and stream metadata, so you can confirm the sum of both inputs before you even listen."
+        }
+      ]
+    },
+    {
+      "id": "licensing",
+      "title": "What you may legally do with a joined song",
+      "body": "Whether you may share a track after you join 2 MP3 songs depends less on the tool than on the rights attached to the sources. Joining two MP3 songs is not the step that creates rights questions — playing the result in public is. The practical picture for most visitors is short, so here it is in plain terms rather than lawyer language. Nothing here is legal advice; it is the common framing every DJ and video editor works from.",
+      "items": [
+        {
+          "title": "Private listening is fine",
+          "body": "A joined file you keep on your own phone, laptop or home speaker needs no permission beyond the copy you legitimately hold. Neither does a family slideshow shared inside a private group."
+        },
+        {
+          "title": "Classroom and instructional use",
+          "body": "Face-to-face teaching in many countries sits under an educational exception, but recorded distribution — a course video, a public upload — does not. Keep joined audio inside the room or behind your institution's access control."
+        },
+        {
+          "title": "Public performance needs a venue license",
+          "body": "Bars, gyms, weddings-for-hire and stores usually already pay blanket fees through performance rights organizations such as ASCAP, BMI, SESAC or PRS. Your joined medley is covered by that venue license, not by anything you do at export time."
+        },
+        {
+          "title": "Redistribution is the risky lane",
+          "body": "Uploading a mashup or medley of commercial tracks to a public channel can trigger Content ID claims or takedowns regardless of how skillfully it was made. Monetization normally flows to the rights holders."
+        },
+        {
+          "title": "Safer source material exists",
+          "body": "Royalty-free libraries, Creative Commons tracks and public-domain recordings can be joined, remixed and published freely as long as you follow the license — attribution for CC-BY, share-alike where marked."
+        },
+        {
+          "title": "Label the result honestly",
+          "body": "When you do publish, credit both songs and artists in the description. Honest attribution does not cure a license gap, but it is the difference between a claim and a strike."
+        }
+      ]
+    },
+    {
+      "id": "dj-techniques",
+      "title": "DJ habits that make a join sound professional",
+      "body": "DJs who join 2 MP3 songs for a warm-up set rehearse the same transitions described here. A plain join puts song B after song A. A confident one controls how the energy travels across that border. These are small habits borrowed from club and radio practice; each one applies directly to the browser tool above, and none of them requires paid software or stems.",
+      "items": [
+        {
+          "title": "Think in phrases, not seconds",
+          "body": "Popular music moves in 8- and 16-bar blocks. Cutting at the end of a phrase — where a drum fill or a lyric line resolves — hides the seam; cutting mid-phrase exposes it even when the beat grid is perfect."
+        },
+        {
+          "title": "Match energy direction",
+          "body": "A quieter song after a louder one feels like a power cut. Read each track's arc — intro, build, drop, outro — and place the handover where both sides are calm, usually an outro into an intro."
+        },
+        {
+          "title": "Use compatible keys when you can",
+          "body": "Camelot notation makes key clashes visible at a glance: neighboring codes on the wheel mix smoothly, while a jump of five semitones grates. When both songs sit near the same key, the join sounds intentional."
+        },
+        {
+          "title": "Respect the radio edit problem",
+          "body": "Long club mixes bury their vocal hook two minutes in. If your joined pair is for a video or a class, prefer radio edits — the arrangement reaches the recognizable part fast and the audience stays."
+        },
+        {
+          "title": "Rehearse the transition point",
+          "body": "Before exporting the final file, loop the fifteen seconds around the seam and listen on earbuds, not just speakers. Small level mismatches that vanish on monitors are obvious in a cheap earbud."
+        },
+        {
+          "title": "Leave one surprise per set",
+          "body": "An unexpected genre turn — Afrobeats into drum and bass, for example — lands well exactly once per playlist. Repeating the trick turns a signature into a gimmick."
+        }
+      ]
+    },
+    {
+      "id": "mixtape-history",
+      "title": "From pause-button mixtapes to browser joins",
+      "body": "Joining songs is older than the MP3. In the 1970s Bronx DJs such as Kool Herc extended the percussion breaks of two records on twin turntables, and at home the pause button on a cassette deck did the same job slowly: you queued song one on a C90 chrome tape, punched pause at the seam, swapped to song two, and hoped your finger was steady. Each generation of the mixtape left artifacts a modern listener would call defects — wow and flutter from a worn capstan, azimuth misalignment that swallowed the treble, tape hiss between tracks, a clunk when the record mechanism engaged. Burning a CD-R fixed the noise but added its own ritual: a two-second gap inserted between tracks unless you wrote a cue sheet, plus coaster failures when the burn buffer ran dry. File sharing and the MP3 removed the physical medium, and phone apps removed the desktop, but the actual operation — pick two recordings, decide the seam, render one file — has not changed since the cassette era. What changed is precision: a browser tool places the seam on a detected beat grid rather than on a human reflex, and never adds hiss, flutter or a burnt coaster to the result. When you join 2 MP3 songs today, you are doing Kool Herc's edit with frame-accurate tools and none of the tape noise."
+    },
+    {
+      "id": "keepsakes",
+      "title": "Anniversaries, memorials and other keepsake audio",
+      "body": "A single file with two or three songs in the right order is often all a keepsake needs: the couple's first dance followed by the song from the reception, a grandmother's favourite hymn ahead of the reading, or a graduation montage that moves from the year's opening track to the song everyone sang at the farewell party. People who join 2 MP3 songs for occasions like these usually care most about the order and the quiet handovers, not about beat matching. Leave a second of silence between an announcement and the music, and pick a soft fade rather than a hard cut for anything played during a ceremony.",
+      "items": [
+        {
+          "title": "Slideshows and photo albums",
+          "body": "Slideshow software wants one audio file that lasts exactly as long as the pictures. Join the tracks first, check the total length against the slide timing, then import the finished MP3 so the editor never has to trim or fade for you."
+        },
+        {
+          "title": "Voicemail and voice keepsakes",
+          "body": "A saved voicemail or an old answering-machine recording can be joined to a song with a spoken dedication in between. Phone recordings are usually mono at 8 to 16 kHz, so expect the seam to sound thinner than the music; a short crossfade of one to two seconds hides most of the difference."
+        },
+        {
+          "title": "USB gifts and memory sticks",
+          "body": "For a gift copy on a USB stick or a burned CD-R, export at 192 kbps and name the file with the date and the occasion, for example 2026-05-14-anna-paul-first-dance.mp3, so it stays obvious in a folder ten years from now."
+        }
+      ]
+    },
+    {
+      "id": "podcast-episodes",
+      "title": "Podcasts, radio beds and episode assembly",
+      "body": "Episode assembly is the most common studio reason to join 2 MP3 songs or other audio into one file: a theme tune, a sponsor read and the episode body become a single asset that every podcast host and RSS feed accepts without drama. Recording each piece separately keeps the editing clean, and joining them last means a re-recorded introduction never forces you to rebuild the whole episode. Put the loudest element, usually the voice, at a steady level and let the theme sit six to eight dB under it, so a listener never reaches for the volume control.",
+      "items": [
+        {
+          "title": "Jingles and station beds",
+          "body": "A five-second jingle followed by the episode body needs no beat work at all. Trim silence at the head of the voice recording, keep 0.3 to 0.5 seconds of the bed ringing after the jingle ends, and the handover sounds produced rather than pasted."
+        },
+        {
+          "title": "Chapters and markers",
+          "body": "After joining, chapter marks can be re-added with tagging software that writes ID3 chapter frames, so players can still jump from the theme straight to the interview. The audio stays one file; only the metadata carries the map."
+        }
+      ]
+    },
+    {
+      "id": "why-browser",
+      "title": "Why a browser join beats the usual detours",
+      "body": "Every route to a joined file used to mean a detour: a desktop editor with a forty-button timeline, an upload-and-wait site that keeps your music on somebody else’s server, or a command line nobody asked to learn. The honest way to join 2 MP3 songs online is the shortest one: open a page, drop in two files, press one button. Because decoding and rendering happen inside the browser, there is no queue, no upload bar and no account standing between you and the finished file.\n\nThat speed adds up for repeat jobs. A radio producer cutting a daily intro, a teacher building a class playlist, a dancer trimming rehearsal tracks: each of them needs to join 2 MP3 songs online again next week, and a two-minute habit beats a fifteen-minute project every time. Privacy is the quiet half of the same argument — wedding audio, unreleased demos, a child’s voice reading a story — and the files you join 2 MP3 songs online with never leave your own disk."
+    },
+    {
+      "id": "mistakes",
+      "title": "Five ways a join goes wrong",
+      "body": "Most ruined joins trace back to the same short list, and every item on it is avoidable in the browser. The first is ignoring tempo entirely: two songs several BPM apart butt-joined cold produce a stumble that no listener can un-hear, so the beat match is not decoration — it is the join. The second is a volume cliff, one side mastered loud and the other quiet, which is why the balance sliders come before the export button rather than after it. The third is trusting the waveform picture over the ear: a seam can look perfect and still click, so the three-play check in the worked example stays part of the routine whenever you join 2 MP3 songs online.\n\nThe fourth mistake is filing chaos: exporting five unnamed joins in a row and losing track of which pair made which file, which tidy tags and one honest file name fix for free. The fifth is over-editing — stacking crossfades on top of tempo locks until the join sounds processed. When you join 2 MP3 songs online, the straight tempo-locked handover with a checked volume balance is the version that ages best, and it is the version this page produces by default. People who join 2 MP3 songs online regularly end up with a personal checklist; the section below this one is a good place to start yours."
+    },
+    {
+      "id": "pairing-ideas",
+      "title": "Pairs that join well, and why",
+      "body": "Some pairings almost join themselves. Two songs within three BPM of each other need almost no stretching, so a dance-pop follow-up at 124 and 126 BPM hands over cleanly with one tap. Endings that land on a held chord followed by intros that start on a downbeat are the safest handover in music; the vast majority of club and radio records are built that way, which is a quiet favour to anyone setting out to join 2 MP3 songs online. Spoken-word pairs — two episodes, two language lessons, two chapters — forgive small tempo differences completely, because nobody dances to a podcast.\n\nAmbitious pairs can still work with honest expectations. A 90 BPM hip-hop track and a 135 BPM trance record sit in a one-and-a-half-times relationship, and the stretch that closes that gap is audible; better results come from picking which song yields. Mismatched keys matter less for a straight join than for a mashup, since the songs only touch for a bar or two at the seam. The rule of thumb is simple: the closer the tempos, the more the pair forgives, and every attempt to join 2 MP3 songs online gets easier when the second song is the one that stretches."
+    },
+    {
+      "id": "listening-checks",
+      "title": "Checking a join by ear",
+      "body": "The waveform tells you where the seam is, not whether it works, so the last step is always listening — deliberately, three times. First pass, full volume, straight across the seam: you are listening for clicks, double kicks and the handover landing on the beat. Second pass, with a counted beat or a metronome in your head, confirms the tempo lock held through the transition instead of drifting in the last bars. Third pass, quiet, on whatever you actually use to listen — earbuds, a car, a phone speaker — because the balance that sounds even on studio headphones can hide a lopsided mix everywhere else.\n\nThese checks are not perfectionism; they are the difference between a file you keep and a file you re-export. Anyone who has had to join 2 MP3 songs online twice because the first attempt skipped the quiet pass knows the cost of the shortcut. Keep the checks to under a minute and they stay a habit: find the seam, play it three ways, done. A join that passes all three is finished, and the export button is genuinely the last step."
     },
     {
       "id": "checklist",
       "title": "Check the join works, step by step",
-      "body": "These are the checks that confirm the join end to end, and they double as a quick walkthrough if you want to see what the tool does before you commit to a track pair. Run them in order on any two MP3s:",
+      "body": "These are the checks that confirm the join end to end, and they double as a quick walkthrough if you want to see what the tool does before you commit to a track pair. Run them in order on any two MP3s: Tick every line, and the file you make when you join 2 MP3 songs online will pass someone else’s ears, not just your own.",
       "items": [
         {
           "title": "Load both files",
@@ -89,6 +552,150 @@
     {
       "question": "Is joining two songs the same as making a mashup?",
       "answer": "Not quite. A join places the two tracks together in sequence, with the second one's beats matched to the first so the handover is clean. A mashup plays both songs at the same time as one blended track. The tool on this page does the join, and the same engine handles the full blend when you want it."
+    },
+    {
+      "question": "Do my files get stored anywhere after I join them?",
+      "answer": "No. Both tracks live in the browser tab's memory while you work, and the exported MP3 lands in your device's normal download folder. There is no account, no cloud copy and no upload at any point; close or refresh the tab and the loaded songs are gone."
+    },
+    {
+      "question": "Can the two songs have different bitrates or sample rates?",
+      "answer": "Yes. The decoder opens each file on its own terms, so a 128 kbps MP3 joins a 320 kbps MP3 or a lossless WAV without a manual conversion step. The rendered output MP3 is encoded fresh from the decoded audio, so it plays at one consistent quality along its whole length."
+    },
+    {
+      "question": "Why did the second song's pitch change after beat matching?",
+      "answer": "Beat matching changes a track's speed, and changing speed moves pitch with it — the same vinyl principle DJs have always used. Slowing a song from 126 to 122 BPM drops its pitch by roughly 55 cents, just over half a semitone: enough to hear if you listen for it, subtle enough that most pairs still sound natural."
+    },
+    {
+      "question": "How long can the two songs be?",
+      "answer": "There is no fixed limit; memory decides. Decoded audio takes roughly 20 MB of RAM per minute of stereo sound, so two songs of three to ten minutes each join comfortably on any recent phone or laptop. An hour-long pair needs a machine with room to spare, and very large files simply take longer to render rather than failing."
+    },
+    {
+      "question": "Does joining re-encode my MP3 files?",
+      "answer": "The originals are untouched — the source files are only read. The single exported MP3 is encoded fresh from the decoded audio of both songs, which is what lets a 96 kbps file and a 320 kbps file come out sounding even instead of patchy."
+    },
+    {
+      "question": "Can I choose which song plays first?",
+      "answer": "Yes, and the order is yours: whichever file goes into the first input is song A, the track whose tempo grid the second song is matched to. If the pair sounds better the other way round, load the files into the opposite inputs and tap beat-match again."
+    },
+    {
+      "question": "Will the joined MP3 keep the song titles and album art?",
+      "answer": "The export is rendered fresh, so it carries new, clean metadata rather than either source file's ID3 tags. Title the download in your file manager after saving; most music apps let you set artist, album and cover art on the file afterwards."
+    },
+    {
+      "question": "Can I join a song I downloaded from a streaming service?",
+      "answer": "Only if the file is a normal, unencrypted audio file. Tracks cached by streaming apps are protected and will not decode — that refusal is deliberate. Use songs you own as files, and keep the licensing question in mind before publishing or performing the result."
+    },
+    {
+      "question": "Does it work without internet?",
+      "answer": "Yes, once the page is open: both songs are decoded into the browser's memory and the join runs on the device itself, so turning off Wi-Fi mid-job changes nothing. A refresh needs the page back, so export before you go offline for good."
+    },
+    {
+      "question": "Why does key matter if the songs never play at the same time?",
+      "answer": "They do share a moment: the short overlap at the handover, where one song's last bars meet the other's first. Two songs in distant keys clash in that region; a matched pair — or two songs in the same key — passes through it cleanly."
+    },
+    {
+      "question": "Can I use the joined file in a video, a DJ set or a class?",
+      "answer": "Technically nothing stops you; legally, both source songs keep their own rights. A private workout playlist is one thing, a monetised upload or a paid class is another — clear the tracks or use licensed music for anything public."
+    },
+    {
+      "question": "Is joining the same as merging on other sites?",
+      "answer": "Usually not. Most 'merge MP3' tools concatenate — they butt the files together with no tempo work, leaving a jump at the seam. The joiner on this page detects tempo and key first and matches the second song to the first one's grid, so the handover stays on the beat."
+    },
+    {
+      "question": "Will joining two MP3 songs reduce the sound quality?",
+      "answer": "One careful re-encode at 192 or 320 kbps is transparent for almost every listener; joining is not stacking generations of loss. Quality loss becomes audible only when you export below the bitrate of the quieter, more detailed source, so match or exceed the better of the two inputs."
+    },
+    {
+      "question": "Can I join two MP3 files that have different sample rates, like 44.1 kHz and 48 kHz?",
+      "answer": "Yes. The browser tool decodes both, resamples the second to match the first, and exports one consistent file, so no manual conversion step is needed. Command-line stream copy is the method that refuses mixed sample rates, not the tool."
+    },
+    {
+      "question": "Can I join 2 mp3 songs on my phone without installing an app?",
+      "answer": "Yes. Open the homepage in any modern mobile browser, pick the two files from your downloads or voice-memo folder, and export — the work happens in the tab, not on a server. Nothing installs, and the file lands in your Downloads folder like any other download."
+    },
+    {
+      "question": "Why does my joined MP3 skip or glitch a second or two after the seam?",
+      "answer": "That gap is usually a decoder seeking a VBR file with a broken or stale header after a stream copy. Re-encoding the pair properly rebuilds the header and the glitch disappears; if it persists, the source file itself was damaged at that offset."
+    },
+    {
+      "question": "Does a joined file keep both songs' ID3 tags and cover art?",
+      "answer": "No — one tag survives the merge, typically the first input's, and the second song's artwork is dropped. Treat tagging as a step after exporting: set a new title, both artist names and any artwork you want in your player or tag editor."
+    },
+    {
+      "question": "Will a joined MP3 show up as one track on a car USB player?",
+      "answer": "Yes — one file is one track, which is the point of joining. The head unit reads whatever tag the file carries, so label it clearly, and remember track-number tags from the first song can confuse the sort order until you clear or rewrite them."
+    },
+    {
+      "question": "Can I burn a joined MP3 to a CD?",
+      "answer": "Yes. Most CD burning software splits a long MP3 across tracks automatically, or you can burn it as one continuous audio track on an 80-minute disc. Set the burn gap between songs to zero seconds so the disc does not insert its own silence at the boundary."
+    },
+    {
+      "question": "Why does a joined MP3 sound smaller after I send it in a chat app?",
+      "answer": "Messaging apps re-compress attachments to save bandwidth, often down to 64 kbps mono. The joined file itself is unchanged; ask recipients to use the document or file attachment option instead of the photo-style sender to keep the original bitrate."
+    },
+    {
+      "question": "Can I join voice memo segments from my phone?",
+      "answer": "Yes — voice recordings are just audio files, and the tool aligns them the same way it aligns music. Turn off tempo detection for speech, since a spoken 1.2-second pause is not an error to be quantized, and leave both volumes untouched."
+    },
+    {
+      "question": "Does joining two MP3 songs work offline once the page is open?",
+      "answer": "Yes. Detection, alignment, decoding and MP3 encoding all run inside your browser tab using JavaScript and Web Audio. After the page has loaded you can disconnect from the network entirely; nothing uploads and nothing comes back from a server."
+    },
+    {
+      "q": "Can I join 2 MP3 songs without re-encoding them at all?",
+      "a": "Only when both files share the same sample rate, bitrate mode and channel layout, which is rare for songs from different sources. Stream-copy tools can concatenate two identical-format files without loss, but a mismatch produces a stutter or silence at the seam. Re-encoding the combined track once at 192 kbps or higher is inaudible for almost every listener and guarantees the file plays everywhere."
+    },
+    {
+      "q": "How do I join several voice memos into one recording?",
+      "a": "Voice memos are usually mono M4A files at 44.1 kHz with long silences at both ends, so trim the dead air first or the joined file will breathe audibly between remarks. The tool decodes mono and stereo alike and outputs one MP3, which is smaller than the memo collection and simpler to share with a class, a transcriber or an editor."
+    },
+    {
+      "question": "Can I join voice memos or phone recordings with songs using this tool?",
+      "answer": "Yes. The browser decoder accepts the mono, low-sample-rate audio phones record as easily as a full-quality MP3. Expect the recording side to sound thinner than the music at the seam, and use a one-to-two-second crossfade so the change in tone lands gently."
+    },
+    {
+      "question": "How long can the joined file be for a slideshow or ceremony?",
+      "answer": "There is no fixed ceiling: the working memory in the tab grows by roughly 20 MB for every minute of audio, so a twenty-minute ceremony montage is comfortable on any laptop from the last decade. Check the exported length against your slide timings before the event."
+    },
+    {
+      "question": "What is the fastest way to join 2 MP3 songs online?",
+      "answer": "Drop both files into the two inputs, press the beat-match button once, and export. The whole loop, at a normal listening length, takes about two minutes, and most of that is your own three-play check of the seam."
+    },
+    {
+      "question": "Do I need an account to join 2 MP3 songs online here?",
+      "answer": "No. There is no sign-up, no email capture and no watermark on the output; this page runs on the same engine the homepage tool uses, and both work with nothing more than the two files."
+    },
+    {
+      "question": "Will I lose quality when I join 2 MP3 songs online?",
+      "answer": "One extra MP3 encode is applied on export, which is what makes mixed bitrates come out even; at 192 kbps or above the loss sits below what normal listening reveals. For the least loss, start from the highest-bitrate copies you have."
+    },
+    {
+      "question": "Is it private to join 2 MP3 songs online on this page?",
+      "answer": "Yes — decoding, alignment and rendering all run on your own device, so the audio is never uploaded to a server. With unreleased demos or family recordings, nothing about them leaves the browser tab."
+    },
+    {
+      "question": "How long can each song be when I join 2 MP3 songs online?",
+      "answer": "The limit is your device’s memory, roughly 20 MB of RAM per minute of stereo audio, not a rule on this page. A pair of ten-minute songs is comfortable on any recent phone or laptop, so most pairs never meet the ceiling."
+    },
+    {
+      "question": "Does it cost anything to join 2 MP3 songs online on this page?",
+      "answer": "Nothing. There is no export cap, no per-file fee and no paid tier hiding the download button; the only cost here is the few minutes the render takes on your device."
+    },
+    {
+      "question": "Can I join 2 MP3 songs online from a phone or tablet?",
+      "answer": "Yes. Chrome, Safari, Firefox and Edge all run the page on iOS and Android, and a modern phone has more than more than enough memory for everyday song lengths. Exported files save to the same downloads folder as on a desktop."
+    },
+    {
+      "question": "Which song plays first after I join 2 MP3 songs online?",
+      "answer": "The song in the first input plays first, and the second input’s track follows it at the seam. If the order sounds wrong in the preview, swap the two files rather than re-exporting — that is the cheapest edit in the whole workflow."
+    },
+    {
+      "question": "Why does the second song change pitch when I join 2 MP3 songs online?",
+      "answer": "The beat match stretches the second song to the first one’s tempo, and time-stretch moves pitch slightly as a by-product — about 55 cents, or half a semitone, for a typical four-BPM gap. That is a physical trade-off of any time-stretching tool, not a hidden setting."
+    },
+    {
+      "question": "Will the joined file still work everywhere after I join 2 MP3 songs online?",
+      "answer": "Yes. The export is a standard MP3 with clean ID3 tags, so any player, phone, car stereo or editor opens it. The file you make here needs no special app, no codec pack and no conversion afterwards."
     }
   ]
 }

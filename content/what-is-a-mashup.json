@@ -19,7 +19,7 @@
     {
       "id": "definition",
       "title": "The definition",
-      "body": "The word covers any track built by blending two or more pre-recorded songs. Writers also call it a blend, a bootleg or bastard pop. What separates it from a normal remix is the source material: a mashup keeps both originals intact and simply layers them.",
+      "body": "The word covers any track built by blending two or more pre-recorded songs. Writers also call it a blend, a bootleg or bastard pop. What separates it from a normal remix is the source material: a mashup keeps both originals intact and simply layers them. A plain [song mixer](/song-mixer/) only plays two finished tracks on top of each other; a mashup goes further and matches their tempo and key so the pair reads as one record.",
       "items": [
         {
           "title": "One vocal, one instrumental",
@@ -177,6 +177,14 @@
     {
       "question": "Where can I hear famous mashup songs?",
       "answer": "Start with the classics listed above, then browse the site's examples of mashup songs for the pairings producers still reference. Hearing how a vocal track sits on a foreign instrumental is the fastest way to understand what the form can do."
+    },
+    {
+      "question": "How can you mix two songs together?",
+      "answer": "Open [Mix two songs together](/) and drop in both files: Mashup Maker detects the BPM and key of each song automatically. One tap aligns the two full songs to a shared tempo right in your browser, you set the volume balance, and the finished mashup exports as an MP3."
+    },
+    {
+      "question": "Can I mix 2 songs together for free?",
+      "answer": "Yes. The homepage mashup tool is free with no sign-up: it detects the BPM and key of both songs, aligns the two full tracks in your browser and exports the MP3 at no cost. If you are not sure which songs to pair, browse [examples of mashup songs](/mashup-songs/) for combinations that work."
     }
   ],
   "schema": {
