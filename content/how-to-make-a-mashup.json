@@ -127,6 +127,44 @@
       ]
     },
     {
+      "id": "readings-example",
+      "title": "What a working pair's readings look like",
+      "body": "Numbers make this concrete. Load a dance vocal that reads **124 BPM, A minor** and an instrumental that reads **124 BPM, C major**, and the pair is nearly done before you touch a control: the tempos already agree, and A minor and C major are relative keys that share the same seven notes, so nothing fights. Beat-match them and the vocal's beats land squarely on the instrumental's groove — the two songs read as one record instead of two tracks playing at once. You can check your own pair the same way: [open the free mashup maker](/), drop in both files, and compare the BPM and key readings it shows for each song.",
+      "items": [
+        {
+          "title": "Same BPM, related keys",
+          "body": "124 against 124 needs no speed change, and A minor over C major shares every note, so the blend sounds clean immediately."
+        },
+        {
+          "title": "Close but not identical",
+          "body": "124 against 128 is still workable — under 10 BPM apart, one tap aligns them without the faster song sounding rushed."
+        },
+        {
+          "title": "Unrelated keys",
+          "body": "A minor against F# major is the kind of pairing where the readings warn you first: align the beats if you like, but expect the key, not the tempo, to decide the pair."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a mix doesn't work",
+      "body": "Almost every failed mashup falls into one of three buckets, and each has a known fix. Diagnose from the readings before you start over.",
+      "items": [
+        {
+          "title": "The BPM gap is too large",
+          "body": "If one song reads 90 BPM and the other 128, aligning them makes the faster track sound rushed or the slower one dragged. First look for a closer pairing — tempo distance is the easiest thing to fix by choosing differently. If you want to keep both songs, halve or double one reading so the numbers meet (a 128 BPM track at half speed sits near 64 BPM) and listen to whether the feel still works."
+        },
+        {
+          "title": "The keys clash",
+          "body": "The key readings tell you before your ear has to: two unrelated keys blended at full volume sound sour no matter how well the beats line up. Shifting a song's pitch by a semitone or two can help, but it changes the song's feel and its own vocal, so the honest fix is usually a different pair — or a different passage of the same song, since some sections clash far less than others."
+        },
+        {
+          "title": "The mix sounds muddy",
+          "body": "When both songs crowd the same low end, pull the backing track's volume down so one song clearly carries the bass and the other sits on top. Then stagger the arrangement instead of stacking both songs from bar one: start the instrumental on a downbeat, and bring the vocal in after a phrase so each part has its own moment."
+        }
+      ]
+    },
+    {
       "id": "closing",
       "title": "Ready to hear it?",
       "body": "Your first mix is ten minutes away. [Open the free mashup maker](/) and mix two songs now."
